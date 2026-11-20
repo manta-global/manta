@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 1
 - **Priority:** P1
 - **Effort:** M (S=hours, M=about a day, L=multiple days; includes tests)
@@ -252,22 +252,22 @@ Test both a caller already waiting and a caller arriving after failure; both mus
 
 ## Test plan
 
-- [ ] Partial-write retry preserves due date, color, currency settings and unrelated fields.
-- [ ] Already current documents with an older global marker remain unchanged.
-- [ ] Legacy numeric/string/Moment-style date values convert once; missing colors and currency remain absent.
-- [ ] A failed migration does not advance invoicesVersion and late invoice reads/writes still reject.
-- [ ] Unrelated databases remain accessible; success does not reload lists on each mutation.
+- [x] Partial-write retry preserves due date, color, currency settings and unrelated fields.
+- [x] Already current documents with an older global marker remain unchanged.
+- [x] Legacy numeric/string/Moment-style date values convert once; missing colors and currency remain absent.
+- [x] A failed migration does not advance invoicesVersion and late invoice reads/writes still reject.
+- [x] Unrelated databases remain accessible; success does not reload lists on each mutation.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
 
 ## Done criteria
 
-- [ ] `npx vitest run app/helpers/__tests__/pouchDB.spec.js` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] `npx vitest run app/helpers/__tests__/pouchDB.spec.js` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
 
 ## STOP conditions
 
@@ -322,3 +322,10 @@ Implementation complete on branch `plans-052-migration`, based on `14fceeb4863d5
 | `git diff --exit-code 14fceeb -- plans/README.md package.json package-lock.json` | Exit 0. No index or dependency changes. |
 
 No live Electron or browser check was run. This is backend persistence code, verified with real idb regression tests. No full test suite was run. Documentation-only evidence edits need no additional behavior test. No required implementation gate remains unmet. Independent pre-landing review and the shared index remain coordinator-owned. No PR, push, publication, new worker, branch switch, or merge was performed by this implementation session.
+
+### Independent review and local integration
+
+- Implementation commit `5e1276d4e670127f8e29b2032389c18f75099d36` was reviewed against `14fceeb` with Jean `run_review`, backend `codex`, model `gpt-6.1-sol`, reasoning effort `high`. Verdict: approved, no findings. The reviewer checked actual code and tests without executing them.
+- Coordinator inspected the actual source and test diff, then fast-forwarded local `main` to the implementation commit. No conflicts occurred.
+- On integrated main, `npx vitest run app/helpers/__tests__/pouchDB.spec.js` passed all 23 tests. `npm run lint`, `npm run format:check`, and `git diff --check` each exited 0.
+- Updated only plan 052's index row. No live dev environment check was needed for this persistence-only change. Tests use synthetic idb data. No PR, push, publication, attribution or production profile changes.
