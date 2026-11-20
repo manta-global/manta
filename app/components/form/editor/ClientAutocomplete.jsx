@@ -80,6 +80,12 @@ export default function ClientAutocomplete({
         }
         {...inputProps}
         className={cn(inputClassName, inputProps.className)}
+        onBlur={event => {
+          // A no-match query hides the popup but retains the open request.
+          // Clear it on blur before a saved client can make results reappear.
+          setUserOpen(false);
+          inputProps.onBlur?.(event);
+        }}
         onCompositionStart={() => {
           composingRef.current = true;
         }}
