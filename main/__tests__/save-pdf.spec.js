@@ -159,6 +159,65 @@ describe('save-pdf ipc handler', () => {
     });
   });
 
+  it.each([
+    ['imported/a/inv-1', 'imported/b/inv-1'],
+    ['a'.repeat(300) + 'x', 'a'.repeat(300) + 'y'],
+    ['inv-1', 'INV-1'],
+  ])(
+    'exports distinct imported IDs %j and %j to distinct stable paths',
+    async (a, b) => {
+      const jobs = [];
+      runPreviewPdfJob.mockImplementation(async (_cfg, _write, params) => {
+        jobs.push(params);
+        return params.pdfPath;
+      });
+      const results = [];
+      for (const id of [a, b, a]) {
+        const request = {
+          ...payload,
+          invoice: { ...payload.invoice, _id: id },
+        };
+        results.push(await savePdf(trustedEvent, request));
+      }
+      for (let i = 0; i < results.length; i += 1) {
+        expect(results[i]).toEqual({ ok: true, pdfPath: jobs[i].pdfPath });
+        expect(path.dirname(jobs[i].pdfPath)).toBe(EXPORT_DIR);
+        expect(jobs[i].writeFlag).toBe('w');
+      }
+      expect(jobs.map(job => job.invoice._id)).toEqual([a, b, a]);
+      expect(jobs[0].pdfPath.toLowerCase()).not.toBe(
+        jobs[1].pdfPath.toLowerCase()
+      );
+      expect(jobs[0].pdfPath).toBe(jobs[2].pdfPath);
+    }
+  );
+
+  it('keeps document-type exports separate from literal invoice ID prefixes', async () => {
+    const jobs = [];
+    runPreviewPdfJob.mockImplementation(async (_cfg, _write, params) => {
+      jobs.push(params);
+      return params.pdfPath;
+    });
+    for (const [id, docType] of [
+      ['inv-1', 'estimate'],
+      ['estimate-inv-1', 'invoice'],
+      ['inv-1', 'creditNote'],
+      ['credit-note-inv-1', 'invoice'],
+    ]) {
+      const result = await savePdf(trustedEvent, {
+        ...payload,
+        invoice: { ...payload.invoice, _id: id, docType },
+        docType,
+      });
+      expect(result).toEqual({ ok: true, pdfPath: jobs.at(-1).pdfPath });
+    }
+    expect(jobs[0].pdfPath).toBe(path.join(EXPORT_DIR, 'estimate-inv-1.pdf'));
+    expect(jobs[2].pdfPath).toBe(
+      path.join(EXPORT_DIR, 'credit-note-inv-1.pdf')
+    );
+    expect(new Set(jobs.map(job => job.pdfPath)).size).toBe(4);
+  });
+
   it('does not open the file when previewPDF is off', async () => {
     store['general.previewPDF'] = false;
     store['onboarding.exportedPdf'] = true;

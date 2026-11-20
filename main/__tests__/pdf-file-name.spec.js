@@ -23,13 +23,94 @@ describe('pdfFileName', () => {
     );
   });
 
-  it('strips path segments from id', () => {
-    expect(pdfFileName('../x', 'invoice', dir)).toBe('x.pdf');
+  it.each(['', null, undefined, 1, {}])('rejects invalid id %j', id => {
+    expect(() => pdfFileName(id, 'invoice', dir)).toThrow('invalid-doc-id');
   });
 
-  it('rejects empty and reserved names', () => {
-    expect(() => pdfFileName('', 'invoice', dir)).toThrow('invalid-doc-id');
-    expect(() => pdfFileName('CON', 'invoice', dir)).toThrow('invalid-doc-id');
+  it.each([
+    ['a/x', 'b/x'],
+    ['../x', 'x'],
+    ['a\\x', 'a/x'],
+    ['a'.repeat(120) + 'x', 'a'.repeat(120) + 'y'],
+    ['a'.repeat(300) + 'x', 'a'.repeat(300) + 'y'],
+    ['abc', 'ABC'],
+    ['é', 'e\u0301'],
+    ['😀', '😁'],
+    ['abc.', 'abc '],
+    ['x:y', 'x?y'],
+    ['x\u0000y', 'xy'],
+  ])(
+    'keeps distinct IDs %j and %j distinct on portable filesystems',
+    (a, b) => {
+      const first = pdfFileName(a, 'invoice', dir);
+      const second = pdfFileName(b, 'invoice', dir);
+      expect(first.toLowerCase()).not.toBe(second.toLowerCase());
+      expect(pdfFileName(a, 'invoice', dir)).toBe(first);
+      expect(pdfFileName(b, 'invoice', dir)).toBe(second);
+    }
+  );
+
+  it.each([
+    '../x',
+    'a/b\\c:*?"<>|',
+    'a\u0000b\u001fc\u007fd',
+    'abc. ',
+    'CON',
+    'con.txt',
+    'PRN.pdf',
+    'aux',
+    'nul',
+    'com1.txt',
+    'lpt9',
+    '... ',
+    ' ',
+    '日本😀'.repeat(100),
+    'CON' + ' '.repeat(300),
+    'con' + '.'.repeat(300),
+    'con.' + 'x'.repeat(300),
+  ])(
+    'gives ID %j a portable bounded filename inside the export directory',
+    id => {
+      for (const type of ['invoice', 'estimate', 'creditNote']) {
+        const name = pdfFileName(id, type, dir);
+        expect(name).toMatch(/^[a-z0-9._-]+\.pdf$/);
+        expect(name).not.toMatch(/[. ]\.pdf$/);
+        expect(name).not.toMatch(
+          /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i
+        );
+        expect(Buffer.byteLength(name, 'utf8')).toBeLessThanOrEqual(255);
+        expect(path.dirname(path.resolve(dir, name))).toBe(path.resolve(dir));
+      }
+    }
+  );
+
+  it('reserves generated suffixes so literal IDs cannot impersonate transformed IDs', () => {
+    const transformed = pdfFileName('a/b', 'invoice', dir);
+    expect(transformed).toMatch(/--manta-[a-f0-9]{64}\.pdf$/);
+    expect(pdfFileName(transformed.slice(0, -4), 'invoice', dir)).not.toBe(
+      transformed
+    );
+    const mixedMarker = transformed
+      .slice(0, -4)
+      .replace('--manta-', '--MANTA-');
+    expect(pdfFileName(mixedMarker, 'invoice', dir)).not.toBe(transformed);
+  });
+
+  it('keeps document-type prefixes distinct from literal invoice IDs', () => {
+    const ids = ['abc-123', 'estimate-abc-123', 'credit-note-abc-123'];
+    const names = ids.flatMap(id =>
+      ['invoice', 'estimate', 'creditNote'].map(type =>
+        pdfFileName(id, type, dir)
+      )
+    );
+    expect(new Set(names).size).toBe(9);
+  });
+
+  it('preserves ordinary IDs at the existing length limit', () => {
+    const id = 'a'.repeat(120);
+    expect(pdfFileName(id, 'invoice', dir)).toBe(`${id}.pdf`);
+    expect(pdfFileName(id, 'estimate', dir)).toBe(`estimate-${id}.pdf`);
+    expect(pdfFileName(id, 'creditNote', dir)).toBe(`credit-note-${id}.pdf`);
   });
 
   it('stays inside export directory', () => {
