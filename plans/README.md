@@ -343,7 +343,7 @@ Written on 2026-11-19 against `6e3a553`. The user selected all eleven findings a
 | [052](052-retry-safe-invoice-migrations.md) | 1 | Make invoice migration safe to retry | P1 | M | MED | — | DONE |
 | [053](053-invoice-detail-credit-context.md) | 4 | Use complete credit context in invoice details | P1 | S | LOW | — | TODO |
 | [054](054-stable-payment-dialog-session.md) | 2 | Keep payment form input stable while open | P1 | S | LOW | 053 | TODO |
-| [055](055-preserve-recurring-anchor-day.md) | 3 | Preserve recurring billing anchors across short months | P1 | M | MED | — | TODO |
+| [055](055-preserve-recurring-anchor-day.md) | 3 | Preserve recurring billing anchors across short months | P1 | M | MED | — | DONE |
 | [056](056-shared-logo-size-contract.md) | 5 | Accept uploaded logos in PDF snapshot validation | P2 | S | LOW | — | TODO |
 | [057](057-consistent-currency-precision.md) | 6 | Use one supported currency precision range | P2 | M | MED | — | TODO |
 | [058](058-document-detail-cross-links.md) | 7 | Keep linked document drawers open | P2 | S | LOW | 053, 054 | TODO |
