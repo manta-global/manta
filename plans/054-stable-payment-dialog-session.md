@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 2
 - **Priority:** P1
 - **Effort:** S (S=hours, M=about a day, L=multiple days; includes tests)
@@ -199,11 +199,11 @@ Extend e2e/invoice-details.e2e.mjs after plan 053. Open Record payment from invo
 
 ## Test plan
 
-- [ ] Omitted creditNotes does not loop; typed fields survive unrelated rerenders.
-- [ ] An updated balance validates the retained amount against current notes.
-- [ ] Switching invoice IDs resets the form; closing/reopening creates a new payment identity.
-- [ ] A failed dispatch retains input and ID; successful save closes once and persists one payment.
-- [ ] Both row-action and detail-sheet payment entry points work.
+- [x] Omitted creditNotes does not loop; typed fields survive unrelated rerenders.
+- [x] An updated balance validates the retained amount against current notes.
+- [x] Switching invoice IDs resets the form; closing/reopening creates a new payment identity.
+- [x] A failed dispatch retains input and ID; successful save closes once and persists one payment.
+- [x] Both row-action and detail-sheet payment entry points work.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
@@ -213,12 +213,12 @@ The changed flow needs a real browser/Electron check; unit tests cannot prove sh
 
 ## Done criteria
 
-- [ ] `npx vitest run app/components/invoices/__tests__/RecordPaymentDialog.behavior.spec.jsx app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
-- [ ] The focused production Electron check passes in a disposable profile.
+- [x] `npx vitest run app/components/invoices/__tests__/RecordPaymentDialog.behavior.spec.jsx app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] The focused production Electron check passes in a disposable profile.
 
 ## STOP conditions
 
@@ -236,4 +236,14 @@ Parent memoization is useful but must not be required for form correctness. A pa
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Implemented locally after plan 053 commit fa5fc7c on 2026-11-20. Drift inspection found only expected plan 053 changes. Its shared sheet owns notes and passes them to the nested payment dialog. No persistence API changed.
+
+- A module-level empty array avoids omitted-prop identity changes. One session record owns invoiceId, paymentId, and synchronous pending protection. Opening or changing the target resets fields; refreshing invoice/credit objects does not. Closing clears the session. Current props still supply validation and balance display.
+- Failed writes retain fields and UUID. Pending duplicate submissions are ignored. A completed write from an old session cannot close a newly selected target. Successful close still requires a literal true result from the payment middleware.
+- Tests render the real dialog with real Redux reducers, InvoicesMW, payment helpers, PouchDB 9, and fake-indexeddb's idb storage. Only a selected updateDocs failure/delay is intercepted; successful retries and final document reads use real storage. The omitted-notes regression throws at twelve UUID resets inside a bounded error boundary, so the original loop fails promptly.
+- Before the fix, `npx vitest run app/components/invoices/__tests__/RecordPaymentDialog.behavior.spec.jsx app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx` exited 1 with 4 failures and 5 passes. Failures showed repeated session reset, retained 80 replaced by 70.00, retained 25 replaced by 100.00, and two pending submissions instead of one. Log /tmp/manta-invoice-054-red.log.
+- The final focused command above exited 0 with 10 passing tests in 2 files. It verifies omitted notes, fresh objects, refreshed credit/invoice totals, failed-write retry with stable UUID and one persisted payment, reopen/target reset, duplicate pending protection, and old-session completion. Log /tmp/manta-invoice-054-unit.log.
+- Jean get_run_environments for the invoice worktree returned no environments. No server is needed by the configured out/main/index.js production entry. `npm run build && npx playwright test e2e/invoice-details.e2e.mjs` exited 0 with 2 passing tests. The payment flow edits amount, note, Cash method, and previous-day date, saves from details, reopens to exactly one payment, saves through the row action, restarts the same synthetic profile, and confirms each payment appears once with balance 40. All page errors fail the test. Log /tmp/manta-invoice-054-e2e.log. One development run caught a test expectation including the Select arrow in its text; corrected it to assert the selected method and retained the persisted-method assertion.
+- Agent-browser reloaded the current production renderer in its separate synthetic profile, entered amount 25 and a note, selected Cash and 11/19/2026, saved, and reopened the invoice with one payment and balance 45. Evidence /tmp/manta-invoice-054-agent-fields.txt and /tmp/manta-invoice-054-agent-saved.txt. No maximum-update-depth error occurred.
+- `npm run lint`, `npm run format:check`, and `git diff --check` exited 0. Scope and actual diff inspection found only the allowed dialog, behavior test, shared e2e file, and this evidence, plus untracked lane notes. Read deslop before commit. plans/README.md remains coordinator-owned and unchanged.
+- Security review confirms that input bounds, money/date parsing, and authoritative payment validation remain in the existing helpers and middleware. No IPC, external API, or production-data boundary changed. No required implementation gate remains unmet. Independent review and integration remain coordinator-owned.

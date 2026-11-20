@@ -8,6 +8,8 @@ let page;
 let userData;
 const errors = [];
 
+test.describe.configure({ mode: 'serial' });
+
 async function launch() {
   app = await electron.launch({
     args: [
@@ -179,5 +181,130 @@ test('invoice and client entry points show the same partial and complete credit 
     await closeSheet(invoiceSheet(number));
     await closeSheet(clientSheet);
   }
+  expect(errors).toEqual([]);
+});
+
+test('detail and row payment forms retain edited fields and persist each payment once', async () => {
+  await navigate('Invoices');
+  await page.getByRole('row').filter({ hasText: 'INV-PARTIAL' }).click();
+  let detail = invoiceSheet('INV-PARTIAL');
+  await detail
+    .getByRole('button', { name: 'Record Payment…', exact: true })
+    .click();
+  const payment = page.getByRole('dialog', {
+    name: 'Record Payment',
+    exact: true,
+  });
+  await expect(payment.getByLabel('Amount', { exact: true })).toHaveValue(
+    '70.00'
+  );
+  await payment.getByLabel('Amount', { exact: true }).fill('25');
+  await payment
+    .getByLabel('Note', { exact: true })
+    .fill('Synthetic partial transfer');
+  await payment.getByRole('combobox').click();
+  await page.getByRole('option', { name: 'Cash', exact: true }).click();
+  const yesterday = await page.evaluate(() => {
+    const today = new Date();
+    const day = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() - 1
+    );
+    return {
+      key: day.toLocaleDateString(),
+      formatted: `${String(day.getMonth() + 1).padStart(2, '0')}/${String(day.getDate()).padStart(2, '0')}/${day.getFullYear()}`,
+      previousMonth: day.getMonth() !== today.getMonth(),
+    };
+  });
+  await payment.getByLabel('Payment Date').click();
+  const calendar = page.locator('[data-slot="calendar"]');
+  if (yesterday.previousMonth)
+    await calendar.locator('.rdp-button_previous').click();
+  await calendar.locator(`button[data-day="${yesterday.key}"]`).click();
+  await payment.getByLabel('Payment Date').click();
+  await expect(calendar).toBeHidden();
+  await expect(payment.getByLabel('Amount', { exact: true })).toHaveValue('25');
+  await expect(payment.getByLabel('Note', { exact: true })).toHaveValue(
+    'Synthetic partial transfer'
+  );
+  await expect(payment.getByRole('combobox')).toContainText('Cash');
+  await expect(payment.getByLabel('Payment Date')).toHaveText(
+    yesterday.formatted
+  );
+  await payment
+    .getByRole('button', { name: 'Record Payment', exact: true })
+    .click();
+  await expect(payment).toBeHidden();
+  await expect(
+    detail.getByRole('button', { name: /^Remove Payment of / })
+  ).toHaveCount(1);
+  const savedPayment = detail
+    .getByRole('listitem')
+    .filter({ hasText: 'Synthetic partial transfer' });
+  await expect(savedPayment).toHaveCount(1);
+  await expect(savedPayment).toContainText('Cash');
+  await expect(savedPayment).toContainText(yesterday.formatted);
+  await closeSheet(detail);
+  await page.getByRole('row').filter({ hasText: 'INV-PARTIAL' }).click();
+  detail = invoiceSheet('INV-PARTIAL');
+  await expect(
+    detail.getByRole('button', { name: /^Remove Payment of / })
+  ).toHaveCount(1);
+  await expect(
+    detail
+      .getByText('Balance Due', { exact: true })
+      .last()
+      .locator('..')
+      .locator('dd')
+  ).toHaveText('45.00');
+  await closeSheet(detail);
+
+  await page
+    .getByRole('row')
+    .filter({ hasText: 'INV-PARTIAL' })
+    .getByRole('button', { name: 'Invoice Actions' })
+    .click();
+  await page
+    .getByRole('menuitem', { name: 'Record Payment…', exact: true })
+    .click();
+  await expect(payment.getByLabel('Amount', { exact: true })).toHaveValue(
+    '45.00'
+  );
+  await expect(payment.getByLabel('Note', { exact: true })).toHaveValue('');
+  await payment.getByLabel('Amount', { exact: true }).fill('5');
+  await payment
+    .getByLabel('Note', { exact: true })
+    .fill('Synthetic row payment');
+  await payment
+    .getByRole('button', { name: 'Record Payment', exact: true })
+    .click();
+  await expect(payment).toBeHidden();
+
+  await app.close();
+  page = null;
+  await launch();
+  await navigate('Invoices');
+  await page.getByRole('row').filter({ hasText: 'INV-PARTIAL' }).click();
+  detail = invoiceSheet('INV-PARTIAL');
+  await expect(
+    detail.getByRole('button', { name: /^Remove Payment of / })
+  ).toHaveCount(2);
+  await expect(
+    detail
+      .getByRole('listitem')
+      .filter({ hasText: 'Synthetic partial transfer' })
+  ).toHaveCount(1);
+  await expect(
+    detail.getByRole('listitem').filter({ hasText: 'Synthetic row payment' })
+  ).toHaveCount(1);
+  await expect(
+    detail
+      .getByText('Balance Due', { exact: true })
+      .last()
+      .locator('..')
+      .locator('dd')
+  ).toHaveText('40.00');
+  await closeSheet(detail);
   expect(errors).toEqual([]);
 });
