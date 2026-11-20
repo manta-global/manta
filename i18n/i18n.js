@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import moment from 'moment';
+import { setDateLocale } from '../helpers/dateLocales';
 
 const appConfig = window.manta.settings;
 const defaultLanguage = appConfig.get('general.language');
@@ -48,7 +49,7 @@ i18n.use(initReactI18next).init({
 });
 
 function applyDocumentLanguage(lang) {
-  moment.locale(lang);
+  setDateLocale(lang);
   if (typeof document === 'undefined') return;
   document.documentElement.lang = lang;
   document.documentElement.dir = i18n.dir(lang);

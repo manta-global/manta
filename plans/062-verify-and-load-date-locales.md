@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 11
 - **Priority:** P3
 - **Effort:** S (S=hours, M=about a day, L=multiple days; includes tests)
@@ -153,11 +153,11 @@ Add dateLocales.spec.js for loaded locale output and key mapping, including Urdu
 
 ## Test plan
 
-- [ ] Fresh production reproduction is recorded before a fix, or the plan is rejected with passing evidence.
-- [ ] German January=Januar, French January=janvier; English switch restores January.
-- [ ] ur-PK and zh-CN map to installed Moment locale modules; app language/RTL keys stay unchanged.
-- [ ] Per-document preview language works independently of global app language.
-- [ ] Numeric dates, stored format strings and invoice arithmetic stay unchanged.
+- [x] Fresh production reproduction is recorded before a fix, or the plan is rejected with passing evidence.
+- [x] German January=Januar, French January=janvier; English switch restores January.
+- [x] ur-PK and zh-CN map to installed Moment locale modules; app language/RTL keys stay unchanged.
+- [x] Per-document preview language works independently of global app language.
+- [x] Numeric dates, stored format strings and invoice arithmetic stay unchanged.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
@@ -167,12 +167,12 @@ The changed flow needs a real browser/Electron check; unit tests cannot prove sh
 
 ## Done criteria
 
-- [ ] `npx vitest run helpers/__tests__/dateLocales.spec.js i18n/__tests__/locales.spec.js` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] `npx vitest run helpers/__tests__/dateLocales.spec.js i18n/__tests__/locales.spec.js` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
 - [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
-- [ ] The focused production Electron check passes in a disposable profile.
+- [x] The focused production Electron check passes in a disposable profile.
 - [ ] Alternatively, status is REJECTED with fresh production evidence that all supported locales already work; unused proposed test/helper files are not added.
 
 ## STOP conditions
@@ -191,4 +191,23 @@ New app languages need explicit Moment mapping and locale data in the shared mod
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Executed 2026-11-20 on macOS with Node 24.22.1, Electron 45.3.3, Playwright 1.65.1 and Moment 2.31.0. Starting HEAD `560255b` and starting `git status --short` were clean. The requested drift check against `6e3a553` showed no changes in the named files.
+
+**Verdict: DONE, finding confirmed and fixed.** Before application import changes, `npm run build > .ai/build-before-locales.log 2>&1 && npx playwright test e2e/date-locales.e2e.mjs > .ai/production-before-locales.log 2>&1` built successfully and returned 1 passed, 8 failed. All eight non-English languages displayed English January in Settings, the main drawer paper and the hidden PDF renderer after real exports. There were 24 localized-date assertion differences. German expected `15/Januar/2026`; the actual paper showed `Erstellt: 15/January/2026`. English and numeric/amount checks passed. Fixture/selector mistakes were corrected separately before this full baseline.
+
+The new shared helper registers only the eight supported locale modules and maps `ur-PK` to `ur`, `zh-CN` to `zh-cn`, with English fallback. The renderer resolves bare Moment to `dist/moment.js`. Initial CommonJS `moment/locale/*` imports created a second Moment instance and still failed production despite passing units. The final `moment/dist/locale/*` imports register on the renderer's ESM instance. No template, CSS, token, IPC or dependency changes were needed.
+
+Final gates:
+
+- `npx vitest run helpers/__tests__/dateLocales.spec.js i18n/__tests__/locales.spec.js`: exit 0, 272 passed, including 25 new behavior cases.
+- `npm test > .ai/full-unit-locales.log 2>&1`: exit 0, 1,388 passed, 2 skipped, 2 todo; 94 files passed and 4 skipped.
+- `npm run build > .ai/build-final-locales.log 2>&1 && npx playwright test e2e/date-locales.e2e.mjs > .ai/production-final-locales.log 2>&1`: exit 0, 10 passed in 1.5 minutes after the final test changes.
+- `npm run lint`, `npm run format:check` and `git diff --check`: exit 0.
+
+Production coverage verifies all nine languages through Settings, the main drawer and hidden PDF renderer, real PDF creation, app-key/RTL preservation, numeric dates and unchanged `$ 25.00` arithmetic. A separate case switches German to French to English and exports successive documents in their own language. Unit tests exercise the real i18n listener, regional instance fallback and unsupported-key English fallback.
+
+Jean `get_run_environments({worktreeId: "177d6ede-fe8f-4e33-a6b4-d2717c59b0b4"})` returned `environments: []` before live testing. The built-entry Electron harness needed no server. All launches used fresh temporary `MANTA_USER_DATA` profiles. Agent-browser acceptance used its own task session and actual `DevToolsActivePort` endpoint on port 59438. It confirmed German/French/English date changes, `ur-PK`/RTL, and a French invoice date `15/janvier/2026` in both renderer papers while the main app stayed English. The real PDF had a `%PDF` header and 27,697 bytes. Acceptance and e2e page error collections were empty.
+
+Deslop and scope/security review completed. Only this plan, the three proposed new source/test paths, i18n and the explicitly requested `.ai/results-locales.md` changed. No README/index or other plans were edited, per the operator's later instruction; the index-row checkbox above is superseded. No PR, push, publication, attribution or delegation. All test processes were closed and temporary profiles removed; final checks found no remaining test Electron process or matching profiles. `.ai/todo-locales.md` remains untracked.
+
+See [the execution report](../.ai/results-locales.md) for exact commands, baseline/final case output, the ESM bundling finding, acceptance details and cleanup evidence. Temporary raw logs were consolidated into that report and removed.
