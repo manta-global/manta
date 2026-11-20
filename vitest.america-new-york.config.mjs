@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
 
-/** Run with TZ=America/New_York set before Node starts (see package script test:dashboard-ny). */
+/** `npm run test:dashboard-ny` sets TZ=America/New_York before Node starts. */
 export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./ui', import.meta.url)) },

@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE (implementation and local gates; hosted matrix not run)
 - **Audit finding:** 10
 - **Priority:** P2
 - **Effort:** S (S=hours, M=about a day, L=multiple days; includes tests)
@@ -161,21 +161,21 @@ Run npm run test:dashboard-ny and confirm exactly the five existing tests pass. 
 
 ## Test plan
 
-- [ ] npm run test:dashboard-ny executes five tests with the required TZ.
-- [ ] Both workflow quality gates include the script before build/publish.
-- [ ] Runner exits nonzero on child launch or test failure.
-- [ ] Default UTC suite remains separate; no new runtime or development dependency is added.
+- [x] npm run test:dashboard-ny executes five tests with the required TZ.
+- [x] Both workflow quality gates include the script before build/publish.
+- [x] Runner exits nonzero on child launch or test failure.
+- [x] Default UTC suite remains separate; no new runtime or development dependency is added.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
 
 ## Done criteria
 
-- [ ] `npm run test:dashboard-ny` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] `npm run test:dashboard-ny` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
 
 ## STOP conditions
 
@@ -193,4 +193,14 @@ Keep TZ set before the test process starts. When the NY suite grows, update the 
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Implemented locally on 2026-11-20. All listed local command gates passed. No starting drift in the named files from `6e3a553`. The installed Vitest package bin is `./vitest.mjs`, matching the planned CLI path. User instructions prohibit editing `plans/README.md`, so its row is intentionally unchanged.
+
+- `npm run test:dashboard-ny` exited 0 with exactly the five existing tests in one file, both before and after final runner failure handling. The suite asserts `process.env.TZ === 'America/New_York'` and verifies actual 23/25-hour days, local month/due-date boundaries and midnight updates.
+- `node /tmp/manta-061-failure-check.mjs` exited 0 after running the unchanged runner from a temporary path containing spaces with real child processes. A deliberately failing real Vitest test returned 1; a real child exit 7 returned 7; real child SIGTERM returned 1 with a signal diagnostic; a real ENOENT launch returned 1 with a launch diagnostic. No mocked spawn or YAML-text tests were added. The disposable fixture was removed. The first probe run exposed Node emitting close code -2 after ENOENT, which overwrote the error handler's exit 1 with exit 254. A direct spawn reproduction confirmed that mechanism; the runner now normalizes negative launch errors to 1. The complete probe then passed.
+- `npm test` exited 0 with 1,420 passed, 2 skipped and 2 todo across 93 passed / 4 skipped files. Full suite ran once for this continuation. Log: `/tmp/manta-core-final-tests.log`. `npx vitest list --json` plus a Node assertion confirmed ordinary dashboard tests are discovered and the NY file is excluded. The default UTC configuration is unchanged.
+- `npm run lint` exited 0. `npm run format:check` exited 0 for all 411 matched files. `npm run build` exited 0; log: `/tmp/manta-core-final-build.log`. `git diff --check` exited 0. Scope/status inspection showed only the five permitted implementation targets and existing untracked core evidence files before updating this plan.
+- Deslop was read and the complete implementation/workflow diff inspected. Both workflows run the new command immediately after `npm test` and before build. Their existing macOS/Windows/Linux matrices, signing and publication conditions are unchanged. The child uses `process.execPath`, an argument array, repository-root cwd, inherited stdio and an environment with TZ set before startup. No shell or dependency was added.
+
+Acceptance limit: these runs were on macOS with Node v24.22.1. The hosted macOS/Windows/Linux workflow matrix has not executed in this local-only task. Its cross-platform acceptance remains pending coordinator integration; no Windows or Linux launch success is claimed. No local implementation failure remains. No app UI changed or live app test was needed.
+
+Documentation read before child-process work: [Node child processes](https://nodejs.org/api/child_process.html#child_processspawncommand-args-options).

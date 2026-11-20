@@ -27,6 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+      - run: npm run test:dashboard-ny
       - run: npm run build
       - name: e2e (Linux needs a virtual display)
         if: runner.os == 'Linux'
