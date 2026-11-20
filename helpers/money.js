@@ -1,9 +1,19 @@
+const MAX_CURRENCY_FRACTION = 8;
+
+function isSupportedFraction(fraction) {
+  return (
+    Number.isInteger(fraction) &&
+    fraction >= 0 &&
+    fraction <= MAX_CURRENCY_FRACTION
+  );
+}
+
 function normalizeFraction(fraction) {
-  const n = Number(fraction);
-  if (!Number.isInteger(n) || n < 0 || n > 8) {
-    return 2;
-  }
-  return n;
+  const n =
+    typeof fraction === 'string' && fraction.trim() !== ''
+      ? Number(fraction)
+      : fraction;
+  return isSupportedFraction(n) ? n : 2;
 }
 
 function roundMoney(value, fraction = 2) {
@@ -18,4 +28,9 @@ function roundMoney(value, fraction = 2) {
   return Object.is(result, -0) ? 0 : result;
 }
 
-export { normalizeFraction, roundMoney };
+export {
+  MAX_CURRENCY_FRACTION,
+  isSupportedFraction,
+  normalizeFraction,
+  roundMoney,
+};

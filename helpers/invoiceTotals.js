@@ -4,17 +4,13 @@ import { calTermDate } from './date.js';
 import { isCreditNote, isEstimate } from './docType.js';
 import { CREDIT_NOTE_STATUSES, INVOICE_STATUSES } from './docStatuses.js';
 import { getEstimateStoredStatus } from './estimateStatus.js';
-import { roundMoney } from './money.js';
+import { normalizeFraction, roundMoney } from './money.js';
 import { compareTaxGroups, taxGroupKey } from './taxGroups.js';
 
 const roundMoneyFromTax = roundMoney;
 
 function getCurrencyFraction(invoice) {
-  const n = Number(invoice?.currency?.fraction);
-  if (Number.isInteger(n) && n >= 0 && n <= 8) {
-    return n;
-  }
-  return 2;
+  return normalizeFraction(invoice?.currency?.fraction);
 }
 
 function getInvoiceTotal(invoice) {

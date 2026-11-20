@@ -613,3 +613,30 @@ describe('client name field', () => {
     });
   });
 });
+
+describe('currency precision save boundary', () => {
+  it.each([0, 2, 8, '8', undefined, ''])(
+    'preserves accepted form fraction %s',
+    fraction => {
+      const f = form();
+      f.settings.required_fields.currency = true;
+      f.currency = { ...currency, fraction };
+      expect(getFormErrors(f, 'final')).not.toHaveProperty('currency.fraction');
+      expect(getFormErrors(f, 'draft')).not.toHaveProperty('currency.fraction');
+    }
+  );
+
+  it.each([9, 20, -1, 2.5, '9'])(
+    'rejects explicit unsupported fraction %s on new and saved documents',
+    fraction => {
+      const f = form();
+      f.settings.required_fields.currency = true;
+      f.currency = { ...currency, fraction };
+      for (const mode of ['draft', 'final', 'template']) {
+        expect(getFormErrors(f, mode)).toHaveProperty('currency.fraction');
+      }
+      f.settings.editMode = { active: true, data: { ...f, status: 'pending' } };
+      expect(getFormErrors(f, 'final')).toHaveProperty('currency.fraction');
+    }
+  );
+});

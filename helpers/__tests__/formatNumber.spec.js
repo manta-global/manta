@@ -36,3 +36,27 @@ describe('should return correct format number', () => {
     expect(formattedNumber3).toEqual('1 999.99');
   });
 });
+
+describe('supported currency precision', () => {
+  it.each([
+    [0, '0'],
+    [2, '0.12'],
+    [8, '0.12345678'],
+    ['8', '0.12345678'],
+    [9, '0.12'],
+    [20, '0.12'],
+    [-1, '0.12'],
+    [2.5, '0.12'],
+    [undefined, '0.12'],
+    [null, '0.12'],
+    ['', '0.12'],
+  ])(
+    'formats fraction %s consistently with arithmetic',
+    (fraction, expected) => {
+      expect(formatNumber(0.12345678, fraction, 'commaDot')).toBe(expected);
+      expect(formatNumber(0.12345678, fraction, 'dotComma')).toBe(
+        expected.replace('.', ',')
+      );
+    }
+  );
+});

@@ -309,3 +309,23 @@ describe('getInvoiceTotals line mode', () => {
 function roundShare(g, t) {
   return g.base;
 }
+
+it.each([
+  [0, 0],
+  [2, 0.12],
+  [8, 0.12345678],
+  [9, 0.12],
+  [20, 0.12],
+])(
+  'line totals use supported fraction %s or fallback 2 without mutating the invoice',
+  (fraction, expected) => {
+    const doc = {
+      taxMode: 'line',
+      currency: { fraction },
+      rows: [{ price: 0.12345678, quantity: 1, subtotal: 0.12345678 }],
+    };
+    const before = structuredClone(doc);
+    expect(getInvoiceTotals(doc).grandTotal).toBe(expected);
+    expect(doc).toEqual(before);
+  }
+);

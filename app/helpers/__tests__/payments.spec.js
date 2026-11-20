@@ -393,3 +393,16 @@ describe('reconcilePaymentStatus', () => {
     expect(reconcilePaymentStatus(doc, now, notes).status).toBe('cancelled');
   });
 });
+
+it.each([
+  [8, '0.12345678'],
+  [9, '0.12'],
+  [20, '0.12'],
+])(
+  'payment formatting uses supported fraction %s or fallback 2',
+  (fraction, expected) => {
+    expect(
+      formatAmountInput(0.12345678, { fraction, separator: 'commaDot' })
+    ).toBe(expected);
+  }
+);

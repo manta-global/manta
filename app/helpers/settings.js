@@ -1,3 +1,4 @@
+import { isSupportedFraction } from '../../helpers/money.js';
 import { COUNTRY_CODES } from '../../helpers/einvoice/codes.js';
 import { getTaxRatesErrors } from './tax';
 
@@ -227,13 +228,7 @@ export function getSettingsErrors(section, data) {
         errors['currency.placement'] = 'settings:errors:invoiceInvalid';
       }
       const fraction = currency.fraction;
-      if (
-        fraction === '' ||
-        fraction == null ||
-        !Number.isInteger(fraction) ||
-        fraction < 0 ||
-        fraction > 20
-      ) {
+      if (!isSupportedFraction(fraction)) {
         errors['currency.fraction'] = 'settings:errors:fraction';
       }
     }

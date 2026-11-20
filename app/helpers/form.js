@@ -1,3 +1,4 @@
+import { isSupportedFraction } from '../../helpers/money.js';
 import * as dialog from '@/lib/dialog';
 import { isEmpty, pick, includes, omit } from 'lodash';
 import moment from 'moment';
@@ -106,7 +107,7 @@ function isValidCurrencyFraction(fraction) {
     return true;
   }
   const n = Number(fraction);
-  return Number.isInteger(n) && n >= 0 && n <= 20;
+  return isSupportedFraction(n);
 }
 
 function recipientHasDraftIdentity(recipient) {

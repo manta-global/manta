@@ -1,11 +1,7 @@
 import { formatNumber } from '../../../../helpers/formatNumber';
+import { normalizeFraction } from '../../../../helpers/money.js';
 
-export function safeCurrencyFraction(value) {
-  const fraction = Number(value);
-  return Number.isInteger(fraction) && fraction >= 0 && fraction <= 20
-    ? fraction
-    : 2;
-}
+export const safeCurrencyFraction = normalizeFraction;
 
 export function formatAmount(value, currency = {}) {
   const amount = Number(value);

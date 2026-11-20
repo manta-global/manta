@@ -30,6 +30,40 @@ describe('backup helpers', () => {
     numbering: { prefix: 'INV-', next: 5, padding: 4 },
   };
 
+  it.each([9, 20])(
+    'preserves legacy invoice precision %s and skips invalid imported settings',
+    fraction => {
+      const invoice = {
+        _id: 'legacy-precision',
+        status: 'pending',
+        recipient: { fullname: 'Legacy' },
+        currency: { code: 'USD', fraction },
+        rows: [{ price: 0.123456789, quantity: 1, subtotal: 0.123456789 }],
+        grandTotal: 0.123456789,
+        payments: [{ id: 'p1', amount: 0.123456789, date: 1 }],
+      };
+      const before = structuredClone(invoice);
+      const payload = buildBackup({
+        settings: null,
+        invoices: [invoice],
+        contacts: [],
+      });
+      const parsed = parseBackup(JSON.stringify(payload));
+      expect(parsed.ok).toBe(true);
+      expect(parsed.backup.invoices).toEqual([before]);
+      expect(invoice).toEqual(before);
+      const current = { invoice: baseInvoiceSettings };
+      const { settings, skippedSections } = mergeImportedSettings(current, {
+        invoice: {
+          ...baseInvoiceSettings,
+          currency: { ...baseInvoiceSettings.currency, fraction },
+        },
+      });
+      expect(settings.invoice).toEqual(baseInvoiceSettings);
+      expect(skippedSections).toContain('invoice');
+    }
+  );
+
   it('rejects backup contacts with attachments before validation', () => {
     const parsed = parseBackup(
       JSON.stringify({

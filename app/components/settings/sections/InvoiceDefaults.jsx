@@ -1,3 +1,4 @@
+import { MAX_CURRENCY_FRACTION } from '../../../../helpers/money.js';
 import { keys, sortBy } from 'lodash';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -436,6 +437,9 @@ export default function InvoiceDefaults({
             <FieldLabel>{t('settings:fields:currency:fraction')}</FieldLabel>
             <Input
               type="number"
+              min={0}
+              max={MAX_CURRENCY_FRACTION}
+              step={1}
               value={draft.currency?.fraction ?? ''}
               aria-invalid={Boolean(errors?.['currency.fraction'])}
               onBlur={onBlur}
