@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 5
 - **Priority:** P2
 - **Effort:** S (S=hours, M=about a day, L=multiple days; includes tests)
@@ -168,21 +168,21 @@ Update email.spec.js for the shared encoded boundary, empty logo, supported data
 
 ## Test plan
 
-- [ ] Valid 1.6 MB and maximum-size SVGs accepted by upload also pass snapshot validation.
-- [ ] Raw bytes and encoded output each remain bounded, including raster conversion and file-size changes between stat and read.
-- [ ] Malformed schemes and oversized strings remain rejected; trust checks still run before file access.
-- [ ] Existing small SVG/raster logos still work; normal text bounds stay 10,000 characters.
+- [x] Valid 1.6 MB and maximum-size SVGs accepted by upload also pass snapshot validation.
+- [x] Raw bytes and encoded output each remain bounded, including raster conversion and file-size changes between stat and read.
+- [x] Malformed schemes and oversized strings remain rejected; trust checks still run before file access.
+- [x] Existing small SVG/raster logos still work; normal text bounds stay 10,000 characters.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
 
 ## Done criteria
 
-- [ ] `npx vitest run main/__tests__/logo.spec.js helpers/__tests__/email.spec.js main/__tests__/save-pdf.spec.js` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] `npx vitest run main/__tests__/logo.spec.js helpers/__tests__/email.spec.js main/__tests__/save-pdf.spec.js` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
 
 ## STOP conditions
 
@@ -198,4 +198,11 @@ Every future accepted image encoding must fit the exported bound. No new image l
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Completed locally on 2026-11-20. No starting drift in the named targets from `6e3a553`. User instructions authorize a separate local commit and prohibit editing `plans/README.md`, so the index row is intentionally unchanged.
+
+- Before the fix, `npx vitest run main/__tests__/logo.spec.js helpers/__tests__/email.spec.js main/__tests__/save-pdf.spec.js` reported 2 failed / 38 passed. Both valid SVG uploads (1,600,046 and 2,097,152 bytes) reached `validateLogoString` and failed with `invalid-request` at its old character cap. Log: `/tmp/manta-056-red.log`.
+- After the fix and final formatting, the same command exited 0 with 57 tests passed in 3 files. Cases cover upload-to-validator integration, raw maximum plus one, stale stat/read size, small and boundary raster output, excessive encoded output, saved logo forms, malformed/non-image data URLs, 10,000-character text and object-depth bounds. The save-pdf handler passes a maximum-size logo to the render job. Rendering itself is stubbed in that handler test; this is not a live PDF or UI acceptance claim.
+- `npm run lint` exited 0. `npm run format:check` exited 0 for all 410 matched files. `git diff --check` exited 0. `git diff --name-only` and `git status --short` showed only this plan's allowed source/tests, new `helpers/logoLimits.js`, and the pre-existing untracked core evidence files.
+- Read deslop and inspected the complete source/test diff. Security checks preserve sender authorization before file access, the 2 MiB raw limit, bounded encoded output, and existing validation formats. No CSS, templates, UI, dependencies or real user data changed.
+
+Contract for other lanes: `helpers/logoLimits.js` exports `MAX_LOGO_BYTES = 2,097,152` and `MAX_LOGO_DATA_URL = 2,796,268`. The latter is `4 * ceil(raw / 3) + 64` for the image MIME prefix. `helpers/email.js` imports this bound; its email validation API and ordinary text/object limits are unchanged. No remaining issue in plan scope.

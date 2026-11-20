@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 9
 - **Priority:** P2
 - **Effort:** M (S=hours, M=about a day, L=multiple days; includes tests)
@@ -192,22 +192,22 @@ Update the old strips-path-segments expectation to the identity-preserving contr
 
 ## Test plan
 
-- [ ] Ordinary safe lowercase ASCII IDs outside reserved namespaces and document-type prefixes keep their established names.
-- [ ] Previously colliding path/long IDs now yield distinct deterministic names.
-- [ ] Generated filenames avoid Windows device names and forbidden characters, fit the byte bound and remain within exportDir. Case-only/Unicode variants and cross-document-type namespace collisions resolve to distinct portable paths.
-- [ ] Repeated export of one document remains stable; transformed filenames cannot be impersonated by a literal safe ID using the reserved pattern.
-- [ ] Non-string and empty IDs still reject; sender authorization and export-directory checks remain unchanged.
+- [x] Ordinary safe lowercase ASCII IDs outside reserved namespaces and document-type prefixes keep their established names.
+- [x] Previously colliding path/long IDs now yield distinct deterministic names.
+- [x] Generated filenames avoid Windows device names and forbidden characters, fit the byte bound and remain within exportDir. Case-only/Unicode variants and cross-document-type namespace collisions resolve to distinct portable paths.
+- [x] Repeated export of one document remains stable; transformed filenames cannot be impersonated by a literal safe ID using the reserved pattern.
+- [x] Non-string and empty IDs still reject; sender authorization and export-directory checks remain unchanged.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
 
 ## Done criteria
 
-- [ ] `npx vitest run main/__tests__/pdf-file-name.spec.js main/__tests__/save-pdf.spec.js` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] `npx vitest run main/__tests__/pdf-file-name.spec.js main/__tests__/save-pdf.spec.js` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
 
 ## STOP conditions
 
@@ -223,4 +223,29 @@ Legacy PDFs with transformed names remain on disk; the next export uses the new 
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Completed locally on 2026-11-20. Drift check found only the accepted prerequisite plan 056 addition to `main/__tests__/save-pdf.spec.js`; that maximum-logo case is retained. The filename helper and its original tests had no starting drift. Search found save-pdf as the only application consumer, with no consumer depending on legacy transformed names. User instructions prohibit editing `plans/README.md`, so the index row is intentionally unchanged.
+
+- Before the fix, `npx vitest run main/__tests__/pdf-file-name.spec.js main/__tests__/save-pdf.spec.js` exited 1 with 23 failed / 22 passed. Failures reproduce lossy path/length/control/case handling, device and forbidden names, reserved generated markers and overlapping document prefixes. Log: `/tmp/manta-060-red.log`.
+- After the fix and final test additions, the same command exited 0 with 53 tests passed in 2 files. Cases include IDs differing beyond the readable stem budget, composed/decomposed Unicode and emoji, device names with extensions or after truncation, full 255-byte filename bounds for all document types, stable repeated export paths and distinct real save-pdf handler job paths. Render jobs are stubbed in handler integration tests; no live PDF rendering or filesystem portability run is claimed.
+- `npm run lint` exited 0. `npm run format:check` exited 0 for all 410 matched files. `git diff --check` exited 0. Scope/status inspection showed only this plan's three source/test targets and the pre-existing untracked evidence files before updating this plan.
+- Deslop was read and the complete diff inspected. Existing IPC sender guards, path containment checks, payload bounds and intentional same-document overwrite remain intact. No archived PDF is renamed, moved or removed. No UI or production data changed.
+
+Mapping contract: ordinary lowercase ASCII IDs up to the existing 120-character limit retain their established names outside reserved namespaces and device/trailing-dot rules. Transformed IDs produce a lowercase ASCII readable stem plus `--manta-` and the full 64-character SHA256 hex digest of the original full UTF8 ID. The filename budget includes the type prefix, digest, marker and `.pdf` within 255 bytes. The marker and `estimate-`/`credit-note-` ID prefixes are reserved, so literal IDs cannot impersonate generated exports or another document type. Device stems use a `document-` prefix. This is cryptographic collision resistance, not mathematical injectivity. Legacy transformed PDFs remain on disk; the next export uses the new deterministic path. No remaining issue in plan scope.
+
+API documentation checked before crypto work: [Node 24 crypto](https://nodejs.org/docs/latest-v24.x/api/crypto.html#cryptocreatehashalgorithm-options).
+
+
+### Reopened collision correction — 2026-11-20
+
+The original completion evidence above missed a structural cross-type alias and is superseded by this correction. At `64e5c08`, IDs `'estimate-'.repeat(40)` and `'credit-note-'.repeat(40)` each let an unprefixed generated invoice path equal a generated estimate or credit-note path. The same original-ID digest cannot distinguish types; different stem budgets let repeated prefixes absorb the type prefix.
+
+Generated paths now always begin with a disjoint type prefix: `invoice-`, `estimate-`, or `credit-note-`, followed by the bounded ASCII stem, `--manta-`, full original UTF8 SHA256 hex digest and `.pdf`. The byte budget includes that prefix (171/170/167 stem bytes respectively; total at most 255 bytes). Ordinary `abc-123.pdf`, `estimate-abc-123.pdf` and `credit-note-abc-123.pdf` remain unchanged. Safe literal `invoice-abc-123` also retains its name: the reserved marker already excludes ordinary names from generated paths, so another input guard is unnecessary. Reserved estimate/credit prefixes continue to distinguish ordinary exports across types. Explicit leading type prefixes prevent generated cross-type aliases regardless of repeated prefixes or truncation; within a type, identity still relies on the full original-ID digest's cryptographic collision resistance. All output stays lowercase ASCII and contained.
+
+- Red: `npx vitest run main/__tests__/pdf-file-name.spec.js main/__tests__/save-pdf.spec.js > /tmp/manta-060-namespace-red.log 2>&1` exited 1: 5 failed / 53 passed. Both exact repeated-prefix helper and actual save-handler regressions observed 2 paths instead of 3; the stress test also rejected the missing generated invoice prefix. No import/fixture failure.
+- Green: after the structural fix, `npx oxfmt --write main/pdf-file-name.js main/__tests__/pdf-file-name.spec.js main/__tests__/save-pdf.spec.js` and the same focused Vitest command without redirection exited 0: 58 passed in 2 files.
+- Narrow interop: `npx vitest run main/__tests__/logo.spec.js helpers/__tests__/email.spec.js main/__tests__/pdf-file-name.spec.js main/__tests__/save-pdf.spec.js > /tmp/manta-056-060-namespace-green.log 2>&1` exited 0: 106 passed in 4 files, retaining maximum-size SVG save-handler coverage from 056.
+- The new helper stress test checks 74 IDs across all 3 types (222 distinct paths), repeated prefixes around truncation boundaries, uppercase variants, reserved markers, generated names fed back as literal IDs, original UTF8 digests, determinism, portability, byte bounds and containment. Existing ordinary, device, Unicode and invalid-ID tests remain.
+- Actual registered save-pdf handler regressions use the real filename helper, payload validator, sender/path checks and render coordinator. Native Electron preview/print output is simulated; real temporary disk writes use the coordinator's actual flags. They read back all three distinct export contents after re-exporting the invoice, check the stable same-document overwrite path, and preserve an existing archive sentinel. No live PDF rendering or cross-platform filesystem acceptance is claimed.
+- `npm run lint`, `npm run format:check` (411 files), and `git diff --check` exited 0. Deslop and the full correction diff/security boundaries were inspected. Only the 060 helper, its two test files and completion evidence changed; README, other plans, dependencies, handlers and overwrite policy were untouched. Existing untracked core evidence was preserved and results appended. No full-suite repeat, delegation, PR, push, branch/worktree change, merge or publication.
+
+Security review: filename components remain lowercase ASCII without separators, all generated length budgets include the full type prefix, and both containment layers remain in place. SHA256 still hashes the entire original UTF8 ID. Main-frame authorization and payload bounds are unchanged. Archived files are not migrated; future transformed invoice exports use the corrected namespace.

@@ -1,4 +1,5 @@
 import { isValidEmail } from './emailAddress.js';
+import { MAX_LOGO_DATA_URL } from './logoLimits.js';
 
 export { isValidEmail } from './emailAddress.js';
 
@@ -296,7 +297,6 @@ export function safePdfFileName(base, fallback) {
 }
 
 const MAX_STRING = 10_000;
-const MAX_LOGO_DATA_URL = 2_000_000;
 const SUPPORTED_LANGUAGES = new Set([
   'de',
   'en',
