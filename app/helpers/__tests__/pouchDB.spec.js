@@ -28,7 +28,274 @@ function failNextReload(dbName) {
   };
 }
 
+function deferred() {
+  let resolve;
+  const promise = new Promise(done => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+
+async function withMigrationProfile(test) {
+  const previousVersion = localStorage.getItem('invoicesVersion');
+  const db = new PouchDB('invoices', { adapter: 'idb' });
+  const spies = [];
+  const known = new Set(PouchDB._destructionListeners.get('invoices') || []);
+  let intercept;
+  const onCreated = name => {
+    if (name !== 'invoices') return;
+    for (const opened of PouchDB._destructionListeners.get(name) || []) {
+      if (known.has(opened)) continue;
+      known.add(opened);
+      if (intercept) spies.push(intercept(opened));
+    }
+  };
+  PouchDB.on('created', onCreated);
+  vi.resetModules();
+  localStorage.removeItem('invoicesVersion');
+  try {
+    await test(db, handler => {
+      intercept = handler;
+    });
+  } finally {
+    PouchDB.removeListener('created', onCreated);
+    spies.forEach(spy => spy.mockRestore());
+    await db.destroy();
+    vi.resetModules();
+    if (previousVersion === null) localStorage.removeItem('invoicesVersion');
+    else localStorage.setItem('invoicesVersion', previousVersion);
+  }
+}
+
+const withoutRevision = ({ _rev, ...body }) => body;
+const legacyInvoice = id => ({
+  _id: id,
+  status: 'pending',
+  currency: { code: 'EUR' },
+  dueDate: '2018-02-01',
+  configs: { accentColor: { color: '#123456', useCustom: true }, fontSize: 12 },
+  clientNote: 'Preserve me',
+});
+
 describe('invoice migration', () => {
+  it('retries a partial write without wrapping dates or losing colors', async () => {
+    await withMigrationProfile(async (db, intercept) => {
+      await db.bulkDocs([legacyInvoice('a'), legacyInvoice('b')]);
+      const first = deferred();
+      const writes = [];
+      const failure = new Error('migration put failed');
+      intercept(opened => {
+        const put = opened.put.bind(opened);
+        return vi.spyOn(opened, 'put').mockImplementation(doc => {
+          const write =
+            doc._id === 'a'
+              ? put(doc).then(result => {
+                  first.resolve();
+                  return result;
+                })
+              : first.promise.then(() => {
+                  throw failure;
+                });
+          writes.push(write);
+          return write;
+        });
+      });
+      const mod = await import('../pouchDB.js');
+      const result = await mod.getAllDocs('invoices').catch(error => error);
+      await Promise.allSettled(writes);
+      expect(result).toBe(failure);
+      expect(localStorage.getItem('invoicesVersion')).toBeNull();
+      expect((await db.get('a')).dueDate).toEqual({
+        selectedDate: '2018-02-01',
+        useCustom: true,
+      });
+      expect((await db.get('b')).dueDate).toBe('2018-02-01');
+      intercept(null);
+      vi.resetModules();
+      const retry = await import('../pouchDB.js');
+      const docs = await retry.getAllDocs('invoices');
+      for (const doc of docs) {
+        expect(withoutRevision(doc)).toEqual({
+          ...legacyInvoice(doc._id),
+          currency: {
+            code: 'EUR',
+            placement: 'before',
+            separator: 'commaDot',
+            fraction: 2,
+          },
+          dueDate: { selectedDate: '2018-02-01', useCustom: true },
+          configs: {
+            accentColor: '#123456',
+            customAccentColor: true,
+            fontSize: 12,
+          },
+        });
+      }
+      expect(localStorage.getItem('invoicesVersion')).toBe('4');
+    });
+  });
+
+  it('preserves mixed current fields and converts legacy date values once across reopen', async () => {
+    await withMigrationProfile(async db => {
+      const current = {
+        ...legacyInvoice('current'),
+        currency: {
+          code: 'JPY',
+          placement: 'after',
+          separator: 'dotComma',
+          fraction: 0,
+        },
+        dueDate: { useCustom: false, selectedDate: null, paymentTerm: 'net30' },
+        configs: { accentColor: '#abcdef', customAccentColor: false },
+      };
+      const dates = [
+        0,
+        1517443200000,
+        '2018-02-01',
+        { years: 2018, months: 1, date: 1 },
+      ];
+      const dateDocs = dates.map((dueDate, index) => ({
+        _id: `date-${index}`,
+        status: 'pending',
+        dueDate,
+        configs: { fontSize: 12 },
+      }));
+      const shapes = ['useCustom', 'selectedDate', 'paymentTerm'].map(key => ({
+        _id: key,
+        status: 'pending',
+        dueDate: { [key]: key === 'useCustom' ? false : null },
+      }));
+      await db.bulkDocs([
+        current,
+        ...dateDocs,
+        ...shapes,
+        legacyInvoice('legacy'),
+      ]);
+      const mod = await import('../pouchDB.js');
+      const docs = await mod.getAllDocs('invoices');
+      expect(withoutRevision(docs.find(doc => doc._id === 'current'))).toEqual(
+        current
+      );
+      for (const doc of dateDocs) {
+        expect(
+          withoutRevision(docs.find(saved => saved._id === doc._id))
+        ).toEqual({
+          ...doc,
+          dueDate: { selectedDate: doc.dueDate, useCustom: true },
+        });
+      }
+      for (const doc of shapes)
+        expect(
+          withoutRevision(docs.find(saved => saved._id === doc._id))
+        ).toEqual(doc);
+      expect(localStorage.getItem('invoicesVersion')).toBe('4');
+      vi.resetModules();
+      const reopened = await import('../pouchDB.js');
+      expect(
+        (await reopened.getAllDocs('invoices')).map(withoutRevision)
+      ).toEqual(docs.map(withoutRevision));
+      const reload = failNextReload('invoices');
+      try {
+        await reopened.saveDoc('invoices', { _id: 'new', status: 'draft' });
+        const saved = await reopened.getSingleDoc('invoices', 'new');
+        await reopened.updateDoc('invoices', {
+          ...saved,
+          clientNote: 'Updated',
+        });
+        expect(
+          (await reopened.getSingleDoc('invoices', 'new')).clientNote
+        ).toBe('Updated');
+        await expect(reopened.getAllDocs('invoices')).rejects.toThrow(
+          'reload failed'
+        );
+      } finally {
+        reload.mockRestore();
+      }
+    });
+  });
+
+  it.each([true, false])(
+    'retains startup failure and waits for started writes (early callers: %s)',
+    async early => {
+      await withMigrationProfile(async (db, intercept) => {
+        await db.bulkDocs([legacyInvoice('a'), legacyInvoice('b')]);
+        const release = deferred();
+        const failed = deferred();
+        const writes = [];
+        const failure = new Error('startup migration failed');
+        let settled = false;
+        let pending = [];
+        intercept(opened => {
+          const put = opened.put.bind(opened);
+          return vi.spyOn(opened, 'put').mockImplementation(doc => {
+            const write =
+              doc._id === 'a'
+                ? release.promise.then(() => put(doc))
+                : Promise.resolve().then(() => {
+                    failed.resolve();
+                    throw failure;
+                  });
+            writes.push(write);
+            return write;
+          });
+        });
+        try {
+          const mod = await import('../pouchDB.js');
+          if (early)
+            pending = [
+              mod.getAllDocs('invoices'),
+              mod.saveDoc('invoices', { _id: 'early' }),
+            ].map(promise =>
+              promise.then(
+                value => {
+                  settled = true;
+                  return value;
+                },
+                error => {
+                  settled = true;
+                  return error;
+                }
+              )
+            );
+          await failed.promise;
+          await new Promise(resolve => setTimeout(resolve, 0));
+          expect(settled).toBe(false);
+          expect(localStorage.getItem('invoicesVersion')).toBeNull();
+          release.resolve();
+          await Promise.allSettled(writes);
+          if (early)
+            expect(await Promise.all(pending)).toEqual([failure, failure]);
+          // Allow startup to finish with no invoice caller in the late-only case.
+          await new Promise(resolve => setTimeout(resolve, 0));
+          await expect(mod.getAllDocs('invoices')).rejects.toBe(failure);
+          await expect(mod.saveDoc('invoices', { _id: 'late' })).rejects.toBe(
+            failure
+          );
+          expect(localStorage.getItem('invoicesVersion')).toBeNull();
+          expect((await db.allDocs()).rows.map(row => row.id)).toEqual([
+            'a',
+            'b',
+          ]);
+          expect((await db.get('a')).dueDate).toEqual({
+            selectedDate: '2018-02-01',
+            useCustom: true,
+          });
+          for (const name of ['contacts', 'items', 'recurring']) {
+            await mod.saveDoc(name, { _id: 'migration-independent' });
+            expect(
+              (await mod.getSingleDoc(name, 'migration-independent'))._id
+            ).toBe('migration-independent');
+            await mod.deleteDoc(name, 'migration-independent');
+          }
+        } finally {
+          release.resolve();
+          await Promise.allSettled(writes);
+          await Promise.allSettled(pending);
+        }
+      });
+    }
+  );
+
   it('migrates historical invoices without currency on first open', async () => {
     // 2a32058^ saved pending invoices using the obsolete appSettings.currency key.
     const historical = {

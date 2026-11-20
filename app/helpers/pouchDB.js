@@ -10,39 +10,28 @@ const itemsDB = new PouchDB('items', { adapter: 'idb' });
 const recurringDB = new PouchDB('recurring', { adapter: 'idb' });
 
 // Handle Data Migration
-async function runMigration(db, version, migrations, done) {
-  try {
-    // Check if there's any migration to run
-    const migrationsToRun = Object.keys(migrations)
-      .filter(k => k > version)
-      .sort();
-    if (!migrationsToRun.length) {
-      return done();
-    }
-    // If there is any migration to run
-    // Get all current docs
-    const results = await db.allDocs({
-      include_docs: true,
-      attachments: true,
-    });
-    // Run each doc through migrations
-    const resultsDocs = results.rows
-      .map(row => row.doc)
-      .map(doc =>
-        migrationsToRun.reduce((prev, k) => migrations[k](prev), doc)
-      );
-    // Save new docs to DB
-    await Promise.all(resultsDocs.map(doc => db.put(doc)));
-    // Finish & update values
-    done(null, migrationsToRun[migrationsToRun.length - 1]);
-  } catch (err) {
-    done(err);
-  }
+async function runMigration(db, version, migrations) {
+  const migrationsToRun = Object.keys(migrations)
+    .filter(k => k > version)
+    .sort();
+  if (!migrationsToRun.length) return;
+
+  const results = await db.allDocs({
+    include_docs: true,
+    attachments: true,
+  });
+  const resultsDocs = results.rows
+    .map(row => row.doc)
+    .map(doc => migrationsToRun.reduce((prev, k) => migrations[k](prev), doc));
+  const writes = await Promise.allSettled(
+    resultsDocs.map(async doc => db.put(doc))
+  );
+  const failed = writes.find(result => result.status === 'rejected');
+  if (failed) throw failed.reason;
+  return migrationsToRun[migrationsToRun.length - 1];
 }
 
 // Run migration for InvoicesDB
-let invoiceQueue = [];
-let alreadyRunInvoiceMigration = false;
 const invoicesVersion = localStorage.invoicesVersion || 0;
 
 const invoicesMigrations = {
@@ -66,7 +55,13 @@ const invoicesMigrations = {
   },
 
   2: doc => {
-    if (!doc.currency) return doc;
+    if (
+      !doc.currency ||
+      ['placement', 'separator', 'fraction'].some(key =>
+        Object.hasOwn(doc.currency, key)
+      )
+    )
+      return doc;
     // Update current doc currency setting
     const newDoc = Object.assign({}, doc, {
       currency: {
@@ -80,7 +75,14 @@ const invoicesMigrations = {
   },
 
   3: doc => {
-    if (!doc.dueDate) {
+    if (
+      doc.dueDate == null ||
+      doc.dueDate === '' ||
+      (typeof doc.dueDate === 'object' &&
+        ['useCustom', 'selectedDate', 'paymentTerm'].some(key =>
+          Object.hasOwn(doc.dueDate, key)
+        ))
+    ) {
       return doc;
     }
     return Object.assign({}, doc, {
@@ -92,7 +94,11 @@ const invoicesMigrations = {
   },
 
   4: doc => {
-    if (!doc.configs) return doc;
+    if (
+      !doc.configs?.accentColor ||
+      typeof doc.configs.accentColor !== 'object'
+    )
+      return doc;
     const { configs } = doc;
     const { accentColor } = configs;
     const migratedConfigs = Object.assign({}, configs, {
@@ -105,21 +111,16 @@ const invoicesMigrations = {
   },
 };
 
-runMigration(
+const invoicesReady = runMigration(
   invoicesDB,
   invoicesVersion,
-  invoicesMigrations,
-  (err, latestVersion) => {
-    alreadyRunInvoiceMigration = true;
-    if (latestVersion) {
-      localStorage.invoicesVersion = latestVersion;
-    }
-    // Pass the err to invoiceQueue function
-    invoiceQueue.forEach(f => f(err));
-    // Reset the invoiceQueue
-    invoiceQueue = [];
-  }
-);
+  invoicesMigrations
+).then(latestVersion => {
+  if (latestVersion) localStorage.invoicesVersion = latestVersion;
+  return invoicesDB;
+});
+// Observe startup failure without replacing the rejected readiness promise.
+invoicesReady.catch(() => {});
 
 // Set DB via dbName
 const setDB = dbName =>
@@ -137,14 +138,7 @@ const setDB = dbName =>
       return;
     }
     if (dbName === 'invoices') {
-      if (alreadyRunInvoiceMigration) {
-        resolve(invoicesDB);
-      }
-      // Wait for runInvoiceMigration() to return a value
-      invoiceQueue.push(err => {
-        if (err) return reject(err);
-        resolve(invoicesDB);
-      });
+      resolve(invoicesReady);
       return;
     }
     reject(new Error(`Unknown database: ${dbName}`));

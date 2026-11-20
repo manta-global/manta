@@ -285,4 +285,40 @@ Keep the idb adapter and existing database names. Future migrations must be safe
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Implementation complete on branch `plans-052-migration`, based on `14fceeb4863d5a891693b3d98e70dbd8c44e75fd`.
+
+### Starting state and scope
+
+- Initial checkout was `6e3a553bf958cba53a7cbb43e44887ce916b8b6f` with a clean working tree and no plan 052 file. Work stopped before source changes.
+- The coordinator resolved that mismatch with a fast-forward to `14fceeb`. Resumed `git status --short` showed only the preserved untracked `.ai/todo.md`.
+- `git diff --stat 6e3a553..HEAD -- app/helpers/pouchDB.js app/helpers/__tests__/pouchDB.spec.js` produced no output. The live source matched this plan's anchors. No source drift remained.
+- Node was `v24.22.1`. Dependencies were absent. `npm ci --no-audit --no-fund` exited 0 and installed 742 packages. Neither the manifest nor the lockfile changed.
+- Before implementation, WebSearch confirmed the current [PouchDB API](https://pouchdb.com/api.html). Installed `pouchdb-browser` 9 uses individually atomic document writes. `bulkDocs` is not a transaction. Tests use the real idb adapter with fake-indexeddb and intercept only selected failure writes.
+- Only `app/helpers/pouchDB.js`, `app/helpers/__tests__/pouchDB.spec.js`, and this completion evidence changed. The operator assigned the shared index to the coordinator, so `plans/README.md` remains unchanged. `.ai/todo.md` remains untracked.
+
+### Changes and acceptance evidence
+
+- [x] A partial-write retry preserves the due date, accent color, currency defaults, font size, and unrelated invoice text. The test persists invoice `a`, fails invoice `b`, awaits the started writes, and resets modules without clearing the marker or destroying the database. Retry produces one date wrapper and version 4.
+- [x] Current currency formatting, string colors, `customAccentColor: false`, and current due-date fields remain unchanged under an old global marker. Individual `useCustom`, `selectedDate`, and `paymentTerm` shapes are recognized by field presence.
+- [x] Legacy string, numeric, epoch-zero, and Moment-style date objects convert once. The object fixture uses the existing `{ years, months, date }` contract already present in `app/reducers/__tests__/InvoicesReducer.spec.js`. Missing currency and missing accentColor stay absent. No lost value is guessed or repaired.
+- [x] The invoice readiness promise retains its failure for early and late reads and saves. A rejection observer handles startup failure even when there is no invoice caller. No boolean or callback queue remains.
+- [x] A controlled pending write proves that early callers remain pending after another write fails. The version marker remains absent. Once released, the write persists and both early callers receive the original failure. Late reads and saves reject with that same error and create no documents. Cleanup releases and awaits all pending writes.
+- [x] Contacts, items, and recurring saves, reads, and deletes work after invoice startup failure.
+- [x] A new module instance reopens the successful database with version 4 and preserves every document body apart from revision metadata. Repeated invoice save, get, and update operations succeed. An injected next-list failure remains available for the subsequent explicit list call, which proves that mutations did not reload the list.
+- [x] The idb adapter, database names, schema version, production profiles, and unrelated source remain unchanged. Security inspection found no new external inputs, authorization paths, privileged calls, or secrets.
+
+### Commands and results
+
+| Command | Actual result |
+|---|---|
+| `npx vitest run app/helpers/__tests__/pouchDB.spec.js` before the fix | Exit 1. 4 failed, 19 passed. Retry nested `selectedDate` and lost color fields. Mixed fields hit the missing-color dereference. Early callers settled while a write was pending. A late read resolved after failure. These were behavior failures, not setup errors. |
+| `npx vitest run app/helpers/__tests__/pouchDB.spec.js` after the fix | Exit 0. 23 passed. |
+| `npx oxfmt --write app/helpers/pouchDB.js app/helpers/__tests__/pouchDB.spec.js` | Exit 0. Applied the existing source format. |
+| `npx vitest run app/helpers/__tests__/pouchDB.spec.js` after final source and test edits | Exit 0. 23 passed. |
+| `npm run lint` | Exit 0. |
+| `npm run format:check` | Exit 0. All matched files use the correct format. |
+| `git diff --check` | Exit 0. |
+| `git diff --name-only` and `git status --short` | Only the three allowed files above and the pre-existing untracked checklist. |
+| `git diff --exit-code 14fceeb -- plans/README.md package.json package-lock.json` | Exit 0. No index or dependency changes. |
+
+No live Electron or browser check was run. This is backend persistence code, verified with real idb regression tests. No full test suite was run. Documentation-only evidence edits need no additional behavior test. No required implementation gate remains unmet. Independent pre-landing review and the shared index remain coordinator-owned. No PR, push, publication, new worker, branch switch, or merge was performed by this implementation session.
