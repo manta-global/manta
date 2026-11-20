@@ -308,7 +308,6 @@ export default function Invoices() {
         dateFormat={dateFormat}
         t={t}
         now={now}
-        linkedCreditNotes={creditByInvoice.get(openInvoice?._id) ?? []}
         onOpenCreditNote={id => setOpenId(id)}
       />
       <CreditNoteDetailSheet

@@ -1,0 +1,183 @@
+import { test, expect, _electron as electron } from '@playwright/test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+let app;
+let page;
+let userData;
+const errors = [];
+
+async function launch() {
+  app = await electron.launch({
+    args: [
+      'out/main/index.js',
+      ...(process.platform === 'linux' ? ['--no-sandbox'] : []),
+    ],
+    env: { ...process.env, MANTA_USER_DATA: userData, NODE_ENV: 'production' },
+    colorScheme: null,
+  });
+  const watch = p => p.on('pageerror', error => errors.push(error.message));
+  app.windows().forEach(watch);
+  app.on('window', watch);
+  await expect
+    .poll(
+      async () => {
+        for (const p of app.windows()) {
+          if ((await p.title()) === 'Manta') page = p;
+        }
+        return Boolean(page);
+      },
+      { timeout: 30_000 }
+    )
+    .toBe(true);
+  await app.evaluate(({ BrowserWindow }) => {
+    const main = BrowserWindow.getAllWindows().find(
+      w => w.getTitle() === 'Manta'
+    );
+    main.setBounds({ x: 40, y: 40, width: 1280, height: 900 });
+    main.show();
+    main.focus();
+  });
+  await expect(
+    page.getByRole('heading', { name: 'Dashboard', exact: true })
+  ).toBeVisible();
+}
+
+test.beforeAll(async () => {
+  userData = fs.mkdtempSync(path.join(os.tmpdir(), 'manta-invoice-details-'));
+  await launch();
+});
+
+test.afterAll(async () => {
+  await app?.close();
+  if (userData) fs.rmSync(userData, { recursive: true, force: true });
+});
+
+async function navigate(name) {
+  await page
+    .locator('[data-slot="sidebar"]')
+    .getByRole('button', { name, exact: true })
+    .click();
+}
+
+function invoiceSheet(number) {
+  return page.getByRole('dialog', { name: `Invoice ${number}`, exact: true });
+}
+
+async function closeSheet(sheet) {
+  await sheet
+    .getByRole('button', { name: 'Close', exact: true })
+    .first()
+    .click();
+  await expect(sheet).toBeHidden();
+}
+
+async function reactInput(locator, value) {
+  await locator.evaluate((el, next) => {
+    const setter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      'value'
+    ).set;
+    setter.call(el, next);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, value);
+}
+
+async function createCreditedInvoice(number, client, creditAmount) {
+  await navigate('New Invoice');
+  await reactInput(page.locator('#client-fullname'), client);
+  await reactInput(
+    page.locator('#client-email'),
+    `${number.toLowerCase()}@example.com`
+  );
+  await reactInput(page.locator('#invoice-number'), number);
+  await reactInput(
+    page.getByLabel('Description for item 1'),
+    'Synthetic service'
+  );
+  await reactInput(page.getByLabel('Price for item 1'), '100');
+  await reactInput(page.getByLabel('Quantity for item 1'), '1');
+  await page
+    .getByRole('button', { name: 'Save & Preview', exact: true })
+    .click();
+  const preview = page.getByRole('dialog', {
+    name: `Preview ${number}`,
+    exact: true,
+  });
+  await expect(preview).toBeVisible();
+  await closeSheet(preview);
+  await navigate('Invoices');
+  await page.getByRole('row').filter({ hasText: number }).click();
+  const detail = invoiceSheet(number);
+  await detail.getByRole('button', { name: 'Invoice Actions' }).click();
+  await page
+    .getByRole('menuitem', { name: 'Create Credit Note', exact: true })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'New Credit Note', exact: true })
+  ).toBeVisible();
+  await page.getByLabel('Price for item 1').fill(String(creditAmount));
+  await page
+    .getByRole('button', { name: 'Issue Credit Note', exact: true })
+    .click();
+  await expect(page.getByRole('dialog', { name: /^Preview / })).toBeVisible();
+  await closeSheet(page.getByRole('dialog', { name: /^Preview / }));
+  await navigate('Invoices');
+}
+
+async function assertCreditContext(sheet, balance, credit) {
+  await expect(
+    sheet
+      .getByText('Balance Due', { exact: true })
+      .last()
+      .locator('..')
+      .locator('dd')
+  ).toHaveText(balance);
+  await expect(
+    sheet.getByText('Credited', { exact: true }).locator('..').locator('dd')
+  ).toHaveText(credit);
+  await expect(
+    sheet.getByRole('heading', { name: 'Credit Notes', exact: true })
+  ).toBeVisible();
+  const canPay = sheet.getByRole('button', {
+    name: 'Record Payment…',
+    exact: true,
+  });
+  if (balance === '0.00') await expect(canPay).toHaveCount(0);
+  else await expect(canPay).toBeVisible();
+  await sheet.getByRole('button', { name: 'Invoice Actions' }).click();
+  await expect(
+    page.getByRole('menu', { name: 'Invoice Actions', exact: true })
+  ).toBeVisible();
+  const create = page.getByRole('menuitem', {
+    name: 'Create Credit Note',
+    exact: true,
+  });
+  if (balance === '0.00') await expect(create).toHaveCount(0);
+  else await expect(create).toBeVisible();
+  await page.keyboard.press('Escape');
+}
+
+test('invoice and client entry points show the same partial and complete credit context', async () => {
+  test.setTimeout(120_000);
+  await createCreditedInvoice('INV-PARTIAL', 'Partial Credit Client', 30);
+  await createCreditedInvoice('INV-FULL', 'Full Credit Client', 100);
+  for (const [number, client, balance, credit] of [
+    ['INV-PARTIAL', 'Partial Credit Client', '70.00', '30.00'],
+    ['INV-FULL', 'Full Credit Client', '0.00', '100.00'],
+  ]) {
+    await navigate('Invoices');
+    await page.getByRole('row').filter({ hasText: number }).click();
+    await assertCreditContext(invoiceSheet(number), balance, credit);
+    await closeSheet(invoiceSheet(number));
+    await navigate('Clients');
+    await page.getByRole('row').filter({ hasText: client }).click();
+    const clientSheet = page.getByRole('dialog', { name: client, exact: true });
+    await clientSheet.getByRole('button', { name: new RegExp(number) }).click();
+    await assertCreditContext(invoiceSheet(number), balance, credit);
+    await closeSheet(invoiceSheet(number));
+    await closeSheet(clientSheet);
+  }
+  expect(errors).toEqual([]);
+});
