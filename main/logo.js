@@ -3,8 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 
 import isSvg from 'is-svg';
 import { isMainWindowMainFrame } from './main-window-sender';
-
-const MAX_BYTES = 2 * 1024 * 1024;
+import { MAX_LOGO_BYTES, MAX_LOGO_DATA_URL } from '../helpers/logoLimits';
 
 ipcMain.handle('process-logo', async (event, filePath) => {
   if (!isMainWindowMainFrame(event)) {
@@ -19,14 +18,23 @@ ipcMain.handle('process-logo', async (event, filePath) => {
   if (!info.isFile()) {
     return { error: 'not-a-file' };
   }
-  if (info.size > MAX_BYTES) {
+  if (info.size > MAX_LOGO_BYTES) {
     return { error: 'too-large' };
   }
   const data = await readFile(filePath);
-  if (isSvg(data.toString('utf8'))) {
-    return { dataUrl: 'data:image/svg+xml;base64,' + data.toString('base64') };
+  if (data.length > MAX_LOGO_BYTES) {
+    return { error: 'too-large' };
   }
-  const image = nativeImage.createFromPath(filePath);
-  if (image.isEmpty()) return { error: 'Unsupported image file' };
-  return { dataUrl: image.resize({ width: 500 }).toDataURL() };
+  let dataUrl;
+  if (isSvg(data.toString('utf8'))) {
+    dataUrl = 'data:image/svg+xml;base64,' + data.toString('base64');
+  } else {
+    const image = nativeImage.createFromPath(filePath);
+    if (image.isEmpty()) return { error: 'Unsupported image file' };
+    dataUrl = image.resize({ width: 500 }).toDataURL();
+  }
+  if (dataUrl.length > MAX_LOGO_DATA_URL) {
+    return { error: 'too-large' };
+  }
+  return { dataUrl };
 });

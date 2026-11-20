@@ -1,4 +1,5 @@
 import { EMAIL_REGEX } from '../app/helpers/clients.js';
+import { MAX_LOGO_DATA_URL } from './logoLimits.js';
 
 export const MAILTO_MAX_LENGTH = 1800;
 export const OPEN_EXTERNAL_MAX = 2081;
@@ -310,7 +311,6 @@ export function safePdfFileName(base, fallback) {
 }
 
 const MAX_STRING = 10_000;
-const MAX_LOGO_DATA_URL = 2_000_000;
 const SUPPORTED_LANGUAGES = new Set([
   'de',
   'en',

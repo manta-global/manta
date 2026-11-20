@@ -8,7 +8,10 @@ import {
   isValidEmail,
   safePdfFileName,
   validateEmailRequest,
+  validatePdfSnapshotPayload,
+  validateShareRequest,
 } from '../email';
+import { MAX_LOGO_DATA_URL } from '../logoLimits';
 
 describe('encodeMailtoValue', () => {
   it('encodes reserved characters', () => {
@@ -251,5 +254,73 @@ describe('isValidEmail', () => {
   it('rejects whitespace and list separators', () => {
     expect(isValidEmail('user@example.com')).toBe(true);
     expect(isValidEmail('user@example.com, x@y.z')).toBe(false);
+  });
+});
+
+describe('snapshot logo bounds', () => {
+  function validateLogo(logo) {
+    const payload = {
+      invoice: { _id: 'inv1' },
+      invoiceId: 'inv1',
+      kind: 'invoice',
+      draft: { to: 'user@example.com', subject: 'S', body: 'B' },
+      fileBase: 'INV-1',
+      snapshot: { profile: { logo }, configs: {}, language: 'en' },
+    };
+    return [
+      validatePdfSnapshotPayload(payload),
+      validateEmailRequest(payload),
+      validateShareRequest(payload),
+    ];
+  }
+
+  it.each([
+    '',
+    'data:image/png;base64,AAAA',
+    'data:image/jpeg;base64,AAAA',
+    'data:image/svg+xml;base64,AAAA',
+    'file:///saved/logo.png',
+    '/saved/logo.png',
+  ])('preserves the supported saved logo form %s', logo => {
+    for (const result of validateLogo(logo)) {
+      expect(result.snapshot.profile.logo).toBe(logo);
+    }
+  });
+
+  it('accepts the encoded boundary and rejects one character more', () => {
+    const logo = 'data:image/png;base64,'.padEnd(MAX_LOGO_DATA_URL, 'A');
+    expect(validateLogo(logo)).toHaveLength(3);
+    expect(() => validateLogo(logo + 'A')).toThrow('invalid-request');
+  });
+
+  it.each([
+    'data:text/html;base64,AAAA',
+    'data:application/javascript;base64,AAAA',
+    'data:image/png,AAAA',
+    'data:image/png;base64',
+  ])('rejects a non-image or malformed data URL %s', logo => {
+    expect(() => validateLogo(logo)).toThrow('invalid-request');
+  });
+
+  it('keeps ordinary strings bounded at 10,000 characters and objects at depth four', () => {
+    const payload = {
+      invoice: { _id: 'inv1' },
+      snapshot: {
+        profile: { company: 'A'.repeat(10_000) },
+        configs: {},
+        language: 'en',
+      },
+    };
+    expect(validatePdfSnapshotPayload(payload)).toEqual(payload);
+    payload.snapshot.profile.company += 'A';
+    expect(() => validatePdfSnapshotPayload(payload)).toThrow(
+      'invalid-request'
+    );
+    payload.snapshot.profile = { a: { b: { c: { d: { value: 1 } } } } };
+    expect(validatePdfSnapshotPayload(payload)).toEqual(payload);
+    payload.snapshot.profile.a.b.c.d = { e: { value: 1 } };
+    expect(() => validatePdfSnapshotPayload(payload)).toThrow(
+      'invalid-request'
+    );
   });
 });

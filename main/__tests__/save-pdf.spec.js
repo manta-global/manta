@@ -135,6 +135,30 @@ describe('save-pdf ipc handler', () => {
     expect(trustedEvent.sender.send).not.toHaveBeenCalled();
   });
 
+  it('sends an accepted maximum-size SVG logo to the PDF render job', async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg"></svg>'.padEnd(
+      2 * 1024 * 1024,
+      ' '
+    );
+    const logo =
+      'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+    const request = {
+      ...payload,
+      snapshot: { ...payload.snapshot, profile: { logo } },
+    };
+    const res = await savePdf(trustedEvent, request);
+    expect(res).toEqual({
+      ok: true,
+      pdfPath: path.join(EXPORT_DIR, 'inv-1.pdf'),
+    });
+    expect(runPreviewPdfJob).toHaveBeenCalledWith(appConfig, writeInvoicePdf, {
+      invoice: request.invoice,
+      snapshot: request.snapshot,
+      pdfPath: res.pdfPath,
+      writeFlag: 'w',
+    });
+  });
+
   it('does not open the file when previewPDF is off', async () => {
     store['general.previewPDF'] = false;
     store['onboarding.exportedPdf'] = true;

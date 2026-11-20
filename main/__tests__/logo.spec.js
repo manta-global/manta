@@ -16,6 +16,8 @@ vi.mock('node:fs/promises', () => ({
 import { BrowserWindow, ipcMain, nativeImage } from 'electron';
 import { readFile, stat } from 'node:fs/promises';
 import appConfig from '../settings';
+import { validatePdfSnapshotPayload } from '../../helpers/email';
+import { MAX_LOGO_DATA_URL } from '../../helpers/logoLimits';
 
 const FILE = '/tmp/manta-plan-028-logo.svg';
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
@@ -58,6 +60,24 @@ describe('process-logo', () => {
     expect(res.dataUrl.startsWith('data:image/svg+xml;base64,')).toBe(true);
   });
 
+  it.each([1_600_046, MAX])(
+    'accepts an uploaded %i-byte SVG at the PDF snapshot boundary',
+    async size => {
+      const data = Buffer.from(SVG.padEnd(size, ' '));
+      stat.mockResolvedValue({ size: data.length, isFile: () => true });
+      readFile.mockResolvedValue(data);
+      const { dataUrl } = await processLogo(trustedEvent, FILE);
+      expect(dataUrl).toBe(
+        'data:image/svg+xml;base64,' + data.toString('base64')
+      );
+      const payload = {
+        invoice: { _id: 'large-logo' },
+        snapshot: { profile: { logo: dataUrl }, configs: {}, language: 'en' },
+      };
+      expect(validatePdfSnapshotPayload(payload)).toEqual(payload);
+    }
+  );
+
   it('rejects the preview window and does not read', async () => {
     BrowserWindow.fromWebContents.mockReturnValue({
       id: 2,
@@ -83,6 +103,44 @@ describe('process-logo', () => {
     expect(res).toEqual({ error: 'too-large' });
     expect(readFile).not.toHaveBeenCalled();
   });
+
+  it('rejects a file that grew beyond 2 MiB after stat', async () => {
+    stat.mockResolvedValue({ size: 8, isFile: () => true });
+    readFile.mockResolvedValue(Buffer.alloc(MAX + 1));
+    expect(await processLogo(trustedEvent, FILE)).toEqual({
+      error: 'too-large',
+    });
+    expect(nativeImage.createFromPath).not.toHaveBeenCalled();
+  });
+
+  it.each([32, MAX_LOGO_DATA_URL, MAX_LOGO_DATA_URL + 1])(
+    'bounds the converted raster data URL at %i characters',
+    async size => {
+      stat.mockResolvedValue({ size: 8, isFile: () => true });
+      readFile.mockResolvedValue(Buffer.from('a-raster'));
+      const dataUrl = 'data:image/png;base64,'.padEnd(size, 'A');
+      nativeImage.createFromPath.mockReturnValue({
+        isEmpty: () => false,
+        resize: () => ({ toDataURL: () => dataUrl }),
+      });
+      const result = await processLogo(trustedEvent, FILE);
+      if (size > MAX_LOGO_DATA_URL) {
+        expect(result).toEqual({ error: 'too-large' });
+      } else {
+        expect(result).toEqual({ dataUrl });
+        expect(() =>
+          validatePdfSnapshotPayload({
+            invoice: { _id: 'raster-logo' },
+            snapshot: {
+              profile: { logo: result.dataUrl },
+              configs: {},
+              language: 'en',
+            },
+          })
+        ).not.toThrow();
+      }
+    }
+  );
 
   it('returns unsupported when the raster image is empty', async () => {
     stat.mockResolvedValue({ size: 8, isFile: () => true });
