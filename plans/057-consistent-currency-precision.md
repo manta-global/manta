@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 6
 - **Priority:** P2
 - **Effort:** M (S=hours, M=about a day, L=multiple days; includes tests)
@@ -187,11 +187,11 @@ Run the targeted group, then npm test once because the contract spans financial 
 
 ## Test plan
 
-- [ ] 0–8 accepted;9 and 20 rejected at settings and form save boundaries.
-- [ ] Totals, preview and payment formatting agree for 8 and invalid legacy 9 fallback 2.
-- [ ] Stored legacy amounts and backup invoice payloads are not migrated or rewritten.
-- [ ] Imported invalid settings produce an explicit skipped section/error.
-- [ ] Existing tax, credit and payment arithmetic regressions stay green. Ordinary valid-precision invoice PDF output stays unchanged; the focused Electron check must export an ordinary 2-decimal invoice and verify its known total, without changing CSS or templates.
+- [x] 0–8 accepted;9 and 20 rejected at settings and form save boundaries.
+- [x] Totals, preview and payment formatting agree for 8 and invalid legacy 9 fallback 2.
+- [x] Stored legacy amounts and backup invoice payloads are not migrated or rewritten.
+- [x] Imported invalid settings produce an explicit skipped section/error.
+- [x] Existing tax, credit and payment arithmetic regressions stay green. Ordinary valid-precision invoice PDF output stays unchanged; the focused Electron check must export an ordinary 2-decimal invoice and verify its known total, without changing CSS or templates.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
@@ -201,13 +201,13 @@ The changed flow needs a real browser/Electron check; unit tests cannot prove sh
 
 ## Done criteria
 
-- [ ] `npx vitest run app/helpers/__tests__/money.spec.js app/helpers/__tests__/form.spec.js app/helpers/__tests__/settings.spec.js app/helpers/__tests__/editorAmount.spec.js helpers/__tests__/formatNumber.spec.js app/helpers/__tests__/payments.spec.js app/helpers/__tests__/totals.spec.js app/helpers/__tests__/backup.spec.js` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
-- [ ] The focused production Electron check passes in a disposable profile.
-- [ ] `npm test` passes once at the final shared-contract state.
+- [x] `npx vitest run app/helpers/__tests__/money.spec.js app/helpers/__tests__/form.spec.js app/helpers/__tests__/settings.spec.js app/helpers/__tests__/editorAmount.spec.js helpers/__tests__/formatNumber.spec.js app/helpers/__tests__/payments.spec.js app/helpers/__tests__/totals.spec.js app/helpers/__tests__/backup.spec.js` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] The focused production Electron check passes in a disposable profile.
+- [x] `npm test` passes once at the final shared-contract state.
 
 ## STOP conditions
 
@@ -223,4 +223,19 @@ normalizeFraction is a read-time fallback; the new predicate is validation. Keep
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Implemented in this worktree from coordinator-provided base `f532637`. Initial worktree was clean at `6e3a553`; the coordinator advanced it before source edits. Plan 052 completion notes were read. The required drift check on the money/settings/form paths had no changes from the audit anchors.
+
+- `npm ci --no-audit --no-fund` exited 0 on Node v24.22.1. Dependencies were initially absent. No manifest or lockfile changed.
+- The focused eight-file Vitest command in this plan first exited 1. New form/settings cases accepted 9/20 and formatters displayed unsupported precision instead of the arithmetic fallback. A backup fixture initially lacked the required recipient and was corrected; that fixture error is not regression evidence. After the fix and fixture correction the command exited 0 with 206 tests passed.
+- One strict numeric `isSupportedFraction` predicate and `MAX_CURRENCY_FRACTION = 8` now define the save contract. Form validation retains numeric-string and optional blank behavior. Settings require a number. `normalizeFraction` accepts supported numeric values and numeric strings for reads; absent, blank, null, nonnumeric, noninteger, negative and over-range values fall back to 2. Explicit settings values are rejected rather than clamped.
+- Totals, editor amounts and the shared formatter reuse that fallback. Eight-digit line totals and payment input retain `0.12345678`. Both precision inputs expose min 0, max 8 and step 1. English settings validation names 0–8.
+- Backup regression tests round-trip the entire legacy invoice currency, rows, grandTotal and payments unchanged for fraction 9/20. Invalid imported invoice settings explicitly skip the invoice settings section. No document migration, template, CSS or EN16931 change was made.
+- Jean `get_run_environments({ worktreeId: "2f2591ca-6a22-4e0c-bb28-7ba4ce1707f7" })` returned no environments. No server was needed. The existing production Electron entry `out/main/index.js` ran through Playwright with a fresh temporary `MANTA_USER_DATA` profile. No dev command or fixed port was invented.
+- `npm run build && npx playwright test e2e/currency-precision.e2e.mjs` exited 0 on the final code, with both currency tests passed. An earlier combined run also passed these two tests; its separate email test failure is recorded under 059. The currency checks rejected 9 in Settings and document details, persisted 8, and saved/reloaded invoices with totals 0.12345678, 12.34 and 42 at precision 8, 2 and 0. The ordinary two-decimal PDF was written successfully with a `%PDF` header and its real hidden renderer showed total `$ 24.68`.
+- Early Electron attempts exposed test assumptions, not financial failures: settings reopen on Profile; the accessible paper label is Total; lists use USD; the legacy PDF fixture requires subtotal. Each was corrected from observed UI or renderer errors. These failed attempts are not passing evidence.
+- Agent-browser session `money-8b900f45a6cd` attached to the Playwright-created disposable Electron profile through its dynamically assigned DevTools endpoint. It observed rejection of settings fraction 9 with persisted 2, persistence of 8, document rejection of 9, then a successful save and preview of `0.12345678`. The session was closed.
+- `npm test` ran once after the final shared money/email implementation. Exit 0, 94 files passed and 4 skipped; 1454 tests passed, 2 skipped and 2 todo. No full-suite rerun was needed for later test-selector or documentation edits.
+- `npm run lint`, `npm run format:check` and `git diff --check` exited 0 after temporary diagnostic scripts were removed. Staged scope was inspected before the local commit. Plan 059 changes to shared form files are staged in its separate commit.
+- Boundary security inspection found bounded precision validation, no new privileged operation, and no changes to IPC sender checks, export containment or stored financial bodies.
+
+The operator reserves `plans/README.md` and independent integration review for the coordinator. Its index-related checkboxes above are satisfied by this explicit ownership override, not by an index edit. No PR, push, branch switch, new worktree or merge was performed. All required implementation gates for 057 passed.

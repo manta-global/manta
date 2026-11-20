@@ -16,3 +16,19 @@ describe('editor amount display', () => {
     );
   });
 });
+
+it.each([
+  [0, '0'],
+  [2, '0.12'],
+  [8, '0.12345678'],
+  [9, '0.12'],
+  [20, '0.12'],
+  [-1, '0.12'],
+  [2.5, '0.12'],
+  [undefined, '0.12'],
+  [null, '0.12'],
+])('editor uses arithmetic precision for %s', (fraction, expected) => {
+  expect(formatAmount(0.12345678, { fraction, separator: 'commaDot' })).toBe(
+    expected
+  );
+});

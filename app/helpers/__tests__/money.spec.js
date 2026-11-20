@@ -40,3 +40,16 @@ describe('roundMoney', () => {
     expect(roundMoney(-0, 2)).toBe(0);
   });
 });
+
+it.each([
+  [0, 0],
+  [2, 0.12],
+  [8, 0.12345678],
+  [9, 0.12],
+  [20, 0.12],
+  [undefined, 0.12],
+  [null, 0.12],
+  ['', 0.12],
+])('rounds using supported fraction %s or fallback 2', (fraction, expected) => {
+  expect(roundMoney(0.12345678, fraction)).toBe(expected);
+});

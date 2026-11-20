@@ -58,32 +58,26 @@ describe('getSettingsErrors', () => {
     ).toBeDefined();
   });
 
-  it('validates fraction bounds', () => {
+  it.each([0, 2, 8])('accepts fraction %s', fraction => {
     expect(
       getSettingsErrors('invoice', {
         ...baseInvoice,
-        currency: { ...baseInvoice.currency, fraction: 2.5 },
-      })['currency.fraction']
-    ).toBeDefined();
-    expect(
-      getSettingsErrors('invoice', {
-        ...baseInvoice,
-        currency: { ...baseInvoice.currency, fraction: 9 },
+        currency: { ...baseInvoice.currency, fraction },
       })
     ).toEqual({});
-    expect(
-      getSettingsErrors('invoice', {
-        ...baseInvoice,
-        currency: { ...baseInvoice.currency, fraction: 20 },
-      })
-    ).toEqual({});
-    expect(
-      getSettingsErrors('invoice', {
-        ...baseInvoice,
-        currency: { ...baseInvoice.currency, fraction: 21 },
-      })['currency.fraction']
-    ).toBeDefined();
   });
+
+  it.each([9, 20, -1, 2.5, undefined, null, '', '8'])(
+    'rejects fraction %s',
+    fraction => {
+      expect(
+        getSettingsErrors('invoice', {
+          ...baseInvoice,
+          currency: { ...baseInvoice.currency, fraction },
+        })['currency.fraction']
+      ).toBe('settings:errors:fraction');
+    }
+  );
 
   it('validates raw numbering without coercion', () => {
     expect(

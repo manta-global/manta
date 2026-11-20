@@ -1,3 +1,5 @@
+import { normalizeFraction } from './money.js';
+
 function setSeparator(separator) {
   const separatorFormat = {};
   switch (separator) {
@@ -28,9 +30,10 @@ function replaceSeparators(number, decimalSeparator, thousandsSeparator) {
 }
 
 function formatNumber(number, fraction, separator) {
+  const digits = normalizeFraction(fraction);
   const defaultFormattedNumber = number.toLocaleString('en', {
-    minimumFractionDigits: fraction,
-    maximumFractionDigits: fraction,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   });
   const separatorFormat = setSeparator(separator);
   const formattedNumber = replaceSeparators(

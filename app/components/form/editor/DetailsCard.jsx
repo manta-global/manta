@@ -1,3 +1,4 @@
+import { MAX_CURRENCY_FRACTION } from '../../../../helpers/money.js';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -377,6 +378,9 @@ export default function DetailsCard() {
                     <Input
                       id="currency-fraction"
                       type="number"
+                      min={0}
+                      max={MAX_CURRENCY_FRACTION}
+                      step={1}
                       value={currency.fraction ?? ''}
                       aria-invalid={Boolean(errors['currency.fraction'])}
                       onChange={e =>
