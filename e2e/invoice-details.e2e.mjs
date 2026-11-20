@@ -110,6 +110,7 @@ async function createCreditedInvoice(number, client, creditAmount) {
   await expect(preview).toBeVisible();
   await closeSheet(preview);
   await navigate('Invoices');
+  await page.getByRole('tab', { name: /^Invoices/ }).click();
   await page.getByRole('row').filter({ hasText: number }).click();
   const detail = invoiceSheet(number);
   await detail.getByRole('button', { name: 'Invoice Actions' }).click();
@@ -126,6 +127,7 @@ async function createCreditedInvoice(number, client, creditAmount) {
   await expect(page.getByRole('dialog', { name: /^Preview / })).toBeVisible();
   await closeSheet(page.getByRole('dialog', { name: /^Preview / }));
   await navigate('Invoices');
+  await page.getByRole('tab', { name: /^Invoices/ }).click();
 }
 
 async function assertCreditContext(sheet, balance, credit) {
@@ -161,7 +163,7 @@ async function assertCreditContext(sheet, balance, credit) {
   await page.keyboard.press('Escape');
 }
 
-test('invoice and client entry points show the same partial and complete credit context', async () => {
+test('invoice, client and Dashboard entry points show credit context and Dashboard opens linked notes', async () => {
   test.setTimeout(120_000);
   await createCreditedInvoice('INV-PARTIAL', 'Partial Credit Client', 30);
   await createCreditedInvoice('INV-FULL', 'Full Credit Client', 100);
@@ -170,6 +172,7 @@ test('invoice and client entry points show the same partial and complete credit 
     ['INV-FULL', 'Full Credit Client', '0.00', '100.00'],
   ]) {
     await navigate('Invoices');
+    await page.getByRole('tab', { name: /^Invoices/ }).click();
     await page.getByRole('row').filter({ hasText: number }).click();
     await assertCreditContext(invoiceSheet(number), balance, credit);
     await closeSheet(invoiceSheet(number));
@@ -180,12 +183,37 @@ test('invoice and client entry points show the same partial and complete credit 
     await assertCreditContext(invoiceSheet(number), balance, credit);
     await closeSheet(invoiceSheet(number));
     await closeSheet(clientSheet);
+    await navigate('Dashboard');
+    await page
+      .getByRole('button', { name: new RegExp(number) })
+      .first()
+      .click();
+    const dashboardSheet = invoiceSheet(number);
+    await assertCreditContext(dashboardSheet, balance, credit);
+    const creditNumber = await dashboardSheet.getByText(/^CN-/).innerText();
+    await dashboardSheet
+      .getByRole('button', { name: new RegExp(creditNumber) })
+      .click();
+    await expect(dashboardSheet).toBeHidden();
+    const creditSheet = page.getByRole('dialog', {
+      name: `Credit Note ${creditNumber}`,
+      exact: true,
+    });
+    await expect(creditSheet).toBeVisible();
+    await closeSheet(creditSheet);
+    await expect(
+      page.getByRole('tab', { name: /Credit Notes/, selected: true })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('row').filter({ hasText: creditNumber })
+    ).toBeVisible();
   }
   expect(errors).toEqual([]);
 });
 
 test('detail and row payment forms retain edited fields and persist each payment once', async () => {
   await navigate('Invoices');
+  await page.getByRole('tab', { name: /^Invoices/ }).click();
   await page.getByRole('row').filter({ hasText: 'INV-PARTIAL' }).click();
   let detail = invoiceSheet('INV-PARTIAL');
   await detail
@@ -285,6 +313,7 @@ test('detail and row payment forms retain edited fields and persist each payment
   page = null;
   await launch();
   await navigate('Invoices');
+  await page.getByRole('tab', { name: /^Invoices/ }).click();
   await page.getByRole('row').filter({ hasText: 'INV-PARTIAL' }).click();
   detail = invoiceSheet('INV-PARTIAL');
   await expect(
