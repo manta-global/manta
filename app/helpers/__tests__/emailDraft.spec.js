@@ -132,6 +132,23 @@ describe('resolveRecipient', () => {
   it('returns empty when none valid', () => {
     expect(resolveRecipient({ recipient: {} }, []).email).toBe('');
   });
+
+  it.each([
+    '.a@example.com',
+    'a@-example.com',
+    'a@example..com',
+    '\r\na@example.com',
+    'a@example.com\r\n',
+  ])('falls back from invalid stored contact email %s', email => {
+    const contact = { _id: 'c1', email };
+    expect(
+      resolveRecipient(
+        { recipient: { _id: 'c1', email: '  invoice+copy@example.com  ' } },
+        [contact]
+      )
+    ).toEqual({ email: 'invoice+copy@example.com', contact });
+    expect(resolveRecipient({ recipient: { email } }, []).email).toBe('');
+  });
 });
 
 describe('canSendReminder', () => {
