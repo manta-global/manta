@@ -74,7 +74,7 @@ export function buildProfileFromInvoice(invoice, now) {
     interval: 'monthly',
     every: 1,
     startDate,
-    anchorDay: moment(startDate, DATE_KEY, true).date(),
+    anchorDay,
     nextDate: startDate,
     endDate: null,
     active: true,
@@ -255,7 +255,15 @@ function scheduleFieldsChanged(previous, edited) {
 
 export function applyScheduleOnSave(previous, edited, now) {
   const today = toDateKey(now);
-  const anchorDay = moment(edited.startDate, DATE_KEY, true).date();
+  const savedAnchor = previous ? previous.anchorDay : edited.anchorDay;
+  const startDateChanged = previous && previous.startDate !== edited.startDate;
+  const anchorDay =
+    !startDateChanged &&
+    Number.isInteger(savedAnchor) &&
+    savedAnchor >= 1 &&
+    savedAnchor <= 31
+      ? savedAnchor
+      : moment(edited.startDate, DATE_KEY, true).date();
   const base = { anchorDay };
 
   const resumed =

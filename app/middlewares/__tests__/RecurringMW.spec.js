@@ -20,6 +20,11 @@ vi.mock('../../helpers/recurringRunner', () => ({
 
 import RecurringMW from '../RecurringMW';
 import {
+  buildProfileFromInvoice,
+  previewRecurringDates,
+} from '../../helpers/recurring';
+import { dateKeyToMs } from '../../helpers/recurringSchedule';
+import {
   getAllDocs,
   removeDocs,
   restoreDocs,
@@ -54,6 +59,132 @@ describe('RecurringMW', () => {
     })(next);
     toast.add.mockClear();
     toast.close.mockClear();
+  });
+
+  it('persists the invoice anchor through save, rename, template edit, pause and resume', async () => {
+    const clock = vi
+      .spyOn(Date, 'now')
+      .mockReturnValue(dateKeyToMs('2026-01-31'));
+    try {
+      const draft = buildProfileFromInvoice(
+        {
+          _id: 'source-jan-31',
+          issuedAt: Date.now(),
+          recipient: { fullname: 'Month end client' },
+          rows: [{ id: 'line', price: 100, quantity: 1 }],
+        },
+        Date.now()
+      );
+      expect(await middleware(Actions.saveRecurring(draft))).toBe(true);
+      let stored = mockData.recurringRecords[0];
+      expect(stored).toMatchObject({
+        anchorDay: 31,
+        startDate: '2026-02-28',
+        nextDate: '2026-02-28',
+      });
+      const id = stored._id;
+      expect(
+        await middleware(
+          Actions.saveRecurring({ ...stored, name: 'Renamed month end' })
+        )
+      ).toBe(true);
+      stored = mockData.recurringRecords[0];
+      const template = { ...stored.template, note: 'Updated template' };
+      expect(
+        await middleware(Actions.updateRecurringTemplate({ id, template }))
+      ).toBe(true);
+      expect(mockData.recurringRecords[0]).toMatchObject({
+        name: 'Renamed month end',
+        template,
+        anchorDay: 31,
+      });
+      expect(
+        await middleware(Actions.setRecurringActive({ id, active: false }))
+      ).toBe(true);
+      expect(mockData.recurringRecords[0]).toMatchObject({
+        anchorDay: 31,
+        active: false,
+      });
+      clock.mockReturnValue(dateKeyToMs('2026-03-01'));
+      expect(
+        await middleware(Actions.setRecurringActive({ id, active: true }))
+      ).toBe(true);
+      stored = mockData.recurringRecords[0];
+      expect(stored).toMatchObject({
+        anchorDay: 31,
+        active: true,
+        nextDate: '2026-03-31',
+      });
+      expect(previewRecurringDates(stored, stored, Date.now())).toEqual({
+        nextPreview: ['2026-03-31', '2026-04-30', '2026-05-31'],
+        scheduledNextDate: '2026-03-31',
+      });
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('runs saved month-end schedules with deterministic draft IDs and respects tombstones on retry', async () => {
+    const { runRecurringOnce } = await vi.importActual(
+      '../../helpers/recurringRunner'
+    );
+    const { buildRecurringTombstone } = await import('../../helpers/recurring');
+    const clock = vi
+      .spyOn(Date, 'now')
+      .mockReturnValue(dateKeyToMs('2026-01-31'));
+    try {
+      const draft = buildProfileFromInvoice(
+        {
+          _id: 'source',
+          issuedAt: Date.now(),
+          recipient: { fullname: 'Client' },
+          rows: [{ id: 'line', price: 100, quantity: 1 }],
+        },
+        Date.now()
+      );
+      await middleware(Actions.saveRecurring(draft));
+      const profile = mockData.recurringRecords[0];
+      mockData.invoicesRecords = [
+        buildRecurringTombstone(profile._id, '2026-02-28'),
+      ];
+      clock.mockReturnValue(dateKeyToMs('2026-04-30'));
+      runRecurringOnceMock.mockImplementation(runRecurringOnce);
+      await middleware(Actions.runRecurring());
+      expect(mockData.recurringRecords[0]).toMatchObject({
+        anchorDay: 31,
+        nextDate: '2026-05-31',
+      });
+      expect(mockData.invoicesRecords).toHaveLength(3);
+      expect(mockData.invoicesRecords[0].recurringTombstone).toBe(true);
+      expect(
+        mockData.invoicesRecords.slice(1).map(invoice => ({
+          id: invoice._id,
+          period: invoice.periodKey,
+          status: invoice.status,
+          issuedAt: invoice.issuedAt,
+          number: invoice.invoiceID,
+        }))
+      ).toEqual([
+        {
+          id: `rec-${profile._id}-2026-03-31`,
+          period: '2026-03-31',
+          status: 'draft',
+          issuedAt: dateKeyToMs('2026-03-31'),
+          number: undefined,
+        },
+        {
+          id: `rec-${profile._id}-2026-04-30`,
+          period: '2026-04-30',
+          status: 'draft',
+          issuedAt: dateKeyToMs('2026-04-30'),
+          number: undefined,
+        },
+      ]);
+      await middleware(Actions.runRecurring());
+      expect(mockData.invoicesRecords).toHaveLength(3);
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it('runs the runner once for concurrent RECURRING_RUN actions', async () => {

@@ -89,6 +89,30 @@ describe('buildTemplateFromInvoice', () => {
   });
 });
 
+describe('invoice-derived recurring anchors', () => {
+  it.each([
+    ['2026-01-31', ['2026-02-28', '2026-03-31', '2026-04-30']],
+    ['2028-01-31', ['2028-02-29', '2028-03-31', '2028-04-30']],
+  ])(
+    'keeps day 31 after building, saving and previewing %s',
+    (issue, dates) => {
+      const now = dateKeyToMs(issue);
+      const draft = buildProfileFromInvoice(
+        { ...sampleInvoice, issuedAt: now },
+        now
+      );
+      expect(draft.anchorDay).toBe(31);
+      expect(draft.startDate).toBe(dates[0]);
+      const saved = { ...draft, ...applyScheduleOnSave(null, draft, now) };
+      expect(saved.anchorDay).toBe(31);
+      expect(previewRecurringDates(saved, saved, now)).toEqual({
+        nextPreview: dates,
+        scheduledNextDate: dates[0],
+      });
+    }
+  );
+});
+
 describe('buildInvoiceFromProfile', () => {
   const profile = {
     _id: 'prof-1',
@@ -145,6 +169,118 @@ describe('buildInvoiceFromProfile', () => {
 
 describe('applyScheduleOnSave', () => {
   const now = dateKeyToMs('2026-06-01');
+
+  const imported = {
+    name: 'Imported month end',
+    startDate: '2026-02-28',
+    nextDate: '2026-03-31',
+    anchorDay: 31,
+    interval: 'monthly',
+    every: 1,
+    active: true,
+    template: buildTemplateFromInvoice(sampleInvoice, 0),
+  };
+
+  it.each([
+    ['rename', { name: 'Renamed' }, '2026-03-31'],
+    [
+      'template edit',
+      { template: { ...imported.template, note: 'Changed' } },
+      '2026-03-31',
+    ],
+    ['pause', { active: false }, '2026-03-31'],
+    ['interval change', { interval: 'quarterly' }, '2026-08-31'],
+    ['every change', { every: 2 }, '2026-06-30'],
+    ['weekly change', { interval: 'weekly' }, '2026-06-06'],
+    ['stale edited anchor', { anchorDay: 28 }, '2026-03-31'],
+  ])('preserves an imported anchor on %s', (_label, changes, nextDate) => {
+    const edited = { ...imported, ...changes };
+    const schedule = applyScheduleOnSave(imported, edited, now);
+    expect(schedule).toEqual({ anchorDay: 31, nextDate });
+  });
+
+  it('resumes an imported anchor after missed periods without shifting the day', () => {
+    const previous = { ...imported, active: false };
+    const edited = { ...previous, active: true };
+    expect(applyScheduleOnSave(previous, edited, now)).toEqual({
+      anchorDay: 31,
+      nextDate: '2026-06-30',
+    });
+    expect(previewRecurringDates(previous, edited, now)).toEqual({
+      nextPreview: ['2026-06-30', '2026-07-31', '2026-08-31'],
+      scheduledNextDate: '2026-06-30',
+    });
+  });
+
+  it('keeps existing day 28 without guessing an original day 31', () => {
+    const previous = {
+      ...imported,
+      anchorDay: 28,
+      nextDate: '2026-03-28',
+      active: false,
+    };
+    expect(
+      applyScheduleOnSave(previous, { ...previous, active: true }, now)
+    ).toEqual({
+      anchorDay: 28,
+      nextDate: '2026-06-28',
+    });
+  });
+
+  it('uses a changed start date as the new anchor even with a stale explicit anchor', () => {
+    expect(
+      applyScheduleOnSave(
+        imported,
+        { ...imported, startDate: '2026-06-15' },
+        now
+      )
+    ).toEqual({
+      anchorDay: 15,
+      nextDate: '2026-06-15',
+    });
+  });
+
+  it.each([undefined, null, 0, 32, -1, 1.5, '31', NaN, Infinity])(
+    'falls back to the start date for invalid anchor %s',
+    anchorDay => {
+      const edited = { ...imported, anchorDay };
+      expect(
+        applyScheduleOnSave(null, edited, dateKeyToMs('2026-02-01'))
+      ).toEqual({
+        anchorDay: 28,
+        nextDate: '2026-02-28',
+      });
+      expect(
+        applyScheduleOnSave(edited, { ...edited, name: 'Renamed' }, now)
+      ).toEqual({
+        anchorDay: 28,
+        nextDate: '2026-03-31',
+      });
+    }
+  );
+
+  it('retains an explicit leap-day yearly anchor through save and resume to 2032', () => {
+    const draft = {
+      ...imported,
+      startDate: '2029-02-28',
+      nextDate: '2029-02-28',
+      interval: 'yearly',
+      anchorDay: 29,
+    };
+    const saved = {
+      ...draft,
+      ...applyScheduleOnSave(null, draft, dateKeyToMs('2028-02-29')),
+    };
+    expect(saved.anchorDay).toBe(29);
+    const paused = { ...saved, active: false };
+    const resumed = { ...paused, active: true };
+    expect(
+      previewRecurringDates(paused, resumed, dateKeyToMs('2030-01-01'))
+    ).toEqual({
+      nextPreview: ['2030-02-28', '2031-02-28', '2032-02-29'],
+      scheduledNextDate: '2030-02-28',
+    });
+  });
 
   it('new profile with past start uses first period on or after today', () => {
     const edited = {

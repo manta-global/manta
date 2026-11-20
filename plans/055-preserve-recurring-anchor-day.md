@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 3
 - **Priority:** P1
 - **Effort:** M (S=hours, M=about a day, L=multiple days; includes tests)
@@ -247,4 +247,21 @@ anchorDay is the intended day; startDate and nextDate are actual calendar dates.
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Completed locally on 2026-11-20. The initial worktree was clean at `f532637`. The prescribed drift check found no changes to the target contracts since `6e3a553`. There are no prerequisites for this plan.
+
+Creation now keeps the invoice issue-day anchor. Saving retains a valid integer anchor in 1..31 when the start date is unchanged, including interval/every changes, rename, template edits and pause/resume. A changed start date establishes its selected calendar day. Missing or invalid anchors fall back to the start-date day. Existing day-28 schedules remain day 28. The return shape remains `{ anchorDay, nextDate }`.
+
+Verification evidence:
+
+- The initial test attempt could not load Vitest because this worktree had no dependencies. `npm ci --offline` completed with exit 0 using the existing lockfile, without dependency changes. Node was `v24.22.1`.
+- Before the fix, `npx vitest run app/helpers/__tests__/recurring.spec.js app/helpers/__tests__/recurringSchedule.spec.js app/helpers/__tests__/recurringRunner.spec.js app/middlewares/__tests__/RecurringMW.spec.js` exited 1 with 11 new failures and 103 passing tests. Decisive failures were `Expected 31 / Received 28` for January 2026 and `Expected 31 / Received 29` for January 2028. Saved imported anchors and yearly leap-day anchors also failed for the expected behavior.
+- The same focused command after the fix exited 0 with **116 tests passing in 4 files**. This includes save/rename/template/pause/resume persistence, imported day-31 and existing day-28 schedules, explicit start-date changes, invalid anchor bounds, interval/every and weekly behavior, leap-year previews returning to February 29 in 2032, and an actual runner flow proving deterministic unnumbered drafts, tombstones and retry behavior. Existing runner-cap checks also passed.
+- Jean `get_run_environments({ worktreeId: "85c107c4-0e7c-4c36-9378-61668d16ef73" })` returned `environments: []` before live verification. No dev server was needed. Tests used the repository's production `out/main/index.js` entry on macOS with a fresh temporary `MANTA_USER_DATA` profile, not the user's profile.
+- `npm run build && npx playwright test e2e/recurring-anchor.e2e.mjs` exited 0 with **1 test passing**. The test imports an unnumbered synthetic January 31 draft, uses Make Recurring, checks February 28/March 31/April 30 before save and after rename and reload, and exports a backup to inspect the persisted anchor. It confirms anchor 31, only the source draft, unchanged numbering and no page errors. An earlier attempt was cancelled while Electron installed; the first executed test reached the post-reload date assertions but failed at a test-only attempt to close an already closed detail drawer. Removing that incorrect step produced the passing run.
+- Agent-browser acceptance used the same production entry and a separate synthetic profile. The CLI core and Electron guides were read first. `agent-browser --session manta-055 connect 54440` attached to the actual dynamically assigned CDP port; `tab t1` selected Manta. Snapshot-driven clicks selected Make Recurring, saved, reopened Edit Schedule, renamed, saved and reopened again. The final snapshot showed February 28, March 31 and April 30. The snapshot is in `/tmp/manta-055-agent-browser.txt`. The acceptance app was closed and its temporary profile removed.
+- `npm run lint` exited 0. `npm run format:check` exited 0 for all 409 matched files. `git diff --check` exited 0. Deslop and manual diff inspection completed before commit.
+- `git diff --name-only` and `git status --short` showed only assigned scope files plus the user-requested untracked `.ai/todo-core.md` and `.ai/results-core.md`. `plans/README.md` and other plans were left unchanged per the user's explicit instruction.
+
+Security review found no changed IPC or filesystem boundaries. Explicit anchors are accepted only as integers in 1..31, with no coercion. The fix changes no numbering, draft-only output, invoice IDs, tombstones, import migration, or privileged sender checks. No production data was used.
+
+No required gate remains unmet. The full suite was not run because the change is confined to recurring helpers and is covered by the required focused suite plus the production import/form/persistence/export flow. Integration contract for other lanes: `anchorDay` is the intended calendar day; `startDate` and `nextDate` are actual dates that can be clamped by short months. There is no schema or signature change and no inferred migration of existing anchors.
