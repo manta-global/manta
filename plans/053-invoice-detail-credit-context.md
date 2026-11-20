@@ -180,11 +180,12 @@ Use Node 24 (the .nvmrc version) and the existing npm installation. If dependenc
 - `app/components/invoices/InvoiceDetailSheet.jsx`
 - `app/containers/Invoices.jsx`
 - `app/containers/Contacts.jsx`
+- `app/containers/Dashboard.jsx` — review follow-up: the shared credit lookup also exposes linked-note buttons in this existing caller; mirror Contacts navigation.
 - `app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx` (create)
 - `app/containers/__tests__/Contacts.spec.js`
+- `app/containers/__tests__/Dashboard.behavior.spec.jsx` — real Redux/component regression for linked-note navigation and invoice-sheet closure.
 - `e2e/invoice-details.e2e.mjs` (create)
-- `plans/README.md` — update this row only.
-- `plans/053-invoice-detail-credit-context.md` — completion evidence only.
+- `plans/053-invoice-detail-credit-context.md` — justified Dashboard scope extension and completion evidence. The review follow-up leaves README and other plans unchanged.
 
 **Out of scope:** all other application files, generated out/ and dist/ artifacts in Git, package/dependency upgrades, CSS/template redesign, unrelated prior audit plans and the user's production data. Generated ignored artifacts from a required build/test are allowed; do not commit them.
 
@@ -222,6 +223,7 @@ Add e2e/invoice-details.e2e.mjs using the disposable-profile launch and cleanup 
 - [x] A complete credit blocks payment and further credit creation when the existing helpers require it.
 - [x] Changes to credit documents refresh the open sheet without clearing its target; close animation retains its content.
 - [x] Contacts linked credit opens the credit-note list and the requested document.
+- [x] Dashboard linked credit closes its invoice detail and opens the credit-note list and requested document.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
@@ -265,3 +267,17 @@ Implemented locally in the invoice lane on 2026-11-20, based on 6e3a553. This wo
 - `npm run lint`, `npm run format:check`, and `git diff --check` each exited 0. `git diff --exit-code -- plans/README.md package.json package-lock.json` exited 0. Scope inspection found only this plan's allowed source/tests/evidence plus the untracked lane checklist/results. Read deslop and inspected the actual diff before committing.
 - Node v24.22.1. Dependencies were absent and reported before `npm ci --no-audit --no-fund`, which exited 0 with 742 packages. No dependency file changed.
 - Security review found no new privileged calls, external inputs, paths, or IPC trust changes. All profiles and client data are synthetic. No outstanding implementation gate. Independent review and local integration remain coordinator-owned.
+
+### Dashboard review follow-up, 2026-11-20
+
+Started from `1905877` with a clean worktree. The shared sheet now derives linked credits for every caller. Dashboard still omitted `onOpenCreditNote`, so its visible credit buttons called no handler. This justifies extending this plan's scope to the Dashboard caller and its behavior regression. No shared-sheet, settlement, persistence or navigation contract changes were needed.
+
+- Dashboard now clears its local invoice ID and dispatches `UIActions.openList('invoices', { status: 'creditNotes', openId: id })`, matching Contacts. The local callback keeps invoice selection owned by Dashboard and navigation owned by Redux.
+- Added `Dashboard.behavior.spec.jsx` using the real Dashboard, shared sheet, Redux store and reducers. Only the unrelated email host is stubbed. The test opens invoice 100, observes balance 70, clicks credit 30, checks the resulting Redux navigation request and verifies the invoice dialog closes even while Dashboard remains mounted.
+- Before implementation, `npx vitest run app/containers/__tests__/Dashboard.behavior.spec.jsx` exited 1 with `expected 'dashboard' to be 'invoices'`. Log `/tmp/manta-053-dashboard-red.log`. The initial fixture needed an explicit English locale because the global settings stub returns `someSettings`; that setup error was corrected before accepting the behavioral failure.
+- The extended production Electron regression also failed before implementation. After clicking the linked credit, `Invoice INV-PARTIAL` remained visible instead of hidden. Log `/tmp/manta-053-dashboard-e2e-red.log`.
+- After implementation, `npx vitest run app/containers/__tests__/Dashboard.behavior.spec.jsx app/containers/__tests__/Contacts.spec.js app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx` exited 0 with **7 passing tests in 3 files**. Log `/tmp/manta-053-dashboard-green.log`.
+- Jean `get_run_environments` was called before runtime verification and returned no Manta environment. The production entry needs no server. `npm run build && npx playwright test e2e/invoice-details.e2e.mjs` exited 0 with **1 passing test**. Build log `/tmp/manta-053-dashboard-build.log`; test log `/tmp/manta-053-dashboard-e2e.log`. The test creates partial and full credits through UI actions, checks all three entry points, follows each Dashboard credit link to its matching detail, checks the selected Credit Notes tab and row, and asserts no renderer errors. Its temporary `MANTA_USER_DATA` profile is removed on exit.
+- An intermediate Electron run exposed test state carried between loop iterations: the previous Dashboard link correctly left Invoices on Credit Notes. The regression now explicitly selects the Invoices tab before opening the next invoice. That failed run's disposable Electron child needed termination after teardown stalled; the final run exited normally.
+- Dependencies were absent and reported before `npm ci`, which installed 742 packages with Node v24.22.1. No dependency files changed. npm reported 11 existing moderate advisories; dependency remediation is outside this fix.
+- `npm run lint`, `npm run format:check`, `git diff --check`, and `git diff --exit-code -- plans/README.md package.json package-lock.json` exited 0. Read `.ai/lessons.md` and the deslop skill and inspected the complete source/test diff before the local commit. No extra abstraction or defensive branch was needed. README and other plans remain unchanged. No remaining issue with this review finding.

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
+import * as UIActions from '../actions/ui';
 import InvoiceDetailSheet from '../components/invoices/InvoiceDetailSheet';
 import GreetingSummary from '../components/dashboard/GreetingSummary';
 import KpiCards from '../components/dashboard/KpiCards';
@@ -38,6 +39,7 @@ const defaultLogoDataUrl = 'data:image/svg+xml;base64,' + btoa(rawLogo);
 
 export default function Dashboard() {
   const { t, i18n } = useTranslation();
+  const dispatch = useDispatch();
   const now = useNow();
   const ready = useSelector(isBootstrapReady);
   const invoices = useSelector(getInvoices);
@@ -221,6 +223,15 @@ export default function Dashboard() {
         dateFormat={dateFormat}
         t={t}
         now={now}
+        onOpenCreditNote={id => {
+          setOpenId(null);
+          dispatch(
+            UIActions.openList('invoices', {
+              status: 'creditNotes',
+              openId: id,
+            })
+          );
+        }}
       />
     </div>
   );
