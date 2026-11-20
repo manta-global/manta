@@ -86,7 +86,7 @@ async function reactInput(locator, value) {
   }, value);
 }
 
-async function createCreditedInvoice(number, client, creditAmount) {
+async function createInvoice(number, client) {
   await navigate('New Invoice');
   await reactInput(page.locator('#client-fullname'), client);
   await reactInput(
@@ -110,6 +110,10 @@ async function createCreditedInvoice(number, client, creditAmount) {
   await expect(preview).toBeVisible();
   await closeSheet(preview);
   await navigate('Invoices');
+}
+
+async function createCreditedInvoice(number, client, creditAmount) {
+  await createInvoice(number, client);
   await page.getByRole('row').filter({ hasText: number }).click();
   const detail = invoiceSheet(number);
   await detail.getByRole('button', { name: 'Invoice Actions' }).click();
@@ -306,5 +310,96 @@ test('detail and row payment forms retain edited fields and persist each payment
       .locator('dd')
   ).toHaveText('40.00');
   await closeSheet(detail);
+  expect(errors).toEqual([]);
+});
+
+test('linked drawers survive both list views and filters, while deletion and keyboard close still work', async () => {
+  await navigate('Invoices');
+  const search = page.getByRole('searchbox', { name: 'Filter Invoices' });
+  await search.fill('INV-PARTIAL');
+  await page
+    .getByRole('toolbar')
+    .getByRole('button', { name: 'Status', exact: true })
+    .click();
+  await page.getByRole('option', { name: /^Outstanding/ }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-slot="popover-content"]')).toBeHidden();
+  await page
+    .getByRole('toolbar')
+    .getByRole('button', { name: 'Client', exact: true })
+    .click();
+  await page.getByRole('option', { name: /^Partial Credit Client/ }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-slot="popover-content"]')).toBeHidden();
+  await page.getByRole('button', { name: 'INV-PARTIAL', exact: true }).click();
+  const detail = invoiceSheet('INV-PARTIAL');
+  const credit = page.getByRole('dialog', {
+    name: 'Credit Note CN-0001',
+    exact: true,
+  });
+  await detail.getByRole('button', { name: /^CN-0001/ }).click();
+  await expect(detail).toBeHidden();
+  await expect(credit).toHaveAttribute('data-open', '');
+  await credit
+    .getByRole('button', { name: /^Credits Invoice INV-PARTIAL/ })
+    .click();
+  await expect(credit).toBeHidden();
+  await expect(detail).toHaveAttribute('data-open', '');
+  await page.keyboard.press('Escape');
+  await expect(detail).toBeHidden();
+  await expect(search).toHaveValue('INV-PARTIAL');
+  await expect(
+    page
+      .getByRole('toolbar')
+      .getByRole('button', { name: /Status.*Outstanding/ })
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole('toolbar')
+      .getByRole('button', { name: /Client.*Partial Credit Client/ })
+  ).toBeVisible();
+  await expect(page.getByRole('tab', { name: /^Invoices/ })).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
+
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await page.getByRole('tab', { name: /^Credit Notes/ }).click();
+  await search.fill('CN-0001');
+  await page.getByRole('button', { name: 'CN-0001', exact: true }).click();
+  await credit
+    .getByRole('button', { name: /^Credits Invoice INV-PARTIAL/ })
+    .click();
+  await expect(credit).toBeHidden();
+  await expect(detail).toHaveAttribute('data-open', '');
+  await detail.getByRole('button', { name: /^CN-0001/ }).click();
+  await expect(detail).toBeHidden();
+  await expect(credit).toHaveAttribute('data-open', '');
+  await page.keyboard.press('Escape');
+  await expect(credit).toBeHidden();
+  await expect(search).toHaveValue('CN-0001');
+  await expect(
+    page.getByRole('tab', { name: /^Credit Notes/ })
+  ).toHaveAttribute('aria-selected', 'true');
+
+  await createInvoice('INV-DELETE', 'Deletion Client');
+  const rowButton = page.getByRole('button', {
+    name: 'INV-DELETE',
+    exact: true,
+  });
+  const deletable = invoiceSheet('INV-DELETE');
+  await rowButton.click();
+  await expect(deletable).toHaveAttribute('data-open', '');
+  await page.keyboard.press('Escape');
+  await expect(deletable).toBeHidden();
+  await expect(rowButton).toBeFocused();
+  await rowButton.click();
+  await deletable.getByRole('button', { name: 'Invoice Actions' }).click();
+  await page.getByRole('menuitem', { name: 'Delete', exact: true }).click();
+  await expect(deletable).toBeHidden();
+  await expect(
+    page.getByRole('heading', { name: 'Invoice deleted', exact: true })
+  ).toBeVisible();
+  await expect(rowButton).toHaveCount(0);
   expect(errors).toEqual([]);
 });

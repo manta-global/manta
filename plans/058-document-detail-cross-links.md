@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 7
 - **Priority:** P2
 - **Effort:** S (S=hours, M=about a day, L=multiple days; includes tests)
@@ -139,10 +139,10 @@ Extend e2e/invoice-details.e2e.mjs after plans 053/054. Open a linked credit fro
 
 ## Test plan
 
-- [ ] Both link directions remain open after all effects settle.
-- [ ] Search/status/client filters and list type do not make an existing linked target disappear.
-- [ ] Actual deletion/tombstone closes the target; missing IDs do not open a stale drawer.
-- [ ] Estimate records cannot be rendered as invoices through a list request.
+- [x] Both link directions remain open after all effects settle.
+- [x] Search/status/client filters and list type do not make an existing linked target disappear.
+- [x] Actual deletion/tombstone closes the target; missing IDs do not open a stale drawer.
+- [x] Estimate records cannot be rendered as invoices through a list request.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
@@ -152,12 +152,12 @@ The changed flow needs a real browser/Electron check; unit tests cannot prove sh
 
 ## Done criteria
 
-- [ ] `npx vitest run app/containers/__tests__/Invoices.behavior.spec.jsx` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
-- [ ] The focused production Electron check passes in a disposable profile.
+- [x] `npx vitest run app/containers/__tests__/Invoices.behavior.spec.jsx` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] The focused production Electron check passes in a disposable profile.
 
 ## STOP conditions
 
@@ -173,4 +173,15 @@ Table visibility and document existence are different rules. Future view filters
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Implemented locally on 2026-11-20 after plan 053 fa5fc7c and plan 054 4ac1026. Drift inspection found only those expected prerequisite changes. The worker made no merge or other-lane edit. plans/README.md remains unchanged under the user's coordinator-owned index instruction.
+
+- Invoices resolves its drawer target from the existing getInvoicesPageDocs selector, independently of table rows, view, search, status, and client filters. Deleted records and recurring tombstones cannot be targets. The invoice sheet uses an explicit isInvoice guard. A credit note's source link also requires a live invoice.
+- No new navigation state, timer, reopening delay, or compatibility path was added. The existing openId remains the single selected target. Actual deletion still clears it. Live checks did not reproduce a stale outgoing-drawer close callback, so no additional close guard was needed.
+- The real Redux/Invoices/component regression first exposed a test trap: a closing Base UI drawer stays in the DOM. Corrected acceptance to require data-open after effects settle, rather than visibility of retained closing content. Unsupported popup layout was left to production testing; unit coverage tests search/status and the production flow also tests client selection. Corrected accessible tab-name whitespace in jsdom.
+- Before the fix, `npx vitest run app/containers/__tests__/Invoices.behavior.spec.jsx` exited 1 with 4 behavior failures and 6 passes. Both initial list views lost the linked target's data-open attribute, filtered navigation did the same, and an explicitly deleted selected record stayed open. Log /tmp/manta-invoice-058-red.log.
+- After the fix and final test formatting, the same focused command exited 0 with 10 passing tests. Cases cover both link directions from both views, retained search/status, actual deletion, recurring and PouchDB tombstones, reopening missing targets, and estimate/unknown request rejection. Log /tmp/manta-invoice-058-unit.log.
+- Jean get_run_environments returned no environments for this worktree. The configured out/main/index.js production entry requires no server. `npm run build && npx playwright test e2e/invoice-details.e2e.mjs` exited 0 with 3 passing tests. The new flow follows links in both directions from invoice and credit-note views, retains query/status/client filters, waits through drawer transitions, closes with Escape, verifies focus return to the opening row button, and deletes an open uncredited invoice through its supported action. A successful deletion toast and vanished table row verify the deletion result. All page errors fail the suite. Every test run uses only a temporary synthetic profile and cleans it afterward. Log /tmp/manta-invoice-058-e2e.log.
+- Agent-browser reloaded the final production renderer in the disposable profile. It followed both directions from both views, waited for one remaining open target after outgoing content unmounted, and confirmed Escape preserved the selected credit-note view and CN-0001 search. Evidence /tmp/manta-invoice-058-agent-credit.txt, /tmp/manta-invoice-058-agent-invoice.txt, and /tmp/manta-invoice-058-agent-filtered-view.txt. `agent-browser --session invoice-bed75ad93af3 errors` reported no page errors. The owned browser connection and temporary app/profile were cleaned up.
+- Ran the full default unit suite once after all lane source changes because the lane touches shared details, form sessions, Redux navigation, and persistence integration. `npm test` exited 0 with 96 passed files, 4 skipped files, 1360 passed tests, 2 skipped tests, and 2 todo tests. Log /tmp/manta-invoice-final-unit.log. The separate New York suite is unchanged and was not rerun.
+- `npm run lint`, `npm run format:check`, `git diff --check`, and the protected index/dependency diff check each exited 0. Reviewed actual source and test diffs after reading deslop. Only this plan's allowed files and untracked lane notes changed. No CSS or invoice paper layout changes.
+- Security review confirms that unsupported, deleted, and tombstone records are rejected at the list-request target boundary. No privileged renderer capability, IPC trust rule, file path, external URL, or settlement rule changed. No required implementation gate remains unmet. Coordinator review and integration are the only remaining workflow steps.

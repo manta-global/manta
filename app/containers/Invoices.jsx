@@ -12,6 +12,7 @@ import {
   getAllSalesDocs,
   getCreditNotes,
   getInvoices,
+  getInvoicesPageDocs,
 } from '../reducers/InvoicesReducer';
 import {
   INVOICE_STATUS_FILTERS,
@@ -23,7 +24,7 @@ import {
 } from '../helpers/invoiceList';
 import { groupCreditNotesByInvoice } from '../helpers/creditNotes';
 import { facetOptions, matchesAny } from '../helpers/listFilters';
-import { isCreditNote } from '../helpers/docType';
+import { isCreditNote, isInvoice } from '../helpers/docType';
 import { getColumns } from '../components/invoices/columns';
 import { getCreditNoteColumns } from '../components/invoices/creditNoteColumns';
 import InvoiceDetailSheet from '../components/invoices/InvoiceDetailSheet';
@@ -57,6 +58,7 @@ export default function Invoices() {
   const invoices = useSelector(getInvoices);
   const creditNotes = useSelector(getCreditNotes);
   const allSalesDocs = useSelector(getAllSalesDocs);
+  const invoicePageDocs = useSelector(getInvoicesPageDocs);
   const dateFormat = useSelector(getDateFormat);
   const now = useNow();
 
@@ -185,14 +187,19 @@ export default function Invoices() {
     if (request.openId) setOpenId(request.openId);
   });
 
+  const openDoc = openId
+    ? invoicePageDocs.find(
+        d => d._id === openId && !d._deleted && !d.recurringTombstone
+      )
+    : null;
+
   useEffect(() => {
-    if (openId && !rows.some(r => r.id === openId)) {
+    if (openId && !openDoc) {
       setOpenId(null);
     }
-  }, [rows, openId]);
+  }, [openDoc, openId]);
 
-  const openDoc = openId ? allSalesDocs.find(d => d._id === openId) : null;
-  const openInvoice = openDoc && !isCreditNote(openDoc) ? openDoc : null;
+  const openInvoice = openDoc && isInvoice(openDoc) ? openDoc : null;
   const openCreditNote = openDoc && isCreditNote(openDoc) ? openDoc : null;
   const paymentInvoice = paymentForId
     ? invoices.find(inv => inv._id === paymentForId) || null
@@ -321,7 +328,9 @@ export default function Invoices() {
         onOpenInvoice={onOpenInvoice}
         invoiceMissing={
           openCreditNote &&
-          !allSalesDocs.some(d => d._id === openCreditNote.creditedInvoiceId)
+          !invoices.some(
+            d => d._id === openCreditNote.creditedInvoiceId && !d._deleted
+          )
         }
       />
       <RecordPaymentDialog
