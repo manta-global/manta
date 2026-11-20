@@ -345,7 +345,7 @@ Written on 2026-11-19 against `6e3a553`. The user selected all eleven findings a
 | [054](054-stable-payment-dialog-session.md) | 2 | Keep payment form input stable while open | P1 | S | LOW | 053 | TODO |
 | [055](055-preserve-recurring-anchor-day.md) | 3 | Preserve recurring billing anchors across short months | P1 | M | MED | — | DONE |
 | [056](056-shared-logo-size-contract.md) | 5 | Accept uploaded logos in PDF snapshot validation | P2 | S | LOW | — | TODO |
-| [057](057-consistent-currency-precision.md) | 6 | Use one supported currency precision range | P2 | M | MED | — | TODO |
+| [057](057-consistent-currency-precision.md) | 6 | Use one supported currency precision range | P2 | M | MED | — | DONE |
 | [058](058-document-detail-cross-links.md) | 7 | Keep linked document drawers open | P2 | S | LOW | 053, 054 | TODO |
 | [059](059-shared-email-validation.md) | 8 | Accept plus aliases consistently | P2 | S | LOW | 057 | TODO |
 | [060](060-collision-resistant-pdf-filenames.md) | 9 | Keep exported PDF filenames distinct and portable | P2 | M | MED | — | TODO |
