@@ -330,3 +330,46 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJE
 - **Preview render failure waits on the 10-second PDF timeout.** Low value.
 - **Unknown keys on settings import.** Prototype keys are already blocked. Extra keys are a smaller import issue.
 - **`syncFixtures.spec.js` asserts `true`.** It runs only when `SYNC_EINVOICE_FIXTURES=1`.
+
+
+## Follow-up audit (052–063)
+
+Written on 2026-11-19 against `6e3a553`. The user selected all eleven findings and direction option D1. These are plans for future work; no application fixes were made by this audit. Plan 063 is a design spike, not feature implementation. Plan 062 first confirms its MED-confidence locale finding in a fresh production build and may finish REJECTED with evidence. D2 (payment correction history) was not selected.
+
+### Execution order & status
+
+| Plan | Finding | Title | Priority | Effort | Risk | Depends on | Status |
+|---|---|---|---|---|---|---|---|
+| [052](052-retry-safe-invoice-migrations.md) | 1 | Make invoice migration safe to retry | P1 | M | MED | — | TODO |
+| [053](053-invoice-detail-credit-context.md) | 4 | Use complete credit context in invoice details | P1 | S | LOW | — | TODO |
+| [054](054-stable-payment-dialog-session.md) | 2 | Keep payment form input stable while open | P1 | S | LOW | 053 | TODO |
+| [055](055-preserve-recurring-anchor-day.md) | 3 | Preserve recurring billing anchors across short months | P1 | M | MED | — | TODO |
+| [056](056-shared-logo-size-contract.md) | 5 | Accept uploaded logos in PDF snapshot validation | P2 | S | LOW | — | TODO |
+| [057](057-consistent-currency-precision.md) | 6 | Use one supported currency precision range | P2 | M | MED | — | TODO |
+| [058](058-document-detail-cross-links.md) | 7 | Keep linked document drawers open | P2 | S | LOW | 053, 054 | TODO |
+| [059](059-shared-email-validation.md) | 8 | Accept plus aliases consistently | P2 | S | LOW | 057 | TODO |
+| [060](060-collision-resistant-pdf-filenames.md) | 9 | Keep exported PDF filenames distinct and portable | P2 | M | MED | — | TODO |
+| [061](061-ci-dashboard-timezone-tests.md) | 10 | Run timezone regressions in CI and releases | P2 | S | LOW | — | TODO |
+| [062](062-verify-and-load-date-locales.md) | 11 | Verify production date locales and load missing data | P3 | S | LOW | — | TODO |
+| [063](063-spike-currency-aware-catalog.md) | D1 | Specify currency-aware catalog pricing | P3 | S | LOW | 057 | TODO |
+
+### Dependency and execution notes
+
+- Execute 052 first to protect legacy data. It keeps PouchDB's idb adapter and does not guess missing historical values.
+- 053 before054: the shared invoice detail owns credit context before the payment-session fix uses it. 058 follows both and extends their shared detail-flow e2e file.
+- 057 before059: both change form validation. Keep the money contract and email policy changes separate. 063 uses 057's supported precision contract in its future acceptance matrix.
+- 055,056,060,061 and062 have no functional prerequisite. Follow numeric order for a simple sequential run. If separate agents later execute plans, serialize edits to plans/README.md and shared test files; do not let multiple agents write the same file.
+- Every plan is self-contained. Expected prerequisite changes are not drift failures; unrelated changes to a quoted contract require review before proceeding.
+- Keep the current branch/workspace. Do not create a worktree, commit, push, publish issues or open a PR without a new user instruction. No AI/tool attribution in any later authorized commit.
+- Before live verification call Jean get_run_environments; use the configured running environment. Never invent a second server/port. Electron tests must use fresh temporary MANTA_USER_DATA profiles and preserve file:// storage. No production-profile writes.
+- Tests in these plans are future acceptance gates. Audit evidence: 1335 tests passed, two skipped and two todo; lint and format passed; separate NY suite 5 passed. No live UI, installers or external invoice validators were run for the audit.
+- Run narrow test groups per plan. Run the complete unit suite once for057's shared financial contract; do not repeatedly run all checks after each edit. No source tests are needed for063's document-only spike.
+
+### Selection and rejected alternatives
+
+- Existing plans 001–051 retain their prior status and content. Findings already resolved or rejected in those plans are not re-filed here.
+- Currency precision expansion to 20 is not selected:057 aligns validation with the existing 0–8 arithmetic range and preserves saved invoice bodies.
+- Automatic repair of already corrupted migration values is not selected:052 prevents further corruption and does not invent lost data.
+- Automatic FX, automatic catalog repricing, and retroactive invoice changes are outside 063. That plan specifies a backward-compatible design before implementation.
+- A broad date-library migration is not selected:062 verifies Moment locale registration only.
+- D2 payment correction history remains an unselected product option; no plan was created for it.
