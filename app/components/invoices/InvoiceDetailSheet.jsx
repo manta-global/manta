@@ -1,6 +1,6 @@
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -64,7 +64,10 @@ import {
   getPayments,
   getStoredStatus,
 } from '../../helpers/invoice';
-import { canCreateCreditNote } from '../../helpers/creditNotes';
+import {
+  canCreateCreditNote,
+  groupCreditNotesByInvoice,
+} from '../../helpers/creditNotes';
 import { canRecordPayment } from '../../helpers/payments';
 import DueCell from './DueCell';
 import PaymentsList from './PaymentsList';
@@ -82,6 +85,8 @@ import { toEn16931 } from '../../../helpers/einvoice/toEn16931.js';
 import { isBuyerReferenceOn } from '../../../helpers/einvoice/identifiers.js';
 import { getEInvoiceIssues } from '../../../helpers/einvoice/getEInvoiceIssues.js';
 
+const EMPTY_DOCS = [];
+
 export default function InvoiceDetailSheet({
   invoice: openInvoice,
   open,
@@ -89,16 +94,21 @@ export default function InvoiceDetailSheet({
   dateFormat,
   t,
   now,
-  linkedCreditNotes: openLinkedCreditNotes = [],
   onOpenCreditNote,
 }) {
   const dispatch = useDispatch();
-  const allDocs = useSelector(getAllSalesDocs) || [];
+  const allDocs = useSelector(getAllSalesDocs) ?? EMPTY_DOCS;
   const emailInvoice = useEmailInvoice();
   const settings = useSelector(getCurrentSettings);
   const contacts = useSelector(getContacts) || [];
   const [paymentOpen, setPaymentOpen] = useState(false);
   const invoice = useSheetValue(open, openInvoice);
+  const creditByInvoice = useMemo(
+    () => groupCreditNotesByInvoice(allDocs),
+    [allDocs]
+  );
+  const openLinkedCreditNotes =
+    creditByInvoice.get(openInvoice?._id) ?? EMPTY_DOCS;
   const linkedCreditNotes = useSheetValue(open, openLinkedCreditNotes);
 
   if (!invoice) {
@@ -584,6 +594,7 @@ export default function InvoiceDetailSheet({
           invoice={invoice}
           open={paymentOpen}
           onOpenChange={setPaymentOpen}
+          creditNotes={linkedCreditNotes}
         />
       </SheetContent>
     </Sheet>

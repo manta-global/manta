@@ -21,6 +21,7 @@ import {
   useRowSelection,
 } from '../components/table/DataTable';
 import { deleteContact } from '../actions/contacts';
+import * as UIActions from '../actions/ui';
 import {
   FacetFilter,
   FilterBar,
@@ -249,6 +250,15 @@ export default function Contacts() {
         dateFormat={dateFormat}
         t={t}
         now={now}
+        onOpenCreditNote={id => {
+          setInvoiceDetailId(null);
+          dispatch(
+            UIActions.openList('invoices', {
+              status: 'creditNotes',
+              openId: id,
+            })
+          );
+        }}
       />
     </ListPage>
   );

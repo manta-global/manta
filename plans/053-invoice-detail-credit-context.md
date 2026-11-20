@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 4
 - **Priority:** P1
 - **Effort:** S (S=hours, M=about a day, L=multiple days; includes tests)
@@ -217,11 +217,11 @@ Add e2e/invoice-details.e2e.mjs using the disposable-profile launch and cleanup 
 
 ## Test plan
 
-- [ ] Invoice 100 minus issued credit 30 displays balance 70 through either entry point.
-- [ ] Draft, void, mismatched-currency and other-invoice credit notes do not reduce the balance.
-- [ ] A complete credit blocks payment and further credit creation when the existing helpers require it.
-- [ ] Changes to credit documents refresh the open sheet without clearing its target; close animation retains its content.
-- [ ] Contacts linked credit opens the credit-note list and the requested document.
+- [x] Invoice 100 minus issued credit 30 displays balance 70 through either entry point.
+- [x] Draft, void, mismatched-currency and other-invoice credit notes do not reduce the balance.
+- [x] A complete credit blocks payment and further credit creation when the existing helpers require it.
+- [x] Changes to credit documents refresh the open sheet without clearing its target; close animation retains its content.
+- [x] Contacts linked credit opens the credit-note list and the requested document.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
@@ -231,12 +231,12 @@ The changed flow needs a real browser/Electron check; unit tests cannot prove sh
 
 ## Done criteria
 
-- [ ] `npx vitest run app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx app/containers/__tests__/Contacts.spec.js` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
-- [ ] The focused production Electron check passes in a disposable profile.
+- [x] `npx vitest run app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx app/containers/__tests__/Contacts.spec.js` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] The focused production Electron check passes in a disposable profile.
 
 ## STOP conditions
 
@@ -252,4 +252,16 @@ InvoiceDetailSheet becomes the owner of its credit context; new callers must not
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Implemented locally in the invoice lane on 2026-11-20, based on 6e3a553. This worktree predates the committed plans and plan 052. Read the complete assigned plans and live workflow from the main checkout. Plan 052 is integrated on main f532637 and changes no contract used here. No merge, branch switch, or other-lane changes were made. The user assigns plans/README.md to the coordinator, so it remains unchanged.
+
+- The sheet owns a memoized credit lookup from getAllSalesDocs. Both invoice and credit context use useSheetValue to retain closing content. Invoices no longer supplies the redundant prop. Table and row-payment lookup remain intact.
+- Contacts closes its invoice detail and requests UIActions.openList('invoices', { status: 'creditNotes', openId }). Its real Redux behavior test verifies the resulting navigation state.
+- Real component tests cover 100 minus issued credit 30, invalid-note exclusion, refresh to full credit, action eligibility, linked-note navigation, and the nested payment form's 70 balance. Settlement helpers and persistence are unchanged.
+- Before the fix, the corrected regressions on the original source exited 1 with four behavior failures and one existing pass. Balance Due was absent because the sheet showed Total USD 100.00. Evidence log /tmp/manta-invoice-053-red.log.
+- After the final edits, `npx vitest run app/components/invoices/__tests__/InvoiceDetailSheet.behavior.spec.jsx app/containers/__tests__/Contacts.spec.js` exited 0 with 6 passing tests in 2 files.
+- Jean get_run_environments for b788ecb5-d87a-41be-aeb0-f552e9a9e0d9 returned no environments. The configured production Electron entry out/main/index.js needs no server. `npm run build && npx playwright test e2e/invoice-details.e2e.mjs` exited 0 with 1 passing test. It creates partial and complete credits through supported UI actions, checks both entry points, and rejects new payment and credit creation after full credit. Every run uses a fresh temporary MANTA_USER_DATA profile and removes it on exit. Log /tmp/manta-invoice-053-e2e.log.
+- During test development, corrected preview/toast selector ambiguity, client-autocomplete focus during fixture setup, and an absent-menu-item assertion racing menu opening. The final test uses the existing e2e input-event pattern and waits for the actual menu. No runtime errors are hidden.
+- Agent-browser session invoice-bed75ad93af3 connected to an OS-assigned CDP port on a separate disposable production profile. Created invoice 100 and credit 30 through UI, observed balance 70 and credited 30 from Invoices and Clients, then followed the Contacts credit link to Credit Note CN-0001 in the credit-note list. DOM evidence /tmp/manta-invoice-053-agent-contacts.txt and /tmp/manta-invoice-053-agent-link.txt.
+- `npm run lint`, `npm run format:check`, and `git diff --check` each exited 0. `git diff --exit-code -- plans/README.md package.json package-lock.json` exited 0. Scope inspection found only this plan's allowed source/tests/evidence plus the untracked lane checklist/results. Read deslop and inspected the actual diff before committing.
+- Node v24.22.1. Dependencies were absent and reported before `npm ci --no-audit --no-fund`, which exited 0 with 742 packages. No dependency file changed.
+- Security review found no new privileged calls, external inputs, paths, or IPC trust changes. All profiles and client data are synthetic. No outstanding implementation gate. Independent review and local integration remain coordinator-owned.
