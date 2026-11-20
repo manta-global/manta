@@ -19,6 +19,8 @@ vi.mock('../preview-pdf-coordinator', async importOriginal => {
 
 import path from 'node:path';
 import os from 'node:os';
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { EventEmitter } from 'node:events';
 import { BrowserWindow, ipcMain, shell } from 'electron';
 import appConfig from '../settings';
 import { runPreviewPdfJob } from '../preview-pdf-coordinator';
@@ -217,6 +219,90 @@ describe('save-pdf ipc handler', () => {
     );
     expect(new Set(jobs.map(job => job.pdfPath)).size).toBe(4);
   });
+
+  it.each(['estimate-', 'credit-note-'])(
+    'preserves all PDF exports for the same long %s ID across types',
+    async prefix => {
+      const coordinator = await vi.importActual('../preview-pdf-coordinator');
+      const exportDir = await mkdtemp(
+        path.join(os.tmpdir(), 'manta-pdf-types-')
+      );
+      const previewIpc = new EventEmitter();
+      let renderedInvoice;
+      const previewWindow = {
+        isDestroyed: () => false,
+        webContents: {
+          mainFrame: 'preview-frame',
+          send: (_channel, job) => {
+            renderedInvoice = job.invoice;
+            queueMicrotask(() => {
+              previewIpc.emit(
+                'preview-rendered',
+                {
+                  sender: previewWindow.webContents,
+                  senderFrame: 'preview-frame',
+                },
+                { requestId: job.requestId, invoiceId: job.invoice._id }
+              );
+            });
+          },
+        },
+      };
+      coordinator.__resetForTests();
+      coordinator.__setElectronForTests({
+        ipcMain: previewIpc,
+        BrowserWindow: { fromId: () => previewWindow },
+      });
+      runPreviewPdfJob.mockImplementation(coordinator.runPreviewPdfJob);
+      // Use distinct render output with real coordinator flags and disk writes.
+      writeInvoicePdf.mockImplementation(async (_win, pdfPath, options) => {
+        await writeFile(pdfPath, renderedInvoice.invoiceID, options);
+        return pdfPath;
+      });
+      store['invoice.exportDir'] = exportDir;
+      store['general.previewPDF'] = false;
+      const archive = path.join(exportDir, 'archived.pdf');
+      try {
+        await writeFile(archive, 'archived PDF');
+        const exports = [];
+        for (const docType of [
+          'invoice',
+          'estimate',
+          'creditNote',
+          'invoice',
+        ]) {
+          const content = `${docType} export ${exports.length}`;
+          const result = await savePdf(trustedEvent, {
+            ...payload,
+            invoice: {
+              ...payload.invoice,
+              _id: prefix.repeat(40),
+              docType,
+              invoiceID: content,
+            },
+            docType,
+          });
+          expect(result.ok).toBe(true);
+          expect(path.dirname(result.pdfPath)).toBe(exportDir);
+          exports.push({ ...result, content });
+        }
+        expect(
+          new Set(exports.slice(0, 3).map(result => result.pdfPath)).size
+        ).toBe(3);
+        expect(exports[3].pdfPath).toBe(exports[0].pdfPath);
+        for (const result of exports.slice(1)) {
+          expect(await readFile(result.pdfPath, 'utf8')).toBe(result.content);
+        }
+        expect(await readFile(archive, 'utf8')).toBe('archived PDF');
+        expect(await readdir(exportDir)).toHaveLength(4);
+      } finally {
+        coordinator.__resetForTests();
+        coordinator.__setElectronForTests(null);
+        writeInvoicePdf.mockReset();
+        await rm(exportDir, { recursive: true, force: true });
+      }
+    }
+  );
 
   it('does not open the file when previewPDF is off', async () => {
     store['general.previewPDF'] = false;

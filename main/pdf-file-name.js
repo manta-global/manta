@@ -36,7 +36,7 @@ function isDeviceName(stem) {
   return WINDOWS_RESERVED.has(stem.split('.')[0].toUpperCase());
 }
 
-function portableBaseId(docId, prefix) {
+function portableDocumentStem(docId, prefix) {
   if (typeof docId !== 'string' || docId.length === 0) {
     throw new Error('invalid-doc-id');
   }
@@ -51,14 +51,15 @@ function portableBaseId(docId, prefix) {
     !docId.startsWith('estimate-') &&
     !docId.startsWith('credit-note-')
   ) {
-    return docId;
+    return `${prefix}${docId}`;
   }
 
+  const generatedPrefix = prefix || 'invoice-';
   const digest = createHash('sha256').update(docId, 'utf8').digest('hex');
   // All generated parts are ASCII, so their character and byte lengths agree.
   const stemBudget =
     MAX_FILENAME_BYTES -
-    prefix.length -
+    generatedPrefix.length -
     HASH_MARKER.length -
     SHA256_HEX_BYTES -
     EXTENSION.length;
@@ -69,13 +70,14 @@ function portableBaseId(docId, prefix) {
     .replace(/[. ]+$/g, '');
   if (!stem) stem = 'document';
   if (isDeviceName(stem)) stem = `document-${stem}`.slice(0, stemBudget);
-  return `${stem}${HASH_MARKER}${digest}`;
+  return `${generatedPrefix}${stem}${HASH_MARKER}${digest}`;
 }
 
 /**
  * Ordinary lowercase IDs keep their names. Transformed IDs use their full
- * original UTF8 SHA256 digest. The reserved marker and type prefixes keep
- * literal IDs and other document types out of the generated namespace.
+ * original UTF8 SHA256 digest and an explicit document-type prefix. The
+ * reserved marker excludes literal IDs from all generated namespaces;
+ * reserved estimate/credit prefixes keep ordinary type paths distinct.
  * Existing archived PDFs are left in place; repeat exports use this mapping.
  */
 export function pdfFileName(docId, docType, exportDir) {
@@ -85,7 +87,7 @@ export function pdfFileName(docId, docType, exportDir) {
       : docType === 'creditNote'
         ? 'credit-note-'
         : '';
-  const fileName = `${prefix}${portableBaseId(docId, prefix)}${EXTENSION}`;
+  const fileName = `${portableDocumentStem(docId, prefix)}${EXTENSION}`;
   if (exportDir) {
     const resolved = path.resolve(exportDir, fileName);
     const root = path.resolve(exportDir);

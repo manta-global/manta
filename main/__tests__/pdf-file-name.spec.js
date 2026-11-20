@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 import { pdfFileName } from '../pdf-file-name.js';
 
@@ -104,6 +105,56 @@ describe('pdfFileName', () => {
       )
     );
     expect(new Set(names).size).toBe(9);
+  });
+
+  it.each(['estimate-', 'credit-note-'])(
+    'separates document types when %s repeats beyond the stem budget',
+    prefix => {
+      const id = prefix.repeat(40);
+      const names = ['invoice', 'estimate', 'creditNote'].map(type =>
+        pdfFileName(id, type, dir)
+      );
+      expect(new Set(names).size).toBe(3);
+    }
+  );
+
+  it('keeps generated type namespaces disjoint across truncation and literal IDs', () => {
+    const types = ['invoice', 'estimate', 'creditNote'];
+    const ids = new Set(['abc-123', 'invoice-abc-123', 'a/b', 'CON', '日本😀']);
+    for (const prefix of ['invoice-', 'estimate-', 'credit-note-']) {
+      for (const count of [1, 11, 12, 15, 16, 20, 40]) {
+        ids.add(prefix.repeat(count));
+        ids.add(`${prefix.repeat(count)}ABC`);
+        ids.add(`${prefix.repeat(count)}--manta-literal`);
+      }
+    }
+    // Feed generated basenames back as IDs, including case variants.
+    for (const type of types) {
+      const literal = pdfFileName('a/b', type, dir).slice(0, -4);
+      ids.add(literal);
+      ids.add(literal.replace('--manta-', '--MANTA-'));
+    }
+    const names = [];
+    for (const id of ids) {
+      const digest = createHash('sha256').update(id, 'utf8').digest('hex');
+      for (const type of types) {
+        const name = pdfFileName(id, type, dir);
+        names.push(name.toLowerCase());
+        expect(name).toMatch(/^[a-z0-9._-]+\.pdf$/);
+        expect(Buffer.byteLength(name)).toBeLessThanOrEqual(255);
+        expect(path.dirname(path.resolve(dir, name))).toBe(path.resolve(dir));
+        expect(pdfFileName(id, type, dir)).toBe(name);
+        if (name.includes('--manta-')) {
+          const prefix = type === 'creditNote' ? 'credit-note-' : `${type}-`;
+          expect(name.startsWith(prefix)).toBe(true);
+          expect(name.endsWith(`--manta-${digest}.pdf`)).toBe(true);
+        }
+      }
+    }
+    expect(new Set(names).size).toBe(ids.size * types.length);
+    expect(pdfFileName('invoice-abc-123', 'invoice', dir)).toBe(
+      'invoice-abc-123.pdf'
+    );
   });
 
   it('preserves ordinary IDs at the existing length limit', () => {
