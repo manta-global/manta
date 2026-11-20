@@ -42,16 +42,18 @@ import {
   startOfDay,
 } from '../../helpers/payments';
 
+const EMPTY_CREDIT_NOTES = [];
+
 export default function RecordPaymentDialog({
   invoice,
   open,
   onOpenChange,
-  creditNotes = [],
+  creditNotes = EMPTY_CREDIT_NOTES,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const formId = useId();
-  const paymentIdRef = useRef(null);
+  const sessionRef = useRef(null);
   const [amountRaw, setAmountRaw] = useState('');
   const [date, setDate] = useState(() => new Date());
   const [method, setMethod] = useState('bank');
@@ -61,9 +63,17 @@ export default function RecordPaymentDialog({
 
   useEffect(() => {
     if (!open || !invoice) {
+      sessionRef.current = null;
       return;
     }
-    paymentIdRef.current = crypto.randomUUID();
+    if (sessionRef.current?.invoiceId === invoice._id) {
+      return;
+    }
+    sessionRef.current = {
+      invoiceId: invoice._id,
+      paymentId: crypto.randomUUID(),
+      pending: false,
+    };
     setAmountRaw(
       formatAmountInput(getBalanceDue(invoice, creditNotes), invoice.currency)
     );
@@ -71,6 +81,7 @@ export default function RecordPaymentDialog({
     setMethod('bank');
     setNote('');
     setSubmitted(false);
+    setPending(false);
   }, [open, invoice, creditNotes]);
 
   if (!invoice) {
@@ -93,6 +104,10 @@ export default function RecordPaymentDialog({
 
   async function handleSubmit(event) {
     event.preventDefault();
+    const session = sessionRef.current;
+    if (!session || session.pending || session.invoiceId !== invoice._id) {
+      return;
+    }
     setSubmitted(true);
     const dayMs = startOfDay(date.getTime());
     const fieldErrors = getPaymentErrors(
@@ -108,16 +123,21 @@ export default function RecordPaymentDialog({
     if (!parsed) {
       return;
     }
+    session.pending = true;
     setPending(true);
     const ok = await dispatch(
       recordPayment(invoice._id, {
-        id: paymentIdRef.current,
+        id: session.paymentId,
         amount: parsed.value,
         date: dayMs,
         method,
         note: note.trim(),
       })
     );
+    session.pending = false;
+    if (sessionRef.current !== session) {
+      return;
+    }
     setPending(false);
     if (ok === true) {
       onOpenChange(false);
