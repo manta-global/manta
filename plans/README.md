@@ -350,7 +350,7 @@ Written on 2026-11-19 against `6e3a553`. The user selected all eleven findings a
 | [059](059-shared-email-validation.md) | 8 | Accept plus aliases consistently | P2 | S | LOW | 057 | DONE |
 | [060](060-collision-resistant-pdf-filenames.md) | 9 | Keep exported PDF filenames distinct and portable | P2 | M | MED | — | DONE |
 | [061](061-ci-dashboard-timezone-tests.md) | 10 | Run timezone regressions in CI and releases | P2 | S | LOW | — | DONE |
-| [062](062-verify-and-load-date-locales.md) | 11 | Verify production date locales and load missing data | P3 | S | LOW | — | TODO |
+| [062](062-verify-and-load-date-locales.md) | 11 | Verify production date locales and load missing data | P3 | S | LOW | — | DONE |
 | [063](063-spike-currency-aware-catalog.md) | D1 | Specify currency-aware catalog pricing | P3 | S | LOW | 057 | DONE |
 
 ### Dependency and execution notes
