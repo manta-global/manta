@@ -646,6 +646,7 @@ describe('mail-safe new-recipient validation', () => {
     'user@example.com',
     'billing+accounts@example.com',
     '  billing+accounts@example.com  ',
+    'first.last+accounts@billing.example.technology',
   ])('accepts %s on final save', email => {
     const f = form();
     f.recipient.new.email = email;
@@ -658,6 +659,13 @@ describe('mail-safe new-recipient validation', () => {
     'missing-at',
     '@example.com',
     'local@',
+    '.a@example.com',
+    'a.@example.com',
+    'a..b@example.com',
+    'a@-example.com',
+    'a@example-.com',
+    'a@example..com',
+    'a@example.123',
     'a@example.com,b@example.com',
     'a@example.com;b@example.com',
     'a b@example.com',

@@ -272,6 +272,7 @@ describe('mail-safe contact email validation', () => {
     'user@example.com',
     'billing+accounts@example.com',
     '  billing+accounts@example.com  ',
+    'first.last+accounts@billing.example.technology',
   ])('accepts and trims %s', email => {
     const contact = { fullname: 'Billing', email };
     expect(getContactErrors(contact)).toEqual({});
@@ -281,6 +282,13 @@ describe('mail-safe contact email validation', () => {
     'missing-at',
     '@example.com',
     'local@',
+    '.a@example.com',
+    'a.@example.com',
+    'a..b@example.com',
+    'a@-example.com',
+    'a@example-.com',
+    'a@example..com',
+    'a@example.123',
     'a@example.com,b@example.com',
     'a@example.com;b@example.com',
     'a b@example.com',

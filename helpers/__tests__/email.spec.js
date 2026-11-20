@@ -139,6 +139,30 @@ describe('buildMailto', () => {
       'invalid-recipient'
     );
   });
+
+  it.each([
+    '.a@example.com',
+    'a.@example.com',
+    'a..b@example.com',
+    'a@-example.com',
+    'a@example-.com',
+    'a@example..com',
+    'a@example.123',
+    'a%0D%0ABcc=other@example.com',
+  ])('rejects malformed recipient %s before encoding', to => {
+    expect(() => buildMailto({ to })).toThrow('invalid-recipient');
+  });
+
+  it('encodes a dotted plus alias with a modern TLD as one recipient', () => {
+    expect(
+      buildMailto({
+        to: '  first.last+accounts@billing.example.technology  ',
+        subject: 'Invoice & receipt',
+      }).url
+    ).toBe(
+      'mailto:first.last%2Baccounts@billing.example.technology?subject=Invoice%20%26%20receipt'
+    );
+  });
 });
 
 describe('assertMailtoUrl', () => {
@@ -223,6 +247,15 @@ describe('validateEmailRequest', () => {
   it('normalizes valid request', () => {
     expect(validateEmailRequest(base).invoiceId).toBe('inv1');
   });
+
+  it.each(['.a@example.com', 'a@-example.com', 'a@example..com'])(
+    'rejects malformed draft recipient %s at the main-process boundary',
+    to => {
+      expect(() =>
+        validateEmailRequest({ ...base, draft: { ...base.draft, to } })
+      ).toThrow('invalid-request');
+    }
+  );
 
   it('ignores legacy source and previewToken fields', () => {
     const out = validateEmailRequest({

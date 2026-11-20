@@ -101,9 +101,8 @@ export function resolveRecipient(invoice, contacts) {
     if (typeof raw !== 'string') {
       continue;
     }
-    const trimmed = raw.trim();
-    if (isValidEmail(trimmed)) {
-      return { email: trimmed, contact };
+    if (isValidEmail(raw)) {
+      return { email: raw.trim(), contact };
     }
   }
   return { email: '', contact };
