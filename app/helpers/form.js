@@ -1,3 +1,4 @@
+import { isValidEmail } from '../../helpers/emailAddress.js';
 import { isSupportedFraction } from '../../helpers/money.js';
 import * as dialog from '@/lib/dialog';
 import { isEmpty, pick, includes, omit } from 'lodash';
@@ -21,9 +22,6 @@ import { getDocType } from './docType';
 import { getDefaultValidUntil, normalizeValidDays } from './estimate';
 import { getCreditedTotal, getInvoiceTotal, roundMoney } from './invoice';
 import { isBuyerReferenceOn } from '../../helpers/einvoice/identifiers.js';
-
-const EMAIL_RE =
-  /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
 
 export function isBlankRow(row) {
   const noDesc = !row.description || String(row.description).trim() === '';
@@ -178,7 +176,7 @@ export function getRecipientErrors(recipient, mode) {
       };
     }
     const errors = {};
-    if (!EMAIL_RE.test(recipient.new.email)) {
+    if (!isValidEmail(recipient.new.email)) {
       errors['recipient.email'] = 'dialog:validation:recipient:email:message';
     }
     return errors;

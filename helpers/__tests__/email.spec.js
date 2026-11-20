@@ -253,3 +253,20 @@ describe('isValidEmail', () => {
     expect(isValidEmail('user@example.com, x@y.z')).toBe(false);
   });
 });
+
+it('encodes a trimmed plus alias and rejects header/query or recipient injection', () => {
+  expect(buildMailto({ to: '  billing+accounts@example.com  ' }).url).toBe(
+    'mailto:billing%2Baccounts@example.com'
+  );
+  for (const to of [
+    'a@example.com,b@example.com',
+    'a@example.com;b@example.com',
+    'a@example.com?subject=x',
+    'a&b@example.com',
+    'a#b@example.com',
+    'a@example.com\r\n',
+    '\r\na@example.com',
+  ]) {
+    expect(() => buildMailto({ to })).toThrow('invalid-recipient');
+  }
+});

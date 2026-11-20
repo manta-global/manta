@@ -1,10 +1,8 @@
+import { isValidEmail } from '../../helpers/emailAddress.js';
 import { COUNTRY_CODES } from '../../helpers/einvoice/codes.js';
 import { getBalanceDue, getDisplayStatus, onlyInvoices } from './invoice';
 import { groupCreditNotesByInvoice } from './creditNotes';
 import { normalize } from './commandSearch';
-
-export const EMAIL_REGEX =
-  /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
 
 export function getContactErrors(data) {
   const errors = {};
@@ -15,7 +13,7 @@ export function getContactErrors(data) {
   const email = data?.email;
   if (email === undefined || String(email).trim() === '') {
     errors.email = 'contacts:errors:emailRequired';
-  } else if (!EMAIL_REGEX.test(String(email).trim())) {
+  } else if (!isValidEmail(email)) {
     errors.email = 'contacts:errors:emailInvalid';
   }
   const countryCode = String(data?.postalAddress?.countryCode ?? '').trim();
