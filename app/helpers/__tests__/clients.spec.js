@@ -266,3 +266,34 @@ describe('getClientBalanceStatus', () => {
     ).toBe('settled');
   });
 });
+
+describe('mail-safe contact email validation', () => {
+  it.each([
+    'user@example.com',
+    'billing+accounts@example.com',
+    '  billing+accounts@example.com  ',
+  ])('accepts and trims %s', email => {
+    const contact = { fullname: 'Billing', email };
+    expect(getContactErrors(contact)).toEqual({});
+    expect(buildContact(contact, null, 1).email).toBe(email.trim());
+  });
+  it.each([
+    'missing-at',
+    '@example.com',
+    'local@',
+    'a@example.com,b@example.com',
+    'a@example.com;b@example.com',
+    'a b@example.com',
+    'a\nb@example.com',
+    'a\rb@example.com',
+    '\r\na@example.com',
+    'a@example.com\r\n',
+    'a@example.com?subject=x',
+    'a&b@example.com',
+    'a#b@example.com',
+  ])('rejects %s', email => {
+    expect(getContactErrors({ fullname: 'Billing', email }).email).toBe(
+      'contacts:errors:emailInvalid'
+    );
+  });
+});

@@ -6,7 +6,7 @@
 
 ## Status
 
-- **State:** TODO
+- **State:** DONE
 - **Audit finding:** 8
 - **Priority:** P2
 - **Effort:** S (S=hours, M=about a day, L=multiple days; includes tests)
@@ -161,11 +161,11 @@ Add e2e/email-alias.e2e.mjs with a disposable profile. Create a contact using a 
 
 ## Test plan
 
-- [ ] Plus aliases pass contact, final-form and email draft validation.
-- [ ] All boundaries apply the same trim policy.
-- [ ] Recipient lists and CR/LF/query injection remain rejected.
-- [ ] Existing mailto length limits, escaping and template behavior remain unchanged.
-- [ ] The pure validator imports no app-layer module and introduces no circular dependency.
+- [x] Plus aliases pass contact, final-form and email draft validation.
+- [x] All boundaries apply the same trim policy.
+- [x] Recipient lists and CR/LF/query injection remain rejected.
+- [x] Existing mailto length limits, escaping and template behavior remain unchanged.
+- [x] The pure validator imports no app-layer module and introduces no circular dependency.
 
 Use the behavior-test and IPC patterns described in Conventions. New behavior tests must exercise the real logic, even when unrelated services are stubbed.
 
@@ -175,12 +175,12 @@ The changed flow needs a real browser/Electron check; unit tests cannot prove sh
 
 ## Done criteria
 
-- [ ] `npx vitest run helpers/__tests__/emailAddress.spec.js helpers/__tests__/email.spec.js app/helpers/__tests__/clients.spec.js app/helpers/__tests__/form.spec.js` exits0 with the listed regressions.
-- [ ] `npm run lint` and `npm run format:check` exit 0.
-- [ ] `git diff --check` exits0.
-- [ ] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
-- [ ] The index row and this plan's completion notes contain actual verification results, not future promises.
-- [ ] The focused production Electron check passes in a disposable profile.
+- [x] `npx vitest run helpers/__tests__/emailAddress.spec.js helpers/__tests__/email.spec.js app/helpers/__tests__/clients.spec.js app/helpers/__tests__/form.spec.js` exits0 with the listed regressions.
+- [x] `npm run lint` and `npm run format:check` exit 0.
+- [x] `git diff --check` exits0.
+- [x] `git diff --name-only` and `git status --short` contain no new edits outside Scope relative to the recorded starting state.
+- [x] The index row and this plan's completion notes contain actual verification results, not future promises.
+- [x] The focused production Electron check passes in a disposable profile.
 
 ## STOP conditions
 
@@ -196,4 +196,18 @@ Keep the validator in helpers, which both main and renderer can import. Public f
 
 ## Completion evidence
 
-Not executed. Record exact commands, results, changed behavior and any remaining block here. Do not claim a live check from unit tests or a build alone.
+Implemented after plan 057, commit `f752152`, in this worktree. The baseline email source matched the plan anchors. Plan 056 is concurrent in the core lane; this change uses the existing email boundary and leaves logo/PDF limits for coordinator integration.
+
+- `npx vitest run helpers/__tests__/emailAddress.spec.js helpers/__tests__/email.spec.js app/helpers/__tests__/clients.spec.js app/helpers/__tests__/form.spec.js` first exited 1 with 9 failed and 154 passed. Contact/final-form boundaries rejected plus aliases and trimmed aliases; the email boundary accepted surrounding CR/LF. Pure address tests initially imported the existing public validator so the red run proved behavior rather than a missing module. After extraction, they import the pure module. The final command exited 0 with 163 tests passed.
+- `helpers/emailAddress.js` exports `isValidEmail` with no imports. It accepts ordinary addresses and plus aliases, trims surrounding whitespace for validation, and rejects CR/LF before trimming. Internal whitespace, empty parts, recipient lists and query/header syntax remain rejected. No RFC-wide mailbox expansion was attempted.
+- `helpers/email.js` imports and re-exports the pure binding. Its app-layer import is removed. Contacts and final-form validation import the same pure function. A repository search found no other EMAIL_REGEX consumer, so the old export and both local regex copies were removed without a compatibility layer.
+- Existing contact normalization still trims saved addresses. The final-form helper now accepts the same trimmed input policy. Mailto tests verify the exact encoded plus-alias output and rejection of CR/LF and recipient/query injection. Existing length limits, escaping and templates pass their real helper tests.
+- Jean `get_run_environments({ worktreeId: "2f2591ca-6a22-4e0c-bb28-7ba4ce1707f7" })` returned no environments. No server was needed. The production test uses the repository's existing `out/main/index.js`, fresh temporary `MANTA_USER_DATA`, and no dev server or fixed port.
+- `npm run build && npx playwright test e2e/email-alias.e2e.mjs` exited 0. One production Electron test passed. It creates `billing+accounts@example.com`, reloads and reopens the contact editor, finalizes a distinct `invoices+new@example.com` recipient, verifies the saved preview, reloads and reopens the persisted invoice. No mail client is launched.
+- Earlier automated attempts failed test selectors: the empty Clients page has two New Client buttons; a Close lookup on the preview dialog timed out. The final test selects the first New Client action, waits for the actual sheet to be visible, and reloads the saved preview to prove persistence. One premature rerun still used the old duplicate selector. These failed attempts are not acceptance evidence.
+- Agent-browser session `money-8b900f45a6cd` separately drove the built app in a disposable synthetic profile. It created the plus-alias contact, reloaded and reopened Edit Client with the exact address, saved the new-recipient invoice, read the exact alias in its preview, reloaded and reopened Edit Invoice, and read the exact alias in its linked client card. The session was closed. No real user profile was used.
+- `npm test` ran once at the final shared implementation and passed 1454 tests, with 2 skipped and 2 todo. Later changes only corrected Electron test selectors and added completion evidence.
+- `npm run lint`, `npm run format:check` and `git diff --check` exited 0. The precommit diff was inspected with the deslop skill. Only this plan's allowed files are in its commit. The operator reserves the shared index for the coordinator, so `plans/README.md` remains untouched.
+- Security inspection confirmed one-recipient validation, rejection of CR/LF and query separators, pure main/renderer-safe imports, and unchanged IPC main-frame, URL scheme, request bounds and PDF path checks.
+
+No required 059 implementation gate remains unmet. Coordinator integration must retain the pure validator import/re-export when combining the concurrent 056 logo-limit and 060 PDF-name changes in `helpers/email.js`. No PR, push, publication, branch switch, worktree operation or merge was performed.

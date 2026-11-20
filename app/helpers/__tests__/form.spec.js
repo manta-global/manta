@@ -640,3 +640,37 @@ describe('currency precision save boundary', () => {
     }
   );
 });
+
+describe('mail-safe new-recipient validation', () => {
+  it.each([
+    'user@example.com',
+    'billing+accounts@example.com',
+    '  billing+accounts@example.com  ',
+  ])('accepts %s on final save', email => {
+    const f = form();
+    f.recipient.new.email = email;
+    expect(getFormErrors(f, 'final')).toEqual({});
+    expect(
+      getInvoiceData(f, { defaultCurrency: currency }).recipient.email.trim()
+    ).toBe(email.trim());
+  });
+  it.each([
+    'missing-at',
+    '@example.com',
+    'local@',
+    'a@example.com,b@example.com',
+    'a@example.com;b@example.com',
+    'a b@example.com',
+    'a\nb@example.com',
+    'a\rb@example.com',
+    '\r\na@example.com',
+    'a@example.com\r\n',
+    'a@example.com?subject=x',
+    'a&b@example.com',
+    'a#b@example.com',
+  ])('rejects %s on final save', email => {
+    const f = form();
+    f.recipient.new.email = email;
+    expect(getFormErrors(f, 'final')).toHaveProperty('recipient.email');
+  });
+});

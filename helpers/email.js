@@ -1,4 +1,6 @@
-import { EMAIL_REGEX } from '../app/helpers/clients.js';
+import { isValidEmail } from './emailAddress.js';
+
+export { isValidEmail } from './emailAddress.js';
 
 export const MAILTO_MAX_LENGTH = 1800;
 export const OPEN_EXTERNAL_MAX = 2081;
@@ -28,22 +30,6 @@ const WINDOWS_RESERVED = new Set([
   'LPT8',
   'LPT9',
 ]);
-
-const INVALID_EMAIL_CHARS = /[,;?&#<>"\s]/;
-
-const EMAIL_REGEX_PLUS_LOCAL =
-  /^([a-zA-Z0-9_\.\-+])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
-
-export function isValidEmail(s) {
-  if (typeof s !== 'string') {
-    return false;
-  }
-  const trimmed = s.trim();
-  if (!trimmed || INVALID_EMAIL_CHARS.test(trimmed)) {
-    return false;
-  }
-  return EMAIL_REGEX.test(trimmed) || EMAIL_REGEX_PLUS_LOCAL.test(trimmed);
-}
 
 export function fillTemplate(template, vars) {
   if (typeof template !== 'string') {
