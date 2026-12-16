@@ -1,0 +1,7 @@
+APPROVED — immutable `f7bd4dd` against `4ac1026`.
+
+Links preserve view, query, and filters. Deletion/tombstones close targets; estimates and unknown documents cannot open in the invoice sheet. No actionable correctness, security, comments, or deslop findings.
+
+Fresh focused run passed 10/10 tests. Inspected real Redux/component assertions, Electron assertions, recorded 3/3 Electron results, and browser evidence.
+
+No edits or repository mutations.

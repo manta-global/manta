@@ -1,0 +1,9 @@
+**P2 — Dashboard now exposes credit-note buttons that do nothing.** [InvoiceDetailSheet.jsx:110](/Users/james/Code/jamesso/manta/app/components/invoices/InvoiceDetailSheet.jsx:110)
+
+Open a credited invoice from Dashboard’s Recent Invoices. The new shared lookup displays its credit-note buttons, but [Dashboard.jsx:215](/Users/james/Code/jamesso/manta/app/containers/Dashboard.jsx:215) supplies no `onOpenCreditNote`. Clicking a note silently does nothing at InvoiceDetailSheet.jsx:434. Previously Dashboard supplied no credit context, so these buttons were absent.
+
+**Required fix:** provide navigation for this caller, either through Dashboard wiring or a shared fallback that closes the sheet and dispatches `UIActions.openList('invoices', { status: 'creditNotes', openId: id })`.
+
+The retained closing context, credit eligibility, Contacts navigation contract, and nested payment credit wiring are correct by source inspection. The committed tests contain meaningful behavioral assertions; the six-test count includes one export smoke test. Tests were inspected, not rerun. Commit-range whitespace validation passed.
+
+Pre-existing, nonblocking: Invoices’ linked-credit navigation is cleared by its rows-only effect at Invoices.jsx:188–191; this is unchanged from `f532637`.

@@ -1,0 +1,5 @@
+APPROVED
+
+`c2cf0ca` closes both collisions against `ab11ebc`. Generated namespaces are structurally disjoint; literal-name reservations, full original UTF8 digest, byte bounds, device handling, containment, and determinism remain sound.
+
+Independent probes passed for 3,153 filenames and the immutable registered handler with the real coordinator. Disk-backed regressions verify preserved contents, repeat overwrite, and archive sentinel preservation; I inspected them but couldn’t rerun disk writes in the read-only sandbox. No changes made.

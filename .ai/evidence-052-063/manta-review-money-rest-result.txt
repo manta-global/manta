@@ -1,0 +1,9 @@
+- **Plan059 `a6f9472` against `f752152`: APPROVED.** The pure validator, public re-export and renderer consumers share one policy without adding an import cycle. Plus aliases, trim behavior, CR/LF/list/query rejection and encoded mailto safety are covered. Committed regression tests and recorded Electron reload/reopen evidence meaningfully cover persistence.
+
+- **Plan063 `0cd5322` against `a6f9472`: APPROVED.** All seven Result headings are present. The flow map matches committed call sites. Alternatives, helper contracts, cancellation, no-FX behavior, backup v7/v1–6 semantics, unknown-code visibility, precision057, scope, wording, accessibility/RTL, estimates and acceptance boundaries are specified. Only the plan changed.
+
+No introduced comments/deslop or boundary-security findings. Both parent-relative whitespace checks passed.
+
+Inherited 059 limitation, nonblocking against its parent: the existing regex still accepts `.a@example.com` and `a@-example.com`.
+
+Following **Prove It Works**, I checked immutable diffs/source and test assertions directly. Recorded test/Electron passes were inspected, not rerun. No edits, commits, merges, publication or delegation occurred.

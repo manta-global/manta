@@ -1,0 +1,11 @@
+APPROVED for `bba8294` against `f532637`.
+
+Reviewed the full committed plan, source/test diff, surrounding form/import/middleware/runner code, and production acceptance snapshot.
+
+- Monthly, leap-year, and yearly anchors are preserved.
+- Rename, template edits, pause/resume, and interval/every changes retain unchanged-start anchors.
+- Imported day 31, existing day 28, manual schedules, and intentional start-date changes follow the required rules.
+- Assertions exercise persisted values, previews, actual runner logic, deterministic draft IDs, tombstones, and unchanged numbering.
+- No blocking no-comments/deslop findings. Boundary Discipline checks found no new security boundary violation.
+
+Committed evidence records 116 focused tests and one production Electron test passing. The acceptance snapshot shows February 28, March 31, and April 30. I did not rerun tests because the checkout is at `f532637`; review used immutable committed files. No changes made.

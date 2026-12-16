@@ -1,0 +1,14 @@
+ts	phase	decision	why	evidence	result
+2026-11-20T09:26:55-06:00	052	Accept implementation after independent review	Migration readiness and idempotent shape guards	5e1276d; evidence-052-063/052-integration-evidence.md	merged in main
+2026-11-20T10:47:38-06:00	053	Accept implementation after independent review	Shared sheet lookup; Contacts and Dashboard links	fa5fc7c; evidence-052-063/manta-review-ui-fixes-result.txt	merged in main
+2026-11-20T10:54:08-06:00	054	Accept implementation after independent review	Fields and retry UUID retained with current validation	4ac1026; evidence-052-063/manta-review-ui-fixes-result.txt	merged in main
+2026-11-20T10:54:00-06:00	055	Accept implementation after independent review	Intended day retained across short months and edits	bba8294; evidence-052-063/manta-review-055-result.txt	merged in main
+2026-11-20T10:57:30-06:00	056	Accept implementation after independent review	Raw and encoded bounds agree at upload/export	d73296d; evidence-052-063/manta-review-core-rest-result.txt	merged in main
+2026-11-20T10:53:04-06:00	057	Accept implementation after independent review	0–8 validation and shared fallback; saved bodies preserved	f752152; evidence-052-063/manta-review-057-result.txt	merged in main
+2026-11-20T11:01:31-06:00	058	Accept implementation after independent review	Targets independent of filters; deletion/type guards retained	f7bd4dd; evidence-052-063/manta-review-058-result.txt	merged in main
+2026-11-20T10:54:38-06:00	059	Accept implementation after independent review	Plus aliases persist; injection rejection shared	a6f9472; evidence-052-063/manta-review-money-rest-result.txt	merged in main
+2026-11-20T11:12:49-06:00	060	Accept implementation after independent review	Full identity hash and disjoint generated namespaces	c2cf0ca; evidence-052-063/manta-review-collision-fix-result.txt	merged in main
+2026-11-20T11:04:03-06:00	061	Accept implementation after independent review	Portable child runner; CI and release wiring	ab11ebc; evidence-052-063/manta-review-core-rest-result.txt	merged in main
+2026-11-20T11:16:00-06:00	062	Accept implementation after independent review	One renderer Moment instance; nine languages and RTL	b68241f; evidence-052-063/review-locales-final.md	merged in main
+2026-11-20T10:59:33-06:00	063	Accept implementation after independent review	Complete design contract only; no catalog behavior added	0cd5322; evidence-052-063/manta-review-money-rest-result.txt	merged in main
+2026-11-20T17:27:59.861617+00:00	final	Close workflow	Integrated tests and cleanup confirmed	2f68d5f; evidence-052-063/manta-final-production.log	complete

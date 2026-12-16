@@ -1,0 +1,24 @@
+
+Running 17 tests using 1 worker
+
+(node:80629) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/currency-precision.e2e.mjs:59:1 › settings rejects unsupported precision and persists eight digits (7.5s)
+  ✓   2 e2e/currency-precision.e2e.mjs:94:1 › document save, persisted preview and PDF use the same supported precision (5.0s)
+  ✓   3 e2e/date-locales.e2e.mjs:141:3 › en: settings, main drawer and production PDF renderer localize January (8.1s)
+  ✓   4 e2e/date-locales.e2e.mjs:141:3 › de: settings, main drawer and production PDF renderer localize January (8.1s)
+  ✓   5 e2e/date-locales.e2e.mjs:141:3 › fr: settings, main drawer and production PDF renderer localize January (8.6s)
+  ✓   6 e2e/date-locales.e2e.mjs:141:3 › id: settings, main drawer and production PDF renderer localize January (8.5s)
+  ✓   7 e2e/date-locales.e2e.mjs:141:3 › it: settings, main drawer and production PDF renderer localize January (8.5s)
+  ✓   8 e2e/date-locales.e2e.mjs:141:3 › sk: settings, main drawer and production PDF renderer localize January (8.5s)
+  ✓   9 e2e/date-locales.e2e.mjs:141:3 › ur-PK: settings, main drawer and production PDF renderer localize January (8.9s)
+  ✓  10 e2e/date-locales.e2e.mjs:141:3 › zh-CN: settings, main drawer and production PDF renderer localize January (8.2s)
+  ✓  11 e2e/date-locales.e2e.mjs:141:3 › vi: settings, main drawer and production PDF renderer localize January (8.6s)
+  ✓  12 e2e/date-locales.e2e.mjs:213:1 › German to French to English switches and successive document exports keep their own language (15.4s)
+  ✓  13 e2e/email-alias.e2e.mjs:14:1 › plus aliases survive contact and new-recipient invoice saves (3.3s)
+  ✓  14 e2e/invoice-details.e2e.mjs:170:1 › invoice, client and Dashboard entry points show credit context and Dashboard opens linked notes (8.7s)
+  ✓  15 e2e/invoice-details.e2e.mjs:218:1 › detail and row payment forms retain edited fields and persist each payment once (8.8s)
+  ✓  16 e2e/invoice-details.e2e.mjs:345:1 › linked drawers survive both list views and filters, while deletion and keyboard close still work (4.1s)
+  ✓  17 e2e/recurring-anchor.e2e.mjs:59:1 › Make Recurring preserves January 31 through save, rename and reload (5.5s)
+
+  17 passed (2.4m)

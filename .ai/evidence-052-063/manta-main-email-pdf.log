@@ -1,0 +1,9 @@
+
+ RUN  v5.1.0 /Users/james/Code/jamesso/manta
+
+
+ Test Files  5 passed (5)
+      Tests  130 passed (130)
+   Start at  11:17:41
+   Duration  1.11s (environment 74%, setup 15%, transform 6%, tests 2%, import 1%, worker 1%)
+

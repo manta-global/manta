@@ -1,0 +1,1 @@
+Money worker exited0, all commits merged, only evidence/checklist untracked and copied. Coordinator found orphan synthetic Electron PID25905 still using money acceptance profile despite worker cleanup report; sent TERM before worktree cleanup. Recheck required.

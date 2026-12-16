@@ -1,0 +1,11 @@
+Reviewed each commit against its parent using committed plans, source, and tests.
+
+- **Plan056 `d73296d`: APPROVED.** All 57 focused tests pass. Upload and snapshot validation share the 2,097,152-byte raw limit and 2,796,268-character encoded cap. Post-read size checks, final raster bounds, text/depth limits, sender authorization, and maximum-logo delivery to the render job are verified.
+
+- **Plan060 `64e5c08`: P2 finding.** [main/pdf-file-name.js:59](/Users/james/jean/manta/plans-055-056-060-061-062-core/main/pdf-file-name.js:59) uses different stem budgets per document type. For `id = 'estimate-'.repeat(40)`, invoice and estimate filenames are identical. `'credit-note-'.repeat(40)` similarly collides between invoice and credit-note exports. The parent produces distinct paths.
+
+  Two in-memory assertions reproduced this through the real save handler. Both requests succeed and send the same path with overwrite flag `w`, allowing one type’s export to overwrite another’s. Fix by using one stem budget sized for the longest document-type prefix, and cover these truncation cases. The existing 53 tests pass but miss this combination. Another 33 assertions confirmed full-original UTF8 SHA256 digests, portable names, and byte budgets.
+
+- **Plan061 `ab11ebc`: APPROVED.** The unchanged runner passes all five NY tests, including when launched from `/` with parent TZ initially UTC. Real-process probes verify exit 7 propagation and nonzero results for SIGTERM, ENOENT, and a deliberate Vitest suite failure. It uses `process.execPath`, an argument array without a shell, startup TZ, and repository-root cwd. Both workflows place it after default tests and before build. Default discovery includes 97 files and excludes NY.
+
+Security, no-comments, deslop, and whitespace checks found no additional blocking issues. Tests used threads, disabled disk caches, and in-memory overlays to respect read-only access. Hosted matrix execution was not performed. No files changed or delegation occurred.

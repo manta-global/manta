@@ -1,0 +1,5 @@
+Committed locally as `c2cf0ca`: generated names now use disjoint `invoice-`, `estimate-`, and `credit-note-` prefixes, bounded ASCII stems, and full original UTF8 SHA256 digests; ordinary filenames, containment, archives, and same-document overwrite remain unchanged.
+
+Both exact collisions failed before the fix and pass afterward: 58 PDF tests and 106 narrow 056/060 interop tests pass, including disk-backed actual-handler regressions; lint, formatting, and diff checks pass.
+
+Exact commands, evidence, and namespace reasoning are appended to [results-core.md](/Users/james/jean/manta/plans-055-056-060-061-062-core/.ai/results-core.md); tracked state is clean, existing untracked evidence is preserved, and nothing was published.

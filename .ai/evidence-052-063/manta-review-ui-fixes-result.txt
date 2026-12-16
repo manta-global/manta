@@ -1,0 +1,7 @@
+- **4ac1026 against fa5fc7c — APPROVED.** Session initialization/reset is correct. Refreshes and failed saves preserve inputs and UUID. Validation uses current balances; synchronous pending protection prevents duplicate submits. Old-session completions cannot close another target, and successful close requires literal `true`. Regression tests exercise real middleware/storage; production coverage checks both entry points and persistence after restart.
+
+- **254d00f against 1905877 — APPROVED.** The previously dead Dashboard credit buttons are fixed. The callback clears local invoice selection and requests `invoices` with `status: 'creditNotes'` and the clicked ID. Component coverage checks local closure and Redux navigation; production coverage checks the matching credit detail, selected tab, and row.
+
+No actionable comments/deslop or security findings. Both commit-range whitespace checks passed.
+
+Reviewed full committed plans, source, tests, and recorded verification evidence through Git objects. Tests/builds were **not independently rerun** in this read-only session. No files changed or agents delegated.

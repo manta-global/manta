@@ -1,0 +1,5 @@
+APPROVED for `f752152` against `f532637`.
+
+No correctness/security regressions or material plan gaps found. Reviewed the full committed plan, source, tests, financial paths, backup preservation, imported-settings rejection, input hints, and comments/deslop.
+
+Read-only committed-source probes passed for all fractions 0–8 and invalid fallback cases. Vitest/Electron tests and recorded evidence were inspected, not rerun. No files changed.
