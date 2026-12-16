@@ -1,0 +1,8 @@
+{
+  "archive": "dist/mac-universal/Manta.app/Contents/Resources/app.asar",
+  "mainAndPreload": true,
+  "bothRendererEntries": true,
+  "staticIncluded": true,
+  "envAndLockAndAppSourcesExcluded": true,
+  "packagedUuid": "11.1.1"
+}

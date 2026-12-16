@@ -1,0 +1,686 @@
+
+ RUN  v5.1.0 /Users/james/jean/manta/fix-email-address-syntax
+
+ ❯ helpers/__tests__/emailAddress.spec.js (59 tests | 13 failed) 11ms
+   ❯ single mail-safe email address (59)
+     × rejects .a@example.com 4ms
+     × rejects a.@example.com 0ms
+     × rejects a..b@example.com 0ms
+     × rejects a@-example.com 0ms
+     × rejects a@example-.com 0ms
+     × rejects a@sub.-example.com 0ms
+     × rejects a@sub-.example.com 0ms
+     × rejects a@example.12 0ms
+     × rejects a@example.c0m 0ms
+     × rejects user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com 0ms
+     × rejects user@example.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0ms
+     × rejects aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com 0ms
+     × rejects aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd 0ms
+ ❯ helpers/__tests__/email.spec.js (50 tests | 8 failed) 16ms
+   ❯ buildMailto (18)
+     × rejects malformed recipient .a@example.com before encoding 4ms
+     × rejects malformed recipient a.@example.com before encoding 0ms
+     × rejects malformed recipient a..b@example.com before encoding 0ms
+     × rejects malformed recipient a@-example.com before encoding 0ms
+     × rejects malformed recipient a@example-.com before encoding 0ms
+     × rejects malformed recipient a@example.123 before encoding 0ms
+   ❯ validateEmailRequest (6)
+     × rejects malformed draft recipient .a@example.com at the main-process boundary 0ms
+     × rejects malformed draft recipient a@-example.com at the main-process boundary 0ms
+ ❯ app/helpers/__tests__/clients.spec.js (44 tests | 6 failed) 12ms
+   ❯ mail-safe contact email validation (24)
+     × rejects .a@example.com 4ms
+     × rejects a.@example.com 0ms
+     × rejects a..b@example.com 0ms
+     × rejects a@-example.com 0ms
+     × rejects a@example-.com 0ms
+     × rejects a@example.123 0ms
+stdout | app/helpers/__tests__/emailDraft.spec.js
+i18next: languageChanged someSettings
+i18next: initialized {
+  debug: true,
+  initAsync: false,
+  ns: [ 'translation' ],
+  defaultNS: 'form',
+  fallbackLng: [ 'en' ],
+  fallbackNS: false,
+  supportedLngs: false,
+  nonExplicitSupportedLngs: false,
+  load: 'all',
+  preload: false,
+  keySeparator: '.',
+  nsSeparator: ':',
+  pluralSeparator: '_',
+  contextSeparator: '_',
+  enableSelector: false,
+  partialBundledLanguages: false,
+  saveMissing: false,
+  updateMissing: false,
+  saveMissingTo: 'fallback',
+  saveMissingPlurals: true,
+  missingKeyHandler: false,
+  missingInterpolationHandler: false,
+  postProcess: false,
+  postProcessPassResolved: false,
+  returnNull: false,
+  returnEmptyString: false,
+  returnObjects: false,
+  joinArrays: false,
+  returnedObjectHandler: false,
+  parseMissingKeyHandler: false,
+  appendNamespaceToMissingKey: false,
+  appendNamespaceToCIMode: false,
+  overloadTranslationOptionHandler: [Function: overloadTranslationOptionHandler],
+  interpolation: {
+    escapeValue: false,
+    prefix: '{{',
+    suffix: '}}',
+    formatSeparator: ',',
+    unescapePrefix: '-',
+    nestingPrefix: '$t(',
+    nestingSuffix: ')',
+    nestingOptionsSeparator: ',',
+    maxReplaces: 1000,
+    skipOnVariables: true,
+    function: [Function: function],
+    format: [Function: bound format]
+  },
+  cacheInBuiltFormats: true,
+  lng: 'someSettings',
+  resources: {
+    de: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    en: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    fr: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    id: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    it: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    sk: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    'ur-PK': {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    vi: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    'zh-CN': {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    }
+  },
+  react: { useSuspense: false },
+  ignoreJSONStructure: true
+}
+
+ ❯ app/helpers/__tests__/emailDraft.spec.js (18 tests | 4 failed) 24ms
+   ❯ resolveRecipient (8)
+     × falls back from invalid stored contact email .a@example.com 5ms
+     × falls back from invalid stored contact email a@-example.com 1ms
+     × falls back from invalid stored contact email 
+a@example.com 1ms
+     × falls back from invalid stored contact email a@example.com
+ 0ms
+stdout | app/helpers/__tests__/form.spec.js
+i18next: languageChanged someSettings
+i18next: initialized {
+  debug: true,
+  initAsync: false,
+  ns: [ 'translation' ],
+  defaultNS: 'form',
+  fallbackLng: [ 'en' ],
+  fallbackNS: false,
+  supportedLngs: false,
+  nonExplicitSupportedLngs: false,
+  load: 'all',
+  preload: false,
+  keySeparator: '.',
+  nsSeparator: ':',
+  pluralSeparator: '_',
+  contextSeparator: '_',
+  enableSelector: false,
+  partialBundledLanguages: false,
+  saveMissing: false,
+  updateMissing: false,
+  saveMissingTo: 'fallback',
+  saveMissingPlurals: true,
+  missingKeyHandler: false,
+  missingInterpolationHandler: false,
+  postProcess: false,
+  postProcessPassResolved: false,
+  returnNull: false,
+  returnEmptyString: false,
+  returnObjects: false,
+  joinArrays: false,
+  returnedObjectHandler: false,
+  parseMissingKeyHandler: false,
+  appendNamespaceToMissingKey: false,
+  appendNamespaceToCIMode: false,
+  overloadTranslationOptionHandler: [Function: overloadTranslationOptionHandler],
+  interpolation: {
+    escapeValue: false,
+    prefix: '{{',
+    suffix: '}}',
+    formatSeparator: ',',
+    unescapePrefix: '-',
+    nestingPrefix: '$t(',
+    nestingSuffix: ')',
+    nestingOptionsSeparator: ',',
+    maxReplaces: 1000,
+    skipOnVariables: true,
+    function: [Function: function],
+    format: [Function: bound format]
+  },
+  cacheInBuiltFormats: true,
+  lng: 'someSettings',
+  resources: {
+    de: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    en: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    fr: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    id: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    it: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    sk: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    'ur-PK': {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    vi: {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    },
+    'zh-CN': {
+      app: [Object],
+      common: [Object],
+      contacts: [Object],
+      items: [Object],
+      dashboard: [Object],
+      email: [Object],
+      dialog: [Object],
+      form: [Object],
+      invoices: [Object],
+      estimates: [Object],
+      messages: [Object],
+      preview: [Object],
+      settings: [Object],
+      recurring: [Object]
+    }
+  },
+  react: { useSuspense: false },
+  ignoreJSONStructure: true
+}
+
+ ❯ app/helpers/__tests__/form.spec.js (86 tests | 6 failed) 20ms
+   ❯ mail-safe new-recipient validation (24)
+     × rejects .a@example.com on final save 3ms
+     × rejects a.@example.com on final save 0ms
+     × rejects a..b@example.com on final save 0ms
+     × rejects a@-example.com on final save 0ms
+     × rejects a@example-.com on final save 0ms
+     × rejects a@example.123 on final save 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  helpers/__tests__/email.spec.js > buildMailto > rejects malformed recipient .a@example.com before encoding
+ FAIL  helpers/__tests__/email.spec.js > buildMailto > rejects malformed recipient a.@example.com before encoding
+ FAIL  helpers/__tests__/email.spec.js > buildMailto > rejects malformed recipient a..b@example.com before encoding
+ FAIL  helpers/__tests__/email.spec.js > buildMailto > rejects malformed recipient a@-example.com before encoding
+ FAIL  helpers/__tests__/email.spec.js > buildMailto > rejects malformed recipient a@example-.com before encoding
+ FAIL  helpers/__tests__/email.spec.js > buildMailto > rejects malformed recipient a@example.123 before encoding
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ helpers/__tests__/email.spec.js:153:39
+    151|     'a%0D%0ABcc=other@example.com',
+    152|   ])('rejects malformed recipient %s before encoding', to => {
+    153|     expect(() => buildMailto({ to })).toThrow('invalid-recipient');
+       |                                       ^
+    154|   });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯
+
+ FAIL  helpers/__tests__/email.spec.js > validateEmailRequest > rejects malformed draft recipient .a@example.com at the main-process boundary
+ FAIL  helpers/__tests__/email.spec.js > validateEmailRequest > rejects malformed draft recipient a@-example.com at the main-process boundary
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ helpers/__tests__/email.spec.js:256:9
+    254|       expect(() =>
+    255|         validateEmailRequest({ ...base, draft: { ...base.draft, to } })
+    256|       ).toThrow('invalid-request');
+       |         ^
+    257|     }
+    258|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯
+
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects .a@example.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a.@example.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a..b@example.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a@-example.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a@example-.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a@sub.-example.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a@sub-.example.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a@example.12
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects a@example.c0m
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects user@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects user@example.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com
+ FAIL  helpers/__tests__/emailAddress.spec.js > single mail-safe email address > rejects aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ helpers/__tests__/emailAddress.spec.js:70:33
+     68|     123,
+     69|   ])('rejects %s', email => {
+     70|     expect(isValidEmail(email)).toBe(false);
+       |                                 ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯
+
+ FAIL  app/helpers/__tests__/clients.spec.js > mail-safe contact email validation > rejects .a@example.com
+ FAIL  app/helpers/__tests__/clients.spec.js > mail-safe contact email validation > rejects a.@example.com
+ FAIL  app/helpers/__tests__/clients.spec.js > mail-safe contact email validation > rejects a..b@example.com
+ FAIL  app/helpers/__tests__/clients.spec.js > mail-safe contact email validation > rejects a@-example.com
+ FAIL  app/helpers/__tests__/clients.spec.js > mail-safe contact email validation > rejects a@example-.com
+ FAIL  app/helpers/__tests__/clients.spec.js > mail-safe contact email validation > rejects a@example.123
+AssertionError: expected undefined to be 'contacts:errors:emailInvalid' // Object.is equality
+
+- Expected:
+"contacts:errors:emailInvalid"
+
++ Received:
+undefined
+
+ ❯ app/helpers/__tests__/clients.spec.js:303:68
+    301|     'a#b@example.com',
+    302|   ])('rejects %s', email => {
+    303|     expect(getContactErrors({ fullname: 'Billing', email }).email).toB…
+       |                                                                    ^
+    304|       'contacts:errors:emailInvalid'
+    305|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯
+
+ FAIL  app/helpers/__tests__/emailDraft.spec.js > resolveRecipient > falls back from invalid stored contact email .a@example.com
+AssertionError: expected { email: '.a@example.com', …(1) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "contact": {
+      "_id": "c1",
+      "email": ".a@example.com",
+    },
+-   "email": "invoice+copy@example.com",
++   "email": ".a@example.com",
+  }
+
+ ❯ app/helpers/__tests__/emailDraft.spec.js:149:7
+    147|         [contact]
+    148|       )
+    149|     ).toEqual({ email: 'invoice+copy@example.com', contact });
+       |       ^
+    150|     expect(resolveRecipient({ recipient: { email } }, []).email).toBe(…
+    151|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯
+
+ FAIL  app/helpers/__tests__/emailDraft.spec.js > resolveRecipient > falls back from invalid stored contact email a@-example.com
+AssertionError: expected { email: 'a@-example.com', …(1) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "contact": {
+      "_id": "c1",
+      "email": "a@-example.com",
+    },
+-   "email": "invoice+copy@example.com",
++   "email": "a@-example.com",
+  }
+
+ ❯ app/helpers/__tests__/emailDraft.spec.js:149:7
+    147|         [contact]
+    148|       )
+    149|     ).toEqual({ email: 'invoice+copy@example.com', contact });
+       |       ^
+    150|     expect(resolveRecipient({ recipient: { email } }, []).email).toBe(…
+    151|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯
+
+ FAIL  app/helpers/__tests__/emailDraft.spec.js > resolveRecipient > falls back from invalid stored contact email 
+a@example.com
+AssertionError: expected { email: 'a@example.com', …(1) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -2,7 +2,7 @@
+    "contact": {
+      "_id": "c1",
+      "email": "
+  a@example.com",
+    },
+-   "email": "invoice+copy@example.com",
++   "email": "a@example.com",
+  }
+
+ ❯ app/helpers/__tests__/emailDraft.spec.js:149:7
+    147|         [contact]
+    148|       )
+    149|     ).toEqual({ email: 'invoice+copy@example.com', contact });
+       |       ^
+    150|     expect(resolveRecipient({ recipient: { email } }, []).email).toBe(…
+    151|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯
+
+ FAIL  app/helpers/__tests__/emailDraft.spec.js > resolveRecipient > falls back from invalid stored contact email a@example.com
+
+AssertionError: expected { email: 'a@example.com', …(1) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -2,7 +2,7 @@
+    "contact": {
+      "_id": "c1",
+      "email": "a@example.com
+  ",
+    },
+-   "email": "invoice+copy@example.com",
++   "email": "a@example.com",
+  }
+
+ ❯ app/helpers/__tests__/emailDraft.spec.js:149:7
+    147|         [contact]
+    148|       )
+    149|     ).toEqual({ email: 'invoice+copy@example.com', contact });
+       |       ^
+    150|     expect(resolveRecipient({ recipient: { email } }, []).email).toBe(…
+    151|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯
+
+ FAIL  app/helpers/__tests__/form.spec.js > mail-safe new-recipient validation > rejects .a@example.com on final save
+ FAIL  app/helpers/__tests__/form.spec.js > mail-safe new-recipient validation > rejects a.@example.com on final save
+ FAIL  app/helpers/__tests__/form.spec.js > mail-safe new-recipient validation > rejects a..b@example.com on final save
+ FAIL  app/helpers/__tests__/form.spec.js > mail-safe new-recipient validation > rejects a@-example.com on final save
+ FAIL  app/helpers/__tests__/form.spec.js > mail-safe new-recipient validation > rejects a@example-.com on final save
+ FAIL  app/helpers/__tests__/form.spec.js > mail-safe new-recipient validation > rejects a@example.123 on final save
+AssertionError: expected {} to have property "recipient.email"
+ ❯ app/helpers/__tests__/form.spec.js:682:39
+    680|     const f = form();
+    681|     f.recipient.new.email = email;
+    682|     expect(getFormErrors(f, 'final')).toHaveProperty('recipient.email'…
+       |                                       ^
+    683|   });
+    684| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  37 failed | 220 passed (257)
+   Start at  12:12:52
+   Duration  1.82s (environment 54%, transform 28%, setup 11%, import 6%, tests 1%)
+

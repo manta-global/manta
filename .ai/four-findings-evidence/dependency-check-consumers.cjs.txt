@@ -1,0 +1,71 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const { pathToFileURL } = require('node:url');
+const root = path.resolve(process.argv[2] || '.');
+const req = createRequire(path.join(root, 'package.json'));
+const builderReq = createRequire(req.resolve('app-builder-lib/package.json'));
+const universalReq = createRequire(builderReq.resolve('@electron/universal/package.json'));
+const fixture = path.join(root, '.consumer-fixture');
+const fileStat = { isDirectory: () => false };
+const dirStat = { isDirectory: () => true };
+
+async function main() {
+  const { FileMatcher } = builderReq('./out/fileMatcher.js');
+  const { hasMagic } = builderReq('./out/util/filter.js');
+  const mm = builderReq('minimatch');
+  const fileMatcher = new FileMatcher('/app', '/dest', v => v, ['out/**/*', 'package.json', 'static/**/*', '!**/*.map']);
+  const filter = fileMatcher.createFilter();
+  const cases = [
+    ['out', true, true], ['out/main', true, true], ['out/main/index.js', false, true],
+    ['out/renderer/.hidden.js', false, true], ['out/main/index.js.map', false, false],
+    ['package.json', false, true], ['static/fonts/body.woff2', false, true],
+    ['app/helpers/pouchDB.js', false, false], ['.env', false, false],
+    ['node_modules', true, false], ['node_modules/foo/index.js', false, false],
+  ];
+  for (const [name, isDir, expected] of cases) {
+    assert.equal(filter('/app/' + name, isDir ? dirStat : fileStat), expected, `builder filter ${name}`);
+  }
+  for (const [pattern, magic] of [['static', false], ['out/**/*', true], ['*.{js,jsx}', true], ['file?.js', true], ['@(app|preview)', true]]) {
+    assert.equal(hasMagic(new mm.Minimatch(pattern, { dot: true })), magic, `builder hasMagic ${pattern}`);
+  }
+  const directoryMatcher = new FileMatcher('/app', '/dest', v => v, ['static']);
+  assert.equal(directoryMatcher.createFilter()('/app/static/fonts/body.woff2', fileStat), true);
+  const exclusionMatcher = new FileMatcher('/app', '/dest', v => v, ['**/*', '!**/node_modules/@(electron|electron-builder)/**/*']);
+  assert.equal(exclusionMatcher.createFilter()('/app/nested/node_modules/electron/index.js', fileStat), false);
+  assert.equal(exclusionMatcher.createFilter()('/app/nested/node_modules/events/index.js', fileStat), true);
+
+  const { Project } = req('ts-morph');
+  const project = new Project({ useInMemoryFileSystem: true });
+  project.createSourceFile('/src/button.tsx', 'export const Button = () => <button />;');
+  project.createSourceFile('/src/input.jsx', 'export const Input = () => <input />;');
+  project.createSourceFile('/src/button.spec.tsx', 'export const test = true;');
+  project.createSourceFile('/other/no.tsx', 'export const no = true;');
+  const selected = project.getSourceFiles(['/src/*.{tsx,jsx}', '!**/*.spec.tsx']).map(f => f.getBaseName()).sort();
+  assert.deepEqual(selected, ['button.tsx', 'input.jsx']);
+  const { createStyleMap, transformStyle } = await import(pathToFileURL(req.resolve('shadcn/utils')));
+  const styleMap = createStyleMap('.cn-button { @apply inline-flex items-center; }');
+  const transformed = await transformStyle('export function Button() { return <button className="cn-button text-sm" /> }', { styleMap });
+  assert.ok(transformed.includes('inline-flex items-center text-sm'));
+  assert.ok(!transformed.includes('cn-button'));
+
+  const asar = universalReq('@electron/asar');
+  const { mergeASARs } = universalReq('./dist/cjs/asar-utils.js');
+  await fs.mkdir(fixture, { recursive: true });
+  for (const arch of ['x64', 'arm64']) {
+    const dir = path.join(fixture, arch);
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(path.join(dir, 'common.js'), 'module.exports = 42;');
+    await fs.writeFile(path.join(dir, `${arch}-only.txt`), arch);
+    await asar.createPackage(dir, path.join(fixture, `${arch}.asar`));
+  }
+  const options = { x64AsarPath: path.join(fixture, 'x64.asar'), arm64AsarPath: path.join(fixture, 'arm64.asar'), outputAsarPath: path.join(fixture, 'merged.asar'), singleArchFiles: '*-only.txt' };
+  await mergeASARs(options);
+  assert.equal(asar.extractFile(options.outputAsarPath, 'common.js').toString(), 'module.exports = 42;');
+  assert.equal(asar.extractFile(options.outputAsarPath, 'x64-only.txt').toString(), 'x64');
+  assert.equal(asar.extractFile(options.outputAsarPath, 'arm64-only.txt').toString(), 'arm64');
+  await assert.rejects(mergeASARs({ ...options, singleArchFiles: '*.node' }), /not covered/);
+  console.log(JSON.stringify({ builderFilterCases: cases.length, magicChecks: 5, directoryRecursion: true, dependencyExclusions: true, tsMorphSelection: selected, shadcnTransform: transformed, universalAsarMergeAndReject: true }, null, 2));
+}
+main().finally(() => fs.rm(fixture, { recursive: true, force: true })).catch(error => { console.error(error); process.exitCode = 1; });

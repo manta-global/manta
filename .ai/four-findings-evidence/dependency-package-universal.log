@@ -1,0 +1,20 @@
+  • electron-builder  version=26.18.0 os=25.6.0
+  • loaded configuration  file=/Users/james/jean/manta/fix-dependency-advisories/electron-builder.yml
+  • executing @electron/rebuild  electronVersion=45.3.3 arch=x64 buildFromSource=false workspaceRoot=/Users/james/jean/manta/fix-dependency-advisories projectDir=./ appDir=./
+  • installing native dependencies  arch=x64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=x64 electron=45.3.3 appOutDir=dist/mac-universal-x64-temp
+  • downloaded      label=electron progress=100%
+  • downloaded electron zip extracted successfully  output=/Users/james/jean/manta/fix-dependency-advisories/dist/mac-universal-x64-temp
+  • searching for node modules  pm=npm searchDir=/Users/james/jean/manta/fix-dependency-advisories
+  • duplicate dependency references  dependencies=["react-dom@19.3.1","react-dom@19.3.1","react-dom@19.3.1","@oozcitak/infra@2.0.2","@oozcitak/infra@2.0.2","js-yaml@4.3.2","react-dom@19.3.1","react-redux@9.3.1","react-dom@19.3.1","@radix-ui/react-primitive@2.2.0","react-dom@19.3.1","@radix-ui/react-primitive@2.2.0","@radix-ui/react-use-callback-ref@1.1.5","react-dom@19.3.1","@radix-ui/react-id@1.1.4","@radix-ui/react-primitive@2.2.0","react-dom@19.3.1","react-dom@19.3.1","@radix-ui/react-primitive@2.2.0","@radix-ui/react-use-effect-event@0.0.5","react-dom@19.3.1","react-style-singleton@2.2.3","@radix-ui/react-slot@1.5.0","react-dom@19.3.1","react-dom@19.3.1","ajv@8.20.0","ajv@8.20.0","type-fest@5.10.0","react-dom@19.3.1","react-redux@9.3.1","react-dom@19.3.1","react-redux@9.3.1","d3-array@3.2.5","d3-interpolate@3.0.2","d3-time@3.1.1","d3-time@3.1.1","d3-array@3.2.5","@emotion/is-prop-valid@1.4.0","react-dom@19.3.1"]
+  • executing @electron/rebuild  electronVersion=45.3.3 arch=arm64 buildFromSource=false workspaceRoot=/Users/james/jean/manta/fix-dependency-advisories projectDir=./ appDir=./
+  • installing native dependencies  arch=arm64
+  • completed installing native dependencies
+  • packaging       platform=darwin arch=arm64 electron=45.3.3 appOutDir=dist/mac-universal-arm64-temp
+  • downloaded      label=electron progress=100%
+  • downloaded electron zip extracted successfully  output=/Users/james/jean/manta/fix-dependency-advisories/dist/mac-universal-arm64-temp
+  • searching for node modules  pm=npm searchDir=/Users/james/jean/manta/fix-dependency-advisories
+  • duplicate dependency references  dependencies=["react-dom@19.3.1","react-dom@19.3.1","react-dom@19.3.1","@oozcitak/infra@2.0.2","@oozcitak/infra@2.0.2","js-yaml@4.3.2","react-dom@19.3.1","react-redux@9.3.1","react-dom@19.3.1","@radix-ui/react-primitive@2.2.0","react-dom@19.3.1","@radix-ui/react-primitive@2.2.0","@radix-ui/react-use-callback-ref@1.1.5","react-dom@19.3.1","@radix-ui/react-id@1.1.4","@radix-ui/react-primitive@2.2.0","react-dom@19.3.1","react-dom@19.3.1","@radix-ui/react-primitive@2.2.0","@radix-ui/react-use-effect-event@0.0.5","react-dom@19.3.1","react-style-singleton@2.2.3","@radix-ui/react-slot@1.5.0","react-dom@19.3.1","react-dom@19.3.1","ajv@8.20.0","ajv@8.20.0","type-fest@5.10.0","react-dom@19.3.1","react-redux@9.3.1","react-dom@19.3.1","react-redux@9.3.1","d3-array@3.2.5","d3-interpolate@3.0.2","d3-time@3.1.1","d3-time@3.1.1","d3-array@3.2.5","@emotion/is-prop-valid@1.4.0","react-dom@19.3.1"]
+  • packaging       platform=darwin arch=universal electron=45.3.3 appOutDir=dist/mac-universal
+  • skipped macOS code signing  reason=identity explicitly is set to null

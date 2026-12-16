@@ -1,0 +1,109 @@
+{
+  "project": {
+    "framework": "Manual",
+    "frameworkName": "manual",
+    "frameworkVersion": null,
+    "srcDirectory": false,
+    "rsc": false,
+    "typescript": false,
+    "tailwindVersion": "v4",
+    "tailwindConfig": null,
+    "tailwindCss": null,
+    "importAlias": "@"
+  },
+  "config": {
+    "style": "base-nova",
+    "base": "base",
+    "rsc": false,
+    "typescript": false,
+    "iconLibrary": "lucide",
+    "rtl": true,
+    "menuColor": null,
+    "menuAccent": null,
+    "aliases": {
+      "components": "@/components",
+      "utils": "@/lib/utils",
+      "ui": "@/components/ui",
+      "lib": "@/lib",
+      "hooks": "@/hooks"
+    },
+    "resolvedPaths": {
+      "cwd": "/Users/james/jean/manta/fix-dependency-advisories",
+      "tailwindConfig": null,
+      "tailwindCss": "/Users/james/jean/manta/fix-dependency-advisories/ui/styles/globals.css",
+      "utils": "/Users/james/jean/manta/fix-dependency-advisories/ui/lib/utils",
+      "components": "/Users/james/jean/manta/fix-dependency-advisories/ui/components",
+      "lib": "/Users/james/jean/manta/fix-dependency-advisories/ui/lib",
+      "hooks": "/Users/james/jean/manta/fix-dependency-advisories/ui/hooks",
+      "ui": "/Users/james/jean/manta/fix-dependency-advisories/ui/components/ui"
+    },
+    "registries": {
+      "@shadcn": "https://ui.shadcn.com/r/styles/{style}/{name}.json"
+    }
+  },
+  "preset": {
+    "code": "b2fA",
+    "fallbacks": [
+      "theme",
+      "chartColor",
+      "font",
+      "fontHeading",
+      "menuAccent",
+      "menuColor"
+    ],
+    "values": {
+      "style": "nova",
+      "baseColor": "neutral",
+      "theme": "neutral",
+      "chartColor": "neutral",
+      "iconLibrary": "lucide",
+      "font": "geist",
+      "fontHeading": "inherit",
+      "radius": "default",
+      "menuAccent": "subtle",
+      "menuColor": "default"
+    }
+  },
+  "components": [
+    "alert-dialog",
+    "avatar",
+    "badge",
+    "button",
+    "calendar",
+    "card",
+    "chart",
+    "checkbox",
+    "combobox",
+    "command",
+    "dialog",
+    "dropdown-menu",
+    "empty",
+    "field",
+    "input-group",
+    "input",
+    "kbd",
+    "label",
+    "popover",
+    "select",
+    "separator",
+    "sheet",
+    "sidebar",
+    "skeleton",
+    "slider",
+    "switch",
+    "table",
+    "tabs",
+    "textarea",
+    "toast",
+    "toggle-group",
+    "toggle",
+    "tooltip"
+  ],
+  "links": {
+    "docs": "https://ui.shadcn.com/docs",
+    "components": "https://ui.shadcn.com/docs/components/base/[component].md",
+    "ui": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/ui/[component].tsx",
+    "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/[component]-example.tsx",
+    "schema": "https://ui.shadcn.com/schema.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "builderFilterCases": 11,
+  "magicChecks": 5,
+  "directoryRecursion": true,
+  "dependencyExclusions": true,
+  "tsMorphSelection": [
+    "button.tsx",
+    "input.jsx"
+  ],
+  "shadcnTransform": "export function Button() { return <button className=\"inline-flex items-center text-sm\" /> }",
+  "universalAsarMergeAndReject": true
+}

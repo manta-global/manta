@@ -1,0 +1,53 @@
+
+> Manta@1.1.4 build
+> electron-vite build
+
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+out/main/index.js  107.76 kB
+
+✓ built in 38ms
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+out/preload/index.js  2.32 kB
+
+✓ built in 7ms
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 4331 modules transformed.
+rendering chunks...
+out/renderer/app/index.html                                  0.81 kB
+out/renderer/preview/index.html                              0.89 kB
+out/renderer/assets/dialog-usfo17l1.wav                      7.43 kB
+out/renderer/assets/remove-CHKHgBWV.wav                     11.49 kB
+out/renderer/assets/tap-C6g5D2ix.wav                        60.39 kB
+out/renderer/assets/add-B7oWmFg3.wav                        67.52 kB
+out/renderer/assets/remove-DbpirJhM.wav                     88.93 kB
+out/renderer/assets/warning-CXTlq7-Y.wav                    97.40 kB
+out/renderer/assets/SourceSerifPro-Regular-qE4y0nsx.ttf    113.64 kB
+out/renderer/assets/dialog-ByqTC1Y-.wav                    132.60 kB
+out/renderer/assets/tap-PqnC3TVQ.wav                       133.25 kB
+out/renderer/assets/success-j1zNH9-N.wav                   158.06 kB
+out/renderer/assets/reload-DHn6T18v.wav                    181.02 kB
+out/renderer/assets/add-6ypGwsIH.wav                       186.95 kB
+out/renderer/assets/Montserrat-Italic-C93LHViA.ttf         191.93 kB
+out/renderer/assets/Montserrat-Medium-CzoOGdJ7.ttf         192.48 kB
+out/renderer/assets/Lora-Regular-DsT5Mjdk.ttf              199.22 kB
+out/renderer/assets/Montserrat-Light-B2AMok7S.ttf          259.41 kB
+out/renderer/assets/Montserrat-Regular-Cyjg2l_H.ttf        263.19 kB
+out/renderer/assets/warning-BpANCbdn.wav                   269.25 kB
+out/renderer/assets/startup-CvLTV5ti.wav                   317.13 kB
+out/renderer/assets/startup-D7ZwDy8B.wav                   646.97 kB
+out/renderer/assets/reload-BqbphMc9.wav                    704.38 kB
+out/renderer/assets/preview-BZlIWG5j.css                     0.42 kB
+out/renderer/assets/ErrorBoundary-BfJnLQN8.css             181.86 kB
+out/renderer/assets/rolldown-runtime-BtDSRbSq.js             1.95 kB
+out/renderer/assets/preview-C5sUsQ4U.js                      6.12 kB
+out/renderer/assets/ErrorBoundary-9bsNOHcw.js            2,183.79 kB
+out/renderer/assets/app-Cqq8WQJo.js                      3,377.83 kB
+
+✓ built in 601ms

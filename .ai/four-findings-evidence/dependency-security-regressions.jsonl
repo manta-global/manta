@@ -1,0 +1,2 @@
+{"label":"before","uuid":"8.3.2","uuidError":null,"buffer":[170,170,170,170,5,177,106,1],"minimatch":"10.2.6","patternError":null}
+{"label":"after","uuid":"11.1.1","uuidError":"RangeError","buffer":[170,170,170,170,170,170,170,170],"minimatch":"11.0.9","patternError":"RangeError"}

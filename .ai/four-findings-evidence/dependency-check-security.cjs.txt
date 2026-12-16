@@ -1,0 +1,27 @@
+const assert = require('node:assert/strict');
+const { createRequire } = require('node:module');
+const path = require('node:path');
+for (const [label, base] of [['before','.ai/baseline'], ['after','.']]) {
+  const req = createRequire(path.resolve(base, 'package.json'));
+  const pouchReq = createRequire(req.resolve('pouchdb-browser/package.json'));
+  const uuid = pouchReq('uuid');
+  const buf = new Uint8Array(8).fill(170);
+  let uuidError;
+  try { uuid.v5('x', '6ba7b810-9dad-11d1-80b4-00c04fd430c8', buf, 4); }
+  catch (error) { uuidError = error; }
+  const builderReq = createRequire(req.resolve('app-builder-lib/package.json'));
+  const { Minimatch } = builderReq('minimatch');
+  let patternError;
+  try { new Minimatch('**/../a/b/'.repeat(8) + 'target', { optimizationLevel: 2, braceExpandMax: 32 }); }
+  catch (error) { patternError = error; }
+  if (label === 'before') {
+    assert.equal(uuidError, undefined);
+    assert.ok(buf.some(n => n !== 170));
+    assert.equal(patternError, undefined);
+  } else {
+    assert.ok(uuidError instanceof RangeError);
+    assert.ok(buf.every(n => n === 170));
+    assert.ok(patternError instanceof RangeError);
+  }
+  console.log(JSON.stringify({ label, uuid: pouchReq('uuid/package.json').version, uuidError: uuidError?.name || null, buffer: Array.from(buf), minimatch: builderReq('minimatch/package.json').version, patternError: patternError?.name || null }));
+}

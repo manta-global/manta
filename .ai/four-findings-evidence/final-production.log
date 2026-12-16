@@ -1,0 +1,15 @@
+
+Running 5 tests using 1 worker
+
+(node:22619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Downloading Electron binary...
+(node:22624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/client-autocomplete-preview.e2e.mjs:14:1 › saving a typed new client opens preview without reopening client suggestions (10.2s)
+  ✓  2 e2e/email-alias.e2e.mjs:14:1 › plus aliases survive contact and new-recipient invoice saves (3.4s)
+  ✓  3 e2e/invoice-details.e2e.mjs:170:1 › invoice, client and Dashboard entry points show credit context and Dashboard opens linked notes (9.7s)
+  ✓  4 e2e/invoice-details.e2e.mjs:218:1 › detail and row payment forms retain edited fields and persist each payment once (6.8s)
+  ✓  5 e2e/invoice-details.e2e.mjs:345:1 › linked drawers survive both list views and filters, while deletion and keyboard close still work (4.1s)
+
+  5 passed (41.7s)
