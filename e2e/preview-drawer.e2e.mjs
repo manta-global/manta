@@ -135,7 +135,9 @@ test('preview drawer edits the style per invoice and exports a PDF', async () =>
   const closeToasts = page.getByRole('button', { name: 'Close toast' });
   while (await closeToasts.count()) {
     const count = await closeToasts.count();
-    await closeToasts.first().click();
+    // The close control moves for 500ms. On Windows that move never
+    // counts as stable, so a normal click waits until the toast is gone.
+    await closeToasts.first().click({ force: true });
     await expect(closeToasts).toHaveCount(count - 1);
   }
 });

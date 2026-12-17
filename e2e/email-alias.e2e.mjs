@@ -87,6 +87,9 @@ test('plus aliases survive contact and new-recipient invoice saves', async () =>
     .filter({ has: page.getByRole('heading', { name: /^Preview INV-/ }) });
   await expect(preview).toBeVisible();
   await expect(preview).toContainText('invoices+new@example.com');
+  // The preview opens when the invoice write finishes. The new client
+  // write finishes after that. Reload only after the client exists.
+  await expect(page.getByText('Client saved', { exact: true })).toBeAttached();
   await page.reload();
   await nav('Invoices').click();
   const invoice = page

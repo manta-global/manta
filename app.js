@@ -101,7 +101,7 @@ function createPreviewWindow() {
     height: 800,
     backgroundColor: getBackgroundColor(nativeTheme),
     show: false,
-    title: 'Preview Window',
+    title: 'Previewer',
     webPreferences: SECURE_WEB_PREFERENCES,
   });
   // Register WindowID
