@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="128" alt="Manta App Logo" src="https://github.com/user-attachments/assets/80f92e83-7dcb-4586-9c54-2d6f80fcb501" />
+  <img width="128" alt="Manta App Logo" src="./build/icon.png" />
 </p>
 
 <h2>
@@ -15,7 +15,9 @@
   </a>
 </h2>
 
-A desktop application for creating invoices with beautiful and customizable templates.
+Manta is a free desktop app for macOS, Windows and Linux. Create estimates and invoices, track payments and issue credit notes. Your records stay on your computer.
+
+[Download Manta](https://github.com/jamesso/manta/releases/latest) · [Create your first invoice](./docs/guide.md) · [Back up or move your data](./docs/guide.md#back-up-or-move-your-data)
 
 <a href="#about-this-repository">About</a> •
 <a href="#screenshots">Screenshots</a> •
@@ -44,31 +46,22 @@ The issue tracker, discussions and wiki of the original project do not apply to 
 
 ### Screenshots
 
-![Business Template](https://github.com/user-attachments/assets/199d6705-b248-43f4-b581-84b7e351be32)
+![Minimal invoice preview with style controls and PDF and email actions](./docs/images/preview.png)
 
-![Minimal Template](https://github.com/user-attachments/assets/cd9d3227-41e0-4ff5-aa59-28c7f7055e4e)
-
-![Form](https://github.com/user-attachments/assets/4d17905b-753c-472a-a906-cbba3373527a)
+| [Edit line items](./docs/guide.md#create-your-first-invoice) | [Change the style for one invoice](./docs/guide.md#change-one-document) |
+| --- | --- |
+| ![Invoice editor with quantities and totals](./docs/images/editor.png) | ![Business template in dark mode](./docs/images/business.png) |
 
 ### Features
 
-- 🎚 Flexible form. Turn fields on or off and save them as the default.
-- 🏗 Drag and drop to reorder items.
-- 📐 SVG logos for sharp printing.
-- 🎨 Custom designed, highly customizable templates.
-- 🏷 Stored invoice statuses are Draft, Pending, Paid, Refunded and Cancelled. A pending invoice past its due date shows as Overdue. A pending invoice with a payment and a remaining balance shows as Partially paid. Partially paid is a display state, not a stored status.
-- 💳 Record payments on an invoice.
-- 📋 Estimates that you can convert to invoices.
-- 🧾 Credit notes for an invoice.
-- 🔁 Recurring profiles create draft invoices when the app runs. They do not send email.
-- 📦 An item catalog you can reuse on documents.
-- 💾 Export a JSON backup, and export a CSV of your invoices.
-- 📊 Export a PDF to print.
-- ✉️ Email opens your mail client. It does not attach the PDF. Manta shows the PDF in its folder.
-- 📄 Export XRechnung (UBL) XML and Factur-X EN 16931 hybrid PDFs fully offline.
-- 🔒 Complete privacy. Your financial data stays on your computer.
-- 🌗 Light and dark mode (follows the system or your choice).
-- 💯 Free and open source (GPL-3.0).
+- **Dashboard.** Check outstanding balances, overdue invoices and six months of payments by currency.
+- **Invoice editor.** Reuse clients and catalog items, drag lines to reorder them and save your preferred fields. Search or jump to a page with the search bar.
+- **Templates.** Choose Minimal or Business. Set a default style or save a different style for one document. Add a PNG, JPG or SVG logo.
+- **Estimates and recurring invoices.** Convert estimates to invoices. Recurring schedules create drafts when Manta runs. You decide when to send them.
+- **Payments and credits.** Record partial or full payments and follow links between an invoice and its credit notes. Pending invoices can show as Partially paid or Overdue.
+- **Delivery.** Export a PDF or open an invoice email or payment reminder in your mail app. Attach the PDF yourself. Manta selects it in the export folder.
+- **Electronic invoices.** Export XRechnung XML or Factur-X EN 16931 PDFs offline. [Check the setup and validation steps](./docs/guide.md#send-an-invoice).
+- **Data and appearance.** Export and import JSON backups or export invoices as CSV. Choose light mode, dark mode or the system theme.
 
 ### Downloads
 
@@ -105,7 +98,7 @@ manta --disable-hardware-acceleration
 
 ### Your data
 
-Manta keeps all data on your computer. It does not send your invoices or contacts anywhere.
+Open **Settings → Exports** to [save or import a JSON backup](./docs/guide.md#back-up-or-move-your-data). Keep backups private. They contain your records and settings. A CSV export contains invoices only.
 
 | Platform | Data folder                             |
 | -------- | --------------------------------------- |
@@ -158,13 +151,14 @@ npm ci
 | `npm run build`                         | Build main, preload and renderer code into `out/`.    |
 | `npm start`                             | Run the built app from `out/`.                        |
 | `npm test`                              | Run the unit tests (Vitest).                          |
+| `npm run test:dashboard-ny` | Check dashboard dates in the America/New_York time zone, as in CI. |
 | `npm run test:watch`                    | Run the unit tests in watch mode.                     |
 | `npm run test:e2e`                      | Build, then run the end-to-end tests (Playwright).    |
 | `npm run lint`                          | Run oxlint.                                           |
-| `npm run format` / `format:check`       | Format, or check formatting, with oxfmt.           |
+| `npm run format` / `npm run format:check`       | Format, or check formatting, with oxfmt.           |
 | `npm run build && npx electron-builder --publish never` | Build installers for your platform into `dist/`. |
 
-Development and test runs do not use your real data folder. They use `Manta-dev` next to it. To test with a copy of real data, copy the data folder and point Manta at the copy:
+Development runs use `Manta-dev`. The Electron tests use temporary profiles. To test with a copy of real data, copy the data folder and point Manta at the copy:
 
 ```sh
 cp -R "$HOME/Library/Application Support/Manta" /tmp/manta-profile-copy

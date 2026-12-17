@@ -51,10 +51,17 @@ Before you open a pull request, make sure these pass:
 npm run lint
 npm run format:check
 npm test
+npm run test:dashboard-ny
 npm run test:e2e
 ```
 
 A pre-commit hook runs oxlint and oxfmt on staged files.
+
+### Documentation and screenshots
+
+Update the [user guide](../docs/guide.md) when a workflow changes. Keep screenshots in [docs/images](../docs/images) so the README and guide show the same version.
+
+Use a clean development profile and sample records. Capture the main window at 1280 × 800 after notifications disappear. Show the editor and Minimal preview in light mode and Business in dark mode. Check that the images contain no private data. The [preview test](../e2e/preview-drawer.e2e.mjs) shows how to open the drawer with a temporary profile.
 
 ### Commits and commit messages
 

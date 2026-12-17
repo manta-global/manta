@@ -31,6 +31,10 @@
 <!--- How has this issue affected you? What are you trying to accomplish? -->
 <!--- Providing context helps us come up with a solution that is most useful in the real world -->
 
+## Screenshots (optional)
+
+Use sample data. Remove client details, payment information and private file paths. Do not upload a backup.
+
 ## Your Environment
 <!--- Include as many relevant details about the environment you experienced the bug in -->
 * Version used:
