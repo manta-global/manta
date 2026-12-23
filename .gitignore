@@ -8,3 +8,4 @@
 .vitest/
 /playwright-report
 /test-results
+/.ai/todo.md
