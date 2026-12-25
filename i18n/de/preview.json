@@ -30,7 +30,8 @@
     "einvoice": {
       "title": "E-Rechnung",
       "ready": "Bereit zum Export",
-      "problems": "{{count}} Probleme zu beheben",
+      "problems_one": "{{count}} Problem zu beheben",
+      "problems_other": "{{count}} Probleme zu beheben",
       "exportXrechnung": "XRechnung exportieren (XML)",
       "exportFacturx": "Factur-X exportieren (PDF)",
       "disclaimer": "Prüfen Sie Exporte vor dem Versand.",

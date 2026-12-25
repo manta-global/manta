@@ -59,6 +59,7 @@
     "MON": "Mese",
     "KGM": "Chilogrammo",
     "MTR": "Metro",
+    "MTK": "Metro quadrato",
     "LS": "Forfait"
   },
   "count_one": "{{count}} articolo",

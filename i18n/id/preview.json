@@ -30,7 +30,7 @@
     "einvoice": {
       "title": "E-faktur",
       "ready": "Siap Diekspor",
-      "problems": "{{count}} masalah perlu diperbaiki",
+      "problems_other": "{{count}} masalah perlu diperbaiki",
       "exportXrechnung": "Ekspor XRechnung (XML)",
       "exportFacturx": "Ekspor Factur-X (PDF)",
       "disclaimer": "Validasi hasil ekspor sebelum dikirim.",

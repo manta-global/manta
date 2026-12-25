@@ -429,6 +429,15 @@ describe('getInvoiceNumber', () => {
     );
     expect(getInvoiceNumber({ _id: 'abcdefghijklmnop' })).toBe('abcdefgh');
   });
+
+  it.each(['invoice', 'estimate', 'creditNote'])(
+    'gives a draft %s no number until it has one',
+    docType => {
+      const draft = { _id: 'abcdefghijklmnop', docType, status: 'draft' };
+      expect(getInvoiceNumber(draft)).toBe('');
+      expect(getInvoiceNumber({ ...draft, invoiceID: 'X-1' })).toBe('X-1');
+    }
+  );
 });
 
 describe('roundMoney', () => {

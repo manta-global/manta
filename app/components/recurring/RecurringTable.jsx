@@ -80,6 +80,7 @@ function getColumns({ t, dispatch, dateFormat, onOpen }) {
           const { interval, every } = row.original;
           return formatRecurringInterval(t, interval, every);
         },
+        meta: { wideOnly: true },
         sortFn: 'basic',
       }
     ),

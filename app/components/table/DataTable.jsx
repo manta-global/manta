@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 
+import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -23,6 +24,11 @@ import {
 export const PAGE_SIZES = [25, 50, 100];
 
 const isEnd = column => column.columnDef.meta?.align === 'end';
+
+// `meta: { wideOnly: true }` hides a column when the table is narrow, so the
+// columns after it (status, actions) stay in view in the smallest window.
+const wideOnly = column =>
+  column.columnDef.meta?.wideOnly && 'hidden @4xl:table-cell';
 
 function ariaSort(column) {
   if (!column.getCanSort()) {
@@ -243,7 +249,7 @@ export function SelectionBar({ count, actions, onClear }) {
 export default function DataTable({ table, onOpen }) {
   const rows = table.getRowModel().rows;
   return (
-    <>
+    <div className="@container flex flex-col gap-5">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(headerGroup => (
@@ -252,7 +258,10 @@ export default function DataTable({ table, onOpen }) {
                 <TableHead
                   key={header.id}
                   aria-sort={ariaSort(header.column)}
-                  className={isEnd(header.column) ? 'text-end' : undefined}
+                  className={cn(
+                    isEnd(header.column) && 'text-end',
+                    wideOnly(header.column)
+                  )}
                 >
                   {header.isPlaceholder ? null : (
                     <table.FlexRender header={header} />
@@ -274,9 +283,10 @@ export default function DataTable({ table, onOpen }) {
                 {row.getAllCells().map(cell => (
                   <TableCell
                     key={cell.id}
-                    className={
-                      isEnd(cell.column) ? 'text-end tabular-nums' : undefined
-                    }
+                    className={cn(
+                      isEnd(cell.column) && 'text-end tabular-nums',
+                      wideOnly(cell.column)
+                    )}
                   >
                     <table.FlexRender cell={cell} />
                   </TableCell>
@@ -296,6 +306,6 @@ export default function DataTable({ table, onOpen }) {
         </TableBody>
       </Table>
       <Pagination table={table} />
-    </>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+import { getInvoiceNumber } from '../invoice';
 import { formToPreviewInvoice } from '../preview';
 const currency = { code: 'USD', fraction: 2 };
 const input = () => ({
@@ -43,6 +44,11 @@ describe('formToPreviewInvoice', () => {
       grandTotal: 0,
       recipient: { fullname: 'Jane' },
     });
+  });
+  it('shows no made-up number while a new document has none', () => {
+    const f = { ...input(), invoiceID: '' };
+    const { invoice } = formToPreviewInvoice(f, context);
+    expect(getInvoiceNumber(invoice)).toBe('');
   });
   it('materializes offset due date in template mode', () => {
     const f = input();

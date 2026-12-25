@@ -7,7 +7,7 @@
     "paidThisMonth": "Đã thu tháng này",
     "creditedThisMonth": "Giấy báo có: −{{amount}}",
     "drafts": "Bản nháp",
-    "invoiceCount": "{{count}} hóa đơn"
+    "invoiceCount_other": "{{count}} hóa đơn"
   },
   "currency": {
     "label": "Tiền tệ"

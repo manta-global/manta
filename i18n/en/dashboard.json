@@ -7,7 +7,8 @@
     "paidThisMonth": "Paid This Month",
     "creditedThisMonth": "Credit Notes: −{{amount}}",
     "drafts": "Drafts",
-    "invoiceCount": "{{count}} invoices"
+    "invoiceCount_one": "{{count}} invoice",
+    "invoiceCount_other": "{{count}} invoices"
   },
   "currency": {
     "label": "Currency"

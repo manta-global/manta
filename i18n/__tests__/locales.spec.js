@@ -12,6 +12,7 @@ import sk from '../sk';
 import urPK from '../ur-PK';
 import vi from '../vi';
 import zhCN from '../zh-CN';
+import { render } from '@testing-library/react';
 import { labelled } from '../../preview/templates/labelled';
 
 const LOCALES = {
@@ -199,8 +200,19 @@ describe('resolved strings', () => {
     }
   );
 
+  it.each([
+    ['preview:sidebar.einvoice.problems', '1 problem to fix'],
+    ['dashboard:kpi.invoiceCount', '1 invoice'],
+    ['settings:taxRates.usedBy', 'Used by 1 item. '],
+    ['settings:backup.creditWarnings', '1 issued credit note has '],
+  ])('uses the singular for a count of one in %s', (key, text) => {
+    expect(t(key, { lng: 'en', count: 1 })).toContain(text);
+  });
+
   it('uses the colon style of each PDF language', () => {
-    const created = lng => labelled(t, lng, 'preview:common:created', '4.11.');
+    const created = lng =>
+      render(labelled(t, lng, 'preview:common:created', '4.11.')).container
+        .textContent;
     expect(created('en')).toBe('Created: 4.11.');
     // French: no-break space before the colon, so it never wraps alone.
     expect(created('fr')).toBe('Date d’émission\u00a0: 4.11.');

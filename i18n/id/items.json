@@ -59,6 +59,7 @@
     "MON": "Bulan",
     "KGM": "Kilogram",
     "MTR": "Meter",
+    "MTK": "Meter persegi",
     "LS": "Borongan"
   },
   "count_other": "{{count}} item"

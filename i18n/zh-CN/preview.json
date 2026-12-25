@@ -30,7 +30,7 @@
     "einvoice": {
       "title": "电子发票",
       "ready": "可以导出",
-      "problems": "需修复 {{count}} 个问题",
+      "problems_other": "需修复 {{count}} 个问题",
       "exportXrechnung": "导出 XRechnung（XML）",
       "exportFacturx": "导出 Factur-X（PDF）",
       "disclaimer": "发送前请先验证导出的文件。",

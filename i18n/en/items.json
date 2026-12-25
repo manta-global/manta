@@ -59,6 +59,7 @@
     "MON": "Month",
     "KGM": "Kilogram",
     "MTR": "Metre",
+    "MTK": "Square Metre",
     "LS": "Lump Sum"
   },
   "count_one": "{{count}} item",

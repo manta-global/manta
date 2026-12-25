@@ -16,6 +16,7 @@ import * as UIActions from '../../actions/ui';
 import * as SettingsActions from '../../actions/settings';
 import { editInvoice } from '../../actions/invoices';
 import { filterCommands, searchRecords } from '../../helpers/commandSearch';
+import { getInvoiceNumber } from '../../helpers/invoice';
 import { searchItems } from '../../helpers/items';
 import { nextTheme } from '../../helpers/theme';
 import { getInvoices, getEstimates } from '../../reducers/InvoicesReducer';
@@ -160,7 +161,13 @@ export default function CommandPalette() {
   );
 
   const invoiceLabel = inv =>
-    inv.invoiceID || (inv._id ? String(inv._id).slice(0, 8) : 'Invoice');
+    getInvoiceNumber(inv) ||
+    [
+      t('invoices:number:none'),
+      inv.recipient?.fullname || inv.recipient?.company,
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   return (
     <CommandDialog

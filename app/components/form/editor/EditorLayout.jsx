@@ -21,12 +21,14 @@ import CustomizeFieldsMenu from './CustomizeFieldsMenu';
 import TotalsFooter from './TotalsFooter';
 import LivePreview from './LivePreview';
 import { getAllSalesDocs } from '../../../reducers/InvoicesReducer';
+import { getInvoiceNumber } from '../../../helpers/invoice';
 export default function EditorLayout() {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const form = useSelector(state => state.form);
   const allDocs = useSelector(getAllSalesDocs);
-  const { settings, errors, savePending, docType, sourceEstimateId } = form;
+  const { settings, errors, savePending, docType, sourceEstimateId, taxMode } =
+    form;
   const isEstimate = docType === 'estimate';
   const isCreditNote = docType === 'creditNote';
   const editActive = settings.editMode.active;
@@ -55,9 +57,7 @@ export default function EditorLayout() {
           {sourceEstimate ? (
             <p className="text-sm text-muted-foreground">
               {t('form:convertedFrom', {
-                number:
-                  sourceEstimate.invoiceID ||
-                  String(sourceEstimate._id).slice(0, 8),
+                number: getInvoiceNumber(sourceEstimate),
               })}
             </p>
           ) : null}
@@ -100,7 +100,9 @@ export default function EditorLayout() {
           <DetailsCard />
           <LineItems />
           {(settings.required_fields.discount ||
-            settings.required_fields.tax) && <AdjustmentsCard />}
+            (settings.required_fields.tax && taxMode === 'invoice')) && (
+            <AdjustmentsCard />
+          )}
           {settings.required_fields.note && <NotesCard />}
         </div>
         <div className="hidden overflow-y-auto bg-muted @5xl:block">

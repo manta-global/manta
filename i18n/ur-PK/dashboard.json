@@ -7,7 +7,8 @@
     "paidThisMonth": "اس ماہ وصول شدہ",
     "creditedThisMonth": "کریڈٹ نوٹس: −{{amount}}",
     "drafts": "ڈرافٹس",
-    "invoiceCount": "{{count}} انوائسز"
+    "invoiceCount_one": "{{count}} انوائس",
+    "invoiceCount_other": "{{count}} انوائسز"
   },
   "currency": {
     "label": "کرنسی"

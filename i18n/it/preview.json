@@ -30,7 +30,9 @@
     "einvoice": {
       "title": "Fattura elettronica",
       "ready": "Pronta per l'esportazione",
-      "problems": "Problemi da correggere: {{count}}",
+      "problems_one": "{{count}} problema da correggere",
+      "problems_many": "{{count}} problemi da correggere",
+      "problems_other": "{{count}} problemi da correggere",
       "exportXrechnung": "Esporta XRechnung (XML)",
       "exportFacturx": "Esporta Factur-X (PDF)",
       "disclaimer": "Convalida i file esportati prima di inviarli.",

@@ -123,11 +123,21 @@ function getPaidDate(invoice) {
   return invoice.paidAt ?? getIssuedAt(invoice) ?? invoice.created_at ?? null;
 }
 
+// Old invoices could be sent without a number. They keep the ID prefix that
+// their PDF shows. A draft has no number until the user gives it one.
 function getInvoiceNumber(invoice) {
-  if (!invoice.invoiceID && invoice.recurringId) {
+  if (invoice.invoiceID) {
+    return invoice.invoiceID;
+  }
+  if (invoice.recurringId || getStoredStatus(invoice) === 'draft') {
     return '';
   }
-  return invoice.invoiceID || invoice._id.slice(0, 8);
+  return invoice._id.slice(0, 8);
+}
+
+// For a place that shows only the number. Sentences use getInvoiceNumber.
+function getNumberLabel(t, invoice) {
+  return getInvoiceNumber(invoice) || t('invoices:number:none');
 }
 
 function formatInvoiceAmount(invoice) {
@@ -159,6 +169,7 @@ export {
   getDueInDays,
   getGrandTotal,
   getInvoiceNumber,
+  getNumberLabel,
   getInvoiceTotal,
   getInvoiceTotals,
   getInvoiceValue,

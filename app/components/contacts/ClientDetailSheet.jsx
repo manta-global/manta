@@ -20,7 +20,7 @@ import {
 import {
   formatInvoiceAmount,
   getDisplayStatus,
-  getInvoiceNumber,
+  getNumberLabel,
   getIssuedAt,
 } from '../../helpers/invoice';
 import { groupCreditNotesByInvoice } from '../../helpers/creditNotes';
@@ -132,7 +132,7 @@ export default function ClientDetailSheet({
                       >
                         <span className="min-w-0 flex-1">
                           <span className="font-medium">
-                            {getInvoiceNumber(invoice)}
+                            {getNumberLabel(t, invoice)}
                           </span>
                           <span className="ms-2 text-muted-foreground">
                             {issuedLabel}

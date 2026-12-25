@@ -24,6 +24,7 @@ export function formToPreviewInvoice(
     ...fields,
     docType,
     _id: editMode.data?._id ?? 'preview',
+    status: editMode.active ? editMode.data.status : 'draft',
     recipient: form.recipient.newRecipient
       ? { ...form.recipient.new }
       : { ...form.recipient.select },

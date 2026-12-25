@@ -59,6 +59,7 @@ import {
   formatInvoiceAmount,
   getDueDate,
   getInvoiceNumber,
+  getNumberLabel,
   getInvoiceTotals,
   getIssuedAt,
   getPayments,
@@ -435,7 +436,7 @@ export default function InvoiceDetailSheet({
                       >
                         <span className="min-w-0 flex-1">
                           <span className="font-medium">
-                            {getInvoiceNumber(cn)}
+                            {getNumberLabel(t, cn)}
                           </span>
                           {cnIssued ? (
                             <span className="ms-2 text-muted-foreground">

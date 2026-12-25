@@ -30,7 +30,10 @@
     "einvoice": {
       "title": "E-faktúra",
       "ready": "Pripravené na export",
-      "problems": "Problémy na opravu: {{count}}",
+      "problems_one": "{{count}} problém na opravu",
+      "problems_few": "{{count}} problémy na opravu",
+      "problems_many": "{{count}} problému na opravu",
+      "problems_other": "{{count}} problémov na opravu",
       "exportXrechnung": "Exportovať XRechnung (XML)",
       "exportFacturx": "Exportovať Factur-X (PDF)",
       "disclaimer": "Pred odoslaním exporty overte.",

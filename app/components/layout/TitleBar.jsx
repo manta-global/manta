@@ -57,11 +57,11 @@ export default function TitleBar() {
       <button
         type="button"
         onClick={() => dispatch(UIActions.setCommandPalette(true))}
-        className="group flex h-8 w-full min-w-0 items-center gap-2 rounded-full bg-foreground/[0.045] px-3 text-sm text-muted-foreground transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.07] dark:hover:bg-foreground/[0.1]"
+        className="group flex h-8 w-full min-w-0 items-center gap-2 rounded-full bg-foreground/[0.045] px-3 text-sm text-foreground/70 transition-colors hover:bg-foreground/[0.08] dark:bg-foreground/[0.07] dark:hover:bg-foreground/[0.1]"
       >
         <Search className="size-4 shrink-0" aria-hidden />
         <span className="truncate">{t('app:nav:searchPlaceholder')}</span>
-        <Kbd aria-hidden className="ms-auto bg-foreground/[0.06]">
+        <Kbd aria-hidden className="ms-auto bg-foreground/[0.06] text-inherit">
           {modKey}K
         </Kbd>
       </button>

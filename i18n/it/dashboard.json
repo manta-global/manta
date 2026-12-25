@@ -7,7 +7,9 @@
     "paidThisMonth": "Incassato questo mese",
     "creditedThisMonth": "Note di credito: −{{amount}}",
     "drafts": "Bozze",
-    "invoiceCount": "{{count}} fatture"
+    "invoiceCount_one": "{{count}} fattura",
+    "invoiceCount_many": "{{count}} fatture",
+    "invoiceCount_other": "{{count}} fatture"
   },
   "currency": {
     "label": "Valuta"

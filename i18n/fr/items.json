@@ -59,6 +59,7 @@
     "MON": "Mois",
     "KGM": "Kilogramme",
     "MTR": "Mètre",
+    "MTK": "Mètre carré",
     "LS": "Forfait"
   },
   "count_one": "{{count}} article",

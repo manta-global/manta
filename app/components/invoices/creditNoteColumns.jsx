@@ -17,7 +17,8 @@ export function getCreditNoteColumns({
   return [
     selectColumn({
       selectAllLabel: t('common:table:selectAll'),
-      getRowLabel: row => t('common:table:selectRow', { name: row.number }),
+      getRowLabel: row =>
+        t('common:table:selectRow', { name: row.number || row.client }),
     }),
     columnHelper.accessor('number', {
       header: ({ column }) => (
@@ -32,7 +33,11 @@ export function getCreditNoteColumns({
             onOpen(row.id);
           }}
         >
-          {row.original.number}
+          {row.original.number || (
+            <span className="font-normal text-muted-foreground">
+              {t('invoices:number:none')}
+            </span>
+          )}
         </button>
       ),
       sortFn: 'alphanumeric',
@@ -52,6 +57,7 @@ export function getCreditNoteColumns({
         if (ms == null) return '—';
         return moment(ms).format(dateFormat);
       },
+      meta: { wideOnly: true },
       sortFn: 'basic',
     }),
     columnHelper.accessor('creditedNumber', {

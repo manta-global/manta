@@ -7,7 +7,8 @@
     "paidThisMonth": "Bezahlt diesen Monat",
     "creditedThisMonth": "Gutschriften: −{{amount}}",
     "drafts": "Entwürfe",
-    "invoiceCount": "{{count}} Rechnungen"
+    "invoiceCount_one": "{{count}} Rechnung",
+    "invoiceCount_other": "{{count}} Rechnungen"
   },
   "currency": {
     "label": "Währung"

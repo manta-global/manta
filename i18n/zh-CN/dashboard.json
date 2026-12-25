@@ -7,7 +7,7 @@
     "paidThisMonth": "本月已付",
     "creditedThisMonth": "贷项通知单：−{{amount}}",
     "drafts": "草稿",
-    "invoiceCount": "{{count}} 张发票"
+    "invoiceCount_other": "{{count}} 张发票"
   },
   "currency": {
     "label": "币种"

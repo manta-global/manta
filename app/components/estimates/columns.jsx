@@ -42,7 +42,8 @@ export function getColumns({ t, dateFormat, dispatch }) {
   return [
     selectColumn({
       selectAllLabel: t('common:table:selectAll'),
-      getRowLabel: row => t('common:table:selectRow', { name: row.number }),
+      getRowLabel: row =>
+        t('common:table:selectRow', { name: row.number || row.client }),
     }),
     columnHelper.accessor('number', {
       header: ({ column }) => (
@@ -57,7 +58,11 @@ export function getColumns({ t, dateFormat, dispatch }) {
             dispatch(editInvoice(row.original.invoice));
           }}
         >
-          {row.original.number}
+          {row.original.number || (
+            <span className="font-normal text-muted-foreground">
+              {t('invoices:number:none')}
+            </span>
+          )}
         </button>
       ),
       sortFn: 'alphanumeric',
@@ -77,6 +82,7 @@ export function getColumns({ t, dateFormat, dispatch }) {
         const fmt = row.original.invoice.configs?.dateFormat ?? dateFormat;
         return v ? moment(v).format(fmt) : '—';
       },
+      meta: { wideOnly: true },
       sortFn: 'basic',
     }),
     columnHelper.accessor(row => row.validUntil ?? Number.POSITIVE_INFINITY, {

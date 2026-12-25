@@ -30,7 +30,7 @@ import * as UIActions from '../../actions/ui';
 import {
   formatInvoiceAmount,
   getDisplayStatus,
-  getInvoiceNumber,
+  getNumberLabel,
   getIssuedAt,
 } from '../../helpers/invoice';
 import { groupCreditNotesByInvoice } from '../../helpers/creditNotes';
@@ -194,8 +194,7 @@ export default function RecurringDetailSheet({
                               : formatKey(invoice.periodKey)}
                           </span>
                           <span className="ms-2 text-muted-foreground">
-                            {getInvoiceNumber(invoice) ||
-                              t('invoices:number:none')}
+                            {getNumberLabel(t, invoice)}
                           </span>
                         </span>
                         <StatusBadge

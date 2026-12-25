@@ -7,7 +7,9 @@
     "paidThisMonth": "Payé ce mois-ci",
     "creditedThisMonth": "Avoirs : −{{amount}}",
     "drafts": "Brouillons",
-    "invoiceCount": "{{count}} factures"
+    "invoiceCount_one": "{{count}} facture",
+    "invoiceCount_many": "{{count}} factures",
+    "invoiceCount_other": "{{count}} factures"
   },
   "currency": {
     "label": "Devise"

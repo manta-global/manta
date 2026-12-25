@@ -9,6 +9,7 @@ import {
   applyItemToRow,
   getUnitCode,
   isKnownUnit,
+  toSingleLine,
 } from '../../../helpers/items';
 import {
   applyTaxRate,
@@ -99,7 +100,7 @@ export default function LineItemRow({
           <div className="min-w-0">
             <ItemAutocomplete
               id={`line-desc-${item.id}`}
-              value={item.description ?? ''}
+              value={toSingleLine(item.description)}
               items={catalogItems}
               currency={displayCurrency}
               onTextChange={text =>

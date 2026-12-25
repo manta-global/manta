@@ -118,6 +118,7 @@ function getColumns({ t, dispatch, onEdit }) {
         <SortHeader column={column}>{t('contacts:fields:phone')}</SortHeader>
       ),
       cell: ({ getValue }) => getValue() || '—',
+      meta: { wideOnly: true },
       sortFn: 'text',
     }),
     columnHelper.accessor(row => row.summary.invoiceCount, {
@@ -125,7 +126,7 @@ function getColumns({ t, dispatch, onEdit }) {
       header: ({ column }) => (
         <SortHeader column={column}>{t('contacts:fields:invoices')}</SortHeader>
       ),
-      meta: { align: 'end' },
+      meta: { align: 'end', wideOnly: true },
       sortFn: 'basic',
     }),
     columnHelper.accessor(row => totalOutstanding(row.summary.outstanding), {

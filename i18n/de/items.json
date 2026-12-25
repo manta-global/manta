@@ -59,6 +59,7 @@
     "MON": "Monat",
     "KGM": "Kilogramm",
     "MTR": "Meter",
+    "MTK": "Quadratmeter",
     "LS": "Pauschale"
   },
   "count_one": "{{count}} Artikel",

@@ -9,6 +9,7 @@ import {
   searchItems,
   sortItemsByUsage,
   withArchived,
+  toSingleLine,
 } from '../items';
 
 describe('items helpers', () => {
@@ -181,6 +182,13 @@ describe('items helpers', () => {
       expect(doc.archived).toBe(true);
       expect(doc.custom).toBe(true);
     });
+  });
+
+  it('keeps the words apart when a description has line breaks', () => {
+    expect(toSingleLine('Delivery in Hamburg\nVan and driver')).toBe(
+      'Delivery in Hamburg Van and driver'
+    );
+    expect(toSingleLine(undefined)).toBe('');
   });
 
   describe('applyItemToRow', () => {

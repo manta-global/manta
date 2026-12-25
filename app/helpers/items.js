@@ -75,6 +75,11 @@ export function withArchived(item, archived) {
   return { ...item, archived: Boolean(archived) };
 }
 
+// A one-line input drops line breaks and joins the words around them.
+export function toSingleLine(text) {
+  return String(text ?? '').replace(/\s*[\r\n]+\s*/g, ' ');
+}
+
 export function itemToRowDescription(item) {
   const desc = String(item.description ?? '').trim();
   return desc || item.name;

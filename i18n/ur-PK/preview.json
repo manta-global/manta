@@ -30,7 +30,8 @@
     "einvoice": {
       "title": "ای انوائس",
       "ready": "برآمد کے لیے تیار",
-      "problems": "درست کرنے کے لیے {{count}} مسائل",
+      "problems_one": "درست کرنے کے لیے {{count}} مسئلہ",
+      "problems_other": "درست کرنے کے لیے {{count}} مسائل",
       "exportXrechnung": "XRechnung (XML) برآمد کریں",
       "exportFacturx": "Factur-X (PDF) برآمد کریں",
       "disclaimer": "بھیجنے سے پہلے برآمد شدہ فائلوں کی تصدیق کریں۔",

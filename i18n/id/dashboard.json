@@ -7,7 +7,7 @@
     "paidThisMonth": "Dibayar Bulan Ini",
     "creditedThisMonth": "Nota Kredit: −{{amount}}",
     "drafts": "Draf",
-    "invoiceCount": "{{count}} faktur"
+    "invoiceCount_other": "{{count}} faktur"
   },
   "currency": {
     "label": "Mata Uang"

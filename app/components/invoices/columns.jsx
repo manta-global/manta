@@ -19,7 +19,8 @@ export function getColumns({
   return [
     selectColumn({
       selectAllLabel: t('invoices:columns:selectAll'),
-      getRowLabel: row => t('invoices:columns:select', { number: row.number }),
+      getRowLabel: row =>
+        t('invoices:columns:select', { number: row.number || row.client }),
     }),
     columnHelper.accessor('number', {
       header: ({ column }) => (
@@ -58,6 +59,7 @@ export function getColumns({
         const fmt = row.original.invoice.configs?.dateFormat ?? dateFormat;
         return v ? moment(v).format(fmt) : '—';
       },
+      meta: { wideOnly: true },
       sortFn: 'basic',
     }),
     columnHelper.accessor(row => row.dueAt ?? Number.POSITIVE_INFINITY, {

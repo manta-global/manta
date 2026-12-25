@@ -7,7 +7,10 @@
     "paidThisMonth": "Zaplatené tento mesiac",
     "creditedThisMonth": "Dobropisy: −{{amount}}",
     "drafts": "Koncepty",
-    "invoiceCount": "Faktúry: {{count}}"
+    "invoiceCount_one": "{{count}} faktúra",
+    "invoiceCount_few": "{{count}} faktúry",
+    "invoiceCount_many": "{{count}} faktúry",
+    "invoiceCount_other": "{{count}} faktúr"
   },
   "currency": {
     "label": "Mena"

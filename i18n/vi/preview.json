@@ -30,7 +30,7 @@
     "einvoice": {
       "title": "Hóa đơn điện tử",
       "ready": "Sẵn sàng để xuất",
-      "problems": "{{count}} lỗi cần sửa",
+      "problems_other": "{{count}} lỗi cần sửa",
       "exportXrechnung": "Xuất XRechnung (XML)",
       "exportFacturx": "Xuất Factur-X (PDF)",
       "disclaimer": "Hãy kiểm tra tệp xuất trước khi gửi.",

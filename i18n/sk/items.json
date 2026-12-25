@@ -59,6 +59,7 @@
     "MON": "Mesiac",
     "KGM": "Kilogram",
     "MTR": "Meter",
+    "MTK": "Meter štvorcový",
     "LS": "Paušál"
   },
   "count_one": "{{count}} položka",

@@ -14,7 +14,7 @@ import * as UIActions from '../../actions/ui';
 import {
   formatInvoiceAmount,
   getDisplayStatus,
-  getInvoiceNumber,
+  getNumberLabel,
   getIssuedAt,
 } from '../../helpers/invoice';
 import { groupCreditNotesByInvoice } from '../../helpers/creditNotes';
@@ -73,7 +73,7 @@ export default function RecentInvoices({ invoices, now, dateFormat, onOpen }) {
                     {clientName(inv)}
                   </span>
                   <span className="text-muted-foreground">
-                    {getInvoiceNumber(inv)}
+                    {getNumberLabel(t, inv)}
                     {issued != null
                       ? ` · ${moment(issued).format(dateFormat)}`
                       : ''}

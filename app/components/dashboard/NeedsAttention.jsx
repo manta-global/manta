@@ -19,6 +19,7 @@ import {
   getDisplayStatus,
   getDueDate,
   getInvoiceNumber,
+  getNumberLabel,
 } from '../../helpers/invoice';
 import { canSendReminder } from '../../helpers/emailDraft';
 import { useEmailInvoice } from '../email/EmailHost';
@@ -78,7 +79,7 @@ export default function NeedsAttention({
                       {clientName(inv)}
                     </span>
                     <span className="text-muted-foreground">
-                      {number}
+                      {getNumberLabel(t, inv)}
                       {due != null
                         ? ` · ${moment(due).format(dateFormat)}`
                         : ''}
