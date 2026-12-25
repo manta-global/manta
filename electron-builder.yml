@@ -11,7 +11,11 @@ directories:
 files:
   - out/**/*
   - package.json
-  - static/**/*
+  # Vite copies the fonts, pictures and sounds of static/ to out/. The app itself reads only the logo.
+  # The licenses of the fonts must be in the package.
+  - static/imgs/default_logo.svg
+  - static/fonts/designs/OFL.txt
+  - static/fonts/designs/LICENSES.md
 mac:
   category: public.app-category.business
   minimumSystemVersion: '13.0'
