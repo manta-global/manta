@@ -102,8 +102,21 @@
     text-shadow: none !important;
     box-shadow: none !important;
   }
+  /* A long document grows past one sheet, and each sheet repeats the padding
+     of the template as its margins. The totals print once, at the end. */
+  .paper {
+    display: block;
+    height: auto;
+  }
+  .paper > * {
+    min-height: inherit;
+    box-decoration-break: clone;
+  }
   .paper thead {
     display: table-header-group;
+  }
+  .paper tfoot {
+    display: table-row-group;
   }
   .paper img,
   .paper tr {

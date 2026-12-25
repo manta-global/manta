@@ -266,12 +266,35 @@ for (const template of ['minimal', 'business']) {
   };
 }
 
+// Documents that need more than one page.
+const LONG = {
+  rows: Array.from({ length: 45 }, (_, i) => ({
+    id: `r${i}`,
+    description: `Line item ${i + 1}`,
+    quantity: 1,
+    price: 100,
+    subtotal: 100,
+  })),
+  subtotal: 4500,
+  grandTotal: 4702.5,
+};
+const LONG_CASES = {};
+for (const template of ['minimal', 'business']) {
+  LONG_CASES[`${template}-long`] = { template, invoice: LONG };
+  LONG_CASES[`${template}-long-note`] = {
+    template,
+    invoice: { note: `${BASE.note} `.repeat(60) },
+  };
+}
+
 const ACTIVE_CASES =
   SNAPSHOT_SET === 'line'
     ? LINE_CASES
     : SNAPSHOT_SET === 'estimate'
       ? ESTIMATE_CASES
-      : CASES;
+      : SNAPSHOT_SET === 'long'
+        ? LONG_CASES
+        : CASES;
 
 const PROPS = [
   'font-family',

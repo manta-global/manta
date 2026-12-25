@@ -1,10 +1,12 @@
 // React Libraries
 import React from 'react';
 import PropTypes from 'prop-types';
-import { truncate } from 'lodash';
 import moment from 'moment';
-import { calTermDate } from '../../../../helpers/date';
-import { getIssuedAt } from '../../../../app/helpers/invoice';
+import {
+  getDueDate,
+  getInvoiceNumber,
+  getIssuedAt,
+} from '../../../../app/helpers/invoice';
 import {
   getDocTitleKey,
   isEstimate,
@@ -51,7 +53,8 @@ const Logo = styled.div`
 // Component
 function Header({ t, invoice, profile, configs }) {
   const { language, logoSize, accentColor, customAccentColor } = configs;
-  const { dueDate } = invoice;
+  const number = getInvoiceNumber(invoice);
+  const dueDate = getDueDate(invoice);
   return (
     <Wrapper>
       <div>
@@ -61,15 +64,7 @@ function Header({ t, invoice, profile, configs }) {
         >
           {t(getDocTitleKey(invoice), { lng: language })}
         </Heading>
-        <h4 className="label">
-          #{' '}
-          {invoice.invoiceID
-            ? invoice.invoiceID
-            : truncate(invoice._id, {
-                length: 8,
-                omission: '',
-              })}
-        </h4>
+        {number ? <h4 className="label"># {number}</h4> : null}
         <p>
           {labelled(
             t,
@@ -107,30 +102,22 @@ function Header({ t, invoice, profile, configs }) {
               </p>
             )
           : !isCreditNote(invoice) &&
-            dueDate && [
+            dueDate !== null && [
               <p key="dueDate">
                 {labelled(
                   t,
                   language,
                   'preview:common:due',
-                  dueDate.useCustom
-                    ? moment(dueDate.selectedDate)
-                        .locale(language)
-                        .format(configs.dateFormat)
-                    : moment(
-                        calTermDate(getIssuedAt(invoice), dueDate.paymentTerm)
-                      )
-                        .locale(language)
-                        .format(configs.dateFormat)
+                  moment(dueDate).locale(language).format(configs.dateFormat)
                 )}
               </p>,
               <p key="dueDateNote">
-                {!dueDate.useCustom &&
+                {!invoice.dueDate.useCustom &&
                   `
             (
               ${t(
                 `form:fields:dueDate:paymentTerms:${
-                  dueDate.paymentTerm
+                  invoice.dueDate.paymentTerm
                 }:description`,
                 { lng: language }
               )}

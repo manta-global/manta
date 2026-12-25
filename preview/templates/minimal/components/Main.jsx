@@ -11,6 +11,8 @@ import {
 } from '../../../../app/helpers/invoice';
 import { isCreditNote } from '../../../../app/helpers/docType';
 import currencies from '../../../../libs/currencies.json';
+import { DISCOUNT, MUTED, TAX, TOTAL } from '../../colors';
+import { labelled, taxLabel, withRate } from '../../labelled';
 
 // Styles
 import styled from 'styled-components';
@@ -20,8 +22,10 @@ const Table = styled.table`
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  margin-top: 50px;
-  margin-bottom: 50px;
+  /* 50px on the side the table is aligned to. The other sides keep less, so a
+     full page does not need a second one for its last lines. */
+  margin-top: ${props => (props.alignItems === 'flex-start' ? 50 : 24)}px;
+  margin-bottom: ${props => (props.alignItems === 'flex-end' ? 50 : 24)}px;
   width: 100%;
   ${props =>
     props.alignItems &&
@@ -62,7 +66,7 @@ const Item = styled.tr`
     border-bottom: none;
   }
   td:last-child {
-    color: #b4b7ba;
+    color: ${MUTED};
   }
 `;
 
@@ -90,13 +94,13 @@ const InvoiceSummary = styled.tfoot`
 
 const Subtotal = styled.tr``;
 const Tax = styled.tr`
-  color: #ec476e;
+  color: ${TAX};
 `;
 const Discount = styled.tr`
-  color: #469fe5;
+  color: ${DISCOUNT};
 `;
 const Total = styled.tr`
-  color: #6bbb69;
+  color: ${TOTAL};
 `;
 const AmountPaid = styled.tr``;
 const BalanceDue = styled.tr`
@@ -198,8 +202,10 @@ function Main({ invoice, configs, t }) {
         {totals.mode === 'invoice' && tax && (
           <Tax>
             <td>
-              {t('form:fields:tax:name', { lng: currentLanguage })} {tax.amount}
-              %
+              {withRate(
+                t('form:fields:tax:name', { lng: currentLanguage }),
+                tax.amount
+              )}
             </td>
             {tax.method === 'reverse' ? (
               <td>{t('form:fields:tax:reverse', { lng: currentLanguage })}</td>
@@ -217,10 +223,7 @@ function Main({ invoice, configs, t }) {
           ? totals.taxBreakdown.map(group => (
               <Tax key={group.key}>
                 <td>
-                  {t(`preview:tax:category:${group.category}`, {
-                    lng: currentLanguage,
-                  })}{' '}
-                  {group.rate}%
+                  {taxLabel(t, currentLanguage, group)}
                   <br />
                   <small>
                     {t('preview:tax:on', {
@@ -241,10 +244,12 @@ function Main({ invoice, configs, t }) {
         {discount && (
           <Discount>
             <td>
-              {t('form:fields:discount:name', { lng: currentLanguage })}{' '}
-              {discount.type === 'percentage' && (
-                <span> {discount.amount}%</span>
-              )}
+              {discount.type === 'percentage'
+                ? withRate(
+                    t('form:fields:discount:name', { lng: currentLanguage }),
+                    discount.amount
+                  )
+                : t('form:fields:discount:name', { lng: currentLanguage })}
             </td>
             <td>
               {currencyBefore ? currency : null}{' '}
@@ -280,10 +285,12 @@ function Main({ invoice, configs, t }) {
                 <tr key={`${g.key}-reason`}>
                   <td colSpan="2">
                     <small>
-                      {t(`preview:tax:category:${g.category}`, {
-                        lng: currentLanguage,
-                      })}
-                      : {g.exemptionReason}
+                      {labelled(
+                        t,
+                        currentLanguage,
+                        `preview:tax:category:${g.category}`,
+                        g.exemptionReason
+                      )}
                     </small>
                   </td>
                 </tr>

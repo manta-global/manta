@@ -11,6 +11,8 @@ import {
 } from '../../../../app/helpers/invoice';
 import { isCreditNote } from '../../../../app/helpers/docType';
 import currencies from '../../../../libs/currencies.json';
+import { DISCOUNT, MUTED, TAX, TOTAL } from '../../colors';
+import { labelled, taxLabel, withRate } from '../../labelled';
 
 // Styles
 import styled from 'styled-components';
@@ -29,7 +31,9 @@ const InvoiceContent = styled.div`
 
 const Table = styled.table`
   width: 100%;
-  border-collapse: collapse;
+  /* Collapsed borders lose half of the header line on pages 2+ of a PDF. */
+  border-collapse: separate;
+  border-spacing: 0;
   th {
     border-bottom: 4px solid #efefd1;
     padding-bottom: 0.8em;
@@ -52,7 +56,7 @@ const Table = styled.table`
     font-size: 0.7em;
     border-bottom: 2px solid #ecf1f1;
     &:first-child {
-      color: #c4c8cc;
+      color: ${MUTED};
     }
   }
   tfoot {
@@ -61,6 +65,10 @@ const Table = styled.table`
       &:first-child {
         border: none;
       }
+    }
+    /* The line above the total replaces the line of the row before it. */
+    tr:has(+ .invoice__total) td {
+      border-bottom: none;
     }
   }
 `;
@@ -71,7 +79,7 @@ const InvoiceTotal = styled.tr`
     border-bottom: none;
     line-height: 2;
     border-top: 4px solid #efefd1;
-    color: #6bbb69;
+    color: ${TOTAL};
     &:first-child {
       border: none;
     }
@@ -94,13 +102,13 @@ const InvoiceTotal = styled.tr`
 
 const InvoiceDiscount = styled.tr`
   td:last-child {
-    color: #469fe5;
+    color: ${DISCOUNT};
   }
 `;
 
 const InvoiceTax = styled.tr`
   td:last-child {
-    color: #ec476e;
+    color: ${TAX};
   }
 `;
 
@@ -140,6 +148,9 @@ function Main({ invoice, configs, t }) {
   // Set Currency Sign
   const currency = configs.useSymbol ? currencies[code].symbol : code;
   const hasPayments = getPayments(invoice).length > 0;
+  const hasTaxColumn = totals.mode === 'line' && totals.taxBreakdown.length > 1;
+  // The labels of the totals start below the price and end before the amount.
+  const labelSpan = hasTaxColumn ? 3 : 2;
   const moneyCell = value => (
     <>
       {currencyBefore ? currency : null}{' '}
@@ -158,7 +169,7 @@ function Main({ invoice, configs, t }) {
         {currencyBefore ? null : currency}
       </td>
       <td className="w10">{row.quantity}</td>
-      {totals.mode === 'line' && totals.taxBreakdown.length > 1 ? (
+      {hasTaxColumn ? (
         <td className="w10">{row.taxRate != null ? `${row.taxRate}%` : ''}</td>
       ) : null}
       <td className="w15">
@@ -188,7 +199,7 @@ function Main({ invoice, configs, t }) {
             <th className="w10">
               {t('preview:common:qty', { lng: language })}
             </th>
-            {totals.mode === 'line' && totals.taxBreakdown.length > 1 ? (
+            {hasTaxColumn ? (
               <th className="w10">
                 {t('form:fields:tax:name', { lng: language })}
               </th>
@@ -202,7 +213,7 @@ function Main({ invoice, configs, t }) {
         <tfoot>
           <tr className="invoice__subtotal">
             <td colSpan="2" />
-            <td className="label" colSpan="2">
+            <td className="label" colSpan={labelSpan}>
               {t('preview:common:subtotal', { lng: language })}
             </td>
             <td>
@@ -219,11 +230,13 @@ function Main({ invoice, configs, t }) {
           {discount && (
             <InvoiceDiscount>
               <td colSpan="2" />
-              <td className="label" colSpan="2">
-                {t('form:fields:discount:name', { lng: language })}{' '}
-                {discount.type === 'percentage' && (
-                  <span> {discount.amount}%</span>
-                )}
+              <td className="label" colSpan={labelSpan}>
+                {discount.type === 'percentage'
+                  ? withRate(
+                      t('form:fields:discount:name', { lng: language }),
+                      discount.amount
+                    )
+                  : t('form:fields:discount:name', { lng: language })}
               </td>
               <td>
                 {currencyBefore ? currency : null}{' '}
@@ -236,8 +249,14 @@ function Main({ invoice, configs, t }) {
           {totals.mode === 'invoice' && tax && (
             <InvoiceTax>
               <td colSpan="2" />
-              <td className="label" colSpan={tax.method === 'reverse' ? 1 : 2}>
-                {t('form:fields:tax:name', { lng: language })} {tax.amount}%
+              <td
+                className="label"
+                colSpan={tax.method === 'reverse' ? 1 : labelSpan}
+              >
+                {withRate(
+                  t('form:fields:tax:name', { lng: language }),
+                  tax.amount
+                )}
               </td>
               {tax.method === 'reverse' ? (
                 <td
@@ -260,11 +279,8 @@ function Main({ invoice, configs, t }) {
             ? totals.taxBreakdown.map(group => (
                 <InvoiceTax key={group.key}>
                   <td colSpan="2" />
-                  <td className="label" colSpan="2">
-                    {t(`preview:tax:category:${group.category}`, {
-                      lng: language,
-                    })}{' '}
-                    {group.rate}%
+                  <td className="label" colSpan={labelSpan}>
+                    {taxLabel(t, language, group)}
                     <br />
                     <small>
                       {t('preview:tax:on', {
@@ -283,6 +299,7 @@ function Main({ invoice, configs, t }) {
             : null}
 
           <InvoiceTotal
+            className="invoice__total"
             accentColor={accentColor}
             customAccentColor={customAccentColor}
             nowrapLabel={isCreditNote(invoice)}
@@ -290,7 +307,7 @@ function Main({ invoice, configs, t }) {
             <td colSpan="2" />
             <td
               className="label"
-              colSpan={isCreditNote(invoice) ? 2 : undefined}
+              colSpan={isCreditNote(invoice) ? labelSpan : undefined}
             >
               {t(
                 isCreditNote(invoice)
@@ -299,7 +316,7 @@ function Main({ invoice, configs, t }) {
                 { lng: language }
               )}
             </td>
-            <td colSpan={isCreditNote(invoice) ? undefined : 2}>
+            <td colSpan={isCreditNote(invoice) ? undefined : labelSpan}>
               {currencyBefore ? currency : null}{' '}
               {formatNumber(
                 totals.mode === 'line' ? totals.grandTotal : invoice.grandTotal,
@@ -314,12 +331,14 @@ function Main({ invoice, configs, t }) {
                 .filter(g => g.exemptionReason)
                 .map(g => (
                   <tr key={`${g.key}-reason`}>
-                    <td colSpan="5">
+                    <td colSpan={labelSpan + 3}>
                       <small>
-                        {t(`preview:tax:category:${g.category}`, {
-                          lng: language,
-                        })}
-                        : {g.exemptionReason}
+                        {labelled(
+                          t,
+                          language,
+                          `preview:tax:category:${g.category}`,
+                          g.exemptionReason
+                        )}
                       </small>
                     </td>
                   </tr>
@@ -329,14 +348,14 @@ function Main({ invoice, configs, t }) {
             <>
               <tr>
                 <td colSpan="2" />
-                <td className="label" colSpan="2">
+                <td className="label" colSpan={labelSpan}>
                   {t('preview:common:amountPaid', { lng: language })}
                 </td>
                 <td>{moneyCell(getAmountPaid(invoice))}</td>
               </tr>
               <BalanceDueRow>
                 <td colSpan="2" />
-                <td className="label" colSpan="2">
+                <td className="label" colSpan={labelSpan}>
                   {t('preview:common:balanceDue', { lng: language })}
                 </td>
                 <td>{moneyCell(getPdfBalanceDue(invoice))}</td>

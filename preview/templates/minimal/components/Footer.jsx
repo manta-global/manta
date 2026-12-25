@@ -8,7 +8,7 @@ import {
   hasPostalAddress,
 } from '../../../../helpers/einvoice/address.js';
 import { resolveProfile } from '../../../../helpers/einvoice/toEn16931.js';
-import { labelled } from '../../labelled';
+import { bankLine, labelled } from '../../labelled';
 const Wrapper = styled.div`
   display: flex;
   align-items: flex-start;
@@ -54,13 +54,7 @@ function Footer({ t, invoice, profile, configs }) {
         ))}
         <p>{sellerProfile.email}</p>
         <p>{sellerProfile.phone}</p>
-        {bank.iban ? (
-          <p>
-            {labelled(t, currentLanguage, 'preview:einvoice:bank', bank.iban)}
-            {bank.bic ? ` / ${bank.bic}` : ''}
-            {bank.accountName ? ` (${bank.accountName})` : ''}
-          </p>
-        ) : null}
+        {bank.iban ? <p>{bankLine(t, currentLanguage, bank)}</p> : null}
         {invoice.seller ? (
           <>
             {invoice.seller.taxId ? (

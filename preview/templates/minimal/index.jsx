@@ -10,6 +10,12 @@ const Invoice = styled.div`
   justify-content: space-between;
   width: 100%;
   padding: 80px 120px;
+  /* The bottom margin of a printed page is 40px. The lower minimum height keeps
+     the lines of a one-page document in the same place. */
+  @media print {
+    padding-bottom: 40px;
+    min-height: calc(29.7cm - 40px);
+  }
   ${props =>
     props.baseFontSize &&
     `
@@ -41,6 +47,7 @@ import { setBaseFontSize } from '../../helper';
 import Header from './components/Header.jsx';
 import Main from './components/Main.jsx';
 import Footer from './components/Footer.jsx';
+import Note from './components/Note.jsx';
 
 // Component
 function Minimal(props) {
@@ -49,6 +56,7 @@ function Minimal(props) {
       <Header {...props} />
       <Main {...props} />
       <Footer {...props} />
+      <Note {...props} />
     </Invoice>
   );
 }

@@ -1,12 +1,14 @@
 // React Libraries
 import React from 'react';
 import PropTypes from 'prop-types';
-import { truncate } from 'lodash';
 import moment from 'moment';
 
 // Helper
-import { calTermDate } from '../../../../helpers/date';
-import { getIssuedAt } from '../../../../app/helpers/invoice';
+import {
+  getDueDate,
+  getInvoiceNumber,
+  getIssuedAt,
+} from '../../../../app/helpers/invoice';
 import {
   getDocTitleKey,
   isEstimate,
@@ -20,7 +22,7 @@ import { resolveProfile } from '../../../../helpers/einvoice/toEn16931.js';
 
 // Styles
 import styled from 'styled-components';
-import { labelled } from '../../labelled';
+import { bankLine, labelled } from '../../labelled';
 
 const InvoiceHeader = styled.div`
   flex: 1;
@@ -50,7 +52,7 @@ const RightColumn = styled.div`
   align-items: flex-end;
   h4 {
     font-size: 1.16667em;
-    color: #dbbd8a;
+    color: #946e2e;
     margin: 0;
     font-weight: 300;
   }
@@ -60,7 +62,7 @@ const Heading = styled.h1`
   margin: 0 0 10px 0;
   font-size: 2em;
   font-weight: 400;
-  color: #cbc189;
+  color: #807538;
   text-transform: uppercase;
   letter-spacing: 1px;
   ${props =>
@@ -74,6 +76,8 @@ const Heading = styled.h1`
 function Header({ t, invoice, profile, configs }) {
   const { tax, recipient } = invoice;
   const { language, accentColor, customAccentColor } = configs;
+  const number = getInvoiceNumber(invoice);
+  const dueDate = getDueDate(invoice);
   const sellerProfile = resolveProfile(invoice, { profile });
   const sellerLines = hasPostalAddress(sellerProfile.postalAddress)
     ? formatPostalAddress(sellerProfile.postalAddress, language)
@@ -95,13 +99,7 @@ function Header({ t, invoice, profile, configs }) {
           ))}
           <p>{sellerProfile.email}</p>
           <p>{sellerProfile.phone}</p>
-          {bank.iban ? (
-            <p>
-              {labelled(t, language, 'preview:einvoice:bank', bank.iban)}
-              {bank.bic ? ` / ${bank.bic}` : ''}
-              {bank.accountName ? ` (${bank.accountName})` : ''}
-            </p>
-          ) : null}
+          {bank.iban ? <p>{bankLine(t, language, bank)}</p> : null}
           {invoice.seller ? (
             <>
               {invoice.seller.taxId ? (
@@ -170,15 +168,7 @@ function Header({ t, invoice, profile, configs }) {
         >
           {t(getDocTitleKey(invoice), { lng: language })}
         </Heading>
-        <h4>
-          #
-          {invoice.invoiceID
-            ? invoice.invoiceID
-            : truncate(invoice._id, {
-                length: 8,
-                omission: '',
-              })}
-        </h4>
+        {number ? <h4>#{number}</h4> : null}
         <p>
           {labelled(
             t,
@@ -216,24 +206,13 @@ function Header({ t, invoice, profile, configs }) {
               </p>
             )
           : !isCreditNote(invoice) &&
-            invoice.dueDate && [
+            dueDate !== null && [
               <p key="dueDate">
                 {labelled(
                   t,
                   language,
                   'preview:common:due',
-                  invoice.dueDate.useCustom
-                    ? moment(invoice.dueDate.selectedDate)
-                        .locale(language)
-                        .format(configs.dateFormat)
-                    : moment(
-                        calTermDate(
-                          getIssuedAt(invoice),
-                          invoice.dueDate.paymentTerm
-                        )
-                      )
-                        .locale(language)
-                        .format(configs.dateFormat)
+                  moment(dueDate).locale(language).format(configs.dateFormat)
                 )}
               </p>,
               <p key="dueDateNote">
