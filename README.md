@@ -46,11 +46,11 @@ The issue tracker, discussions and wiki of the original project do not apply to 
 
 ### Screenshots
 
-![Minimal invoice preview with style controls and PDF and email actions](./docs/images/preview.png)
+![Minimal invoice preview with the template list open next to the document](./docs/images/preview.png)
 
 | [Edit line items](./docs/guide.md#create-your-first-invoice) | [Change the style for one invoice](./docs/guide.md#change-one-document) |
 | --- | --- |
-| ![Invoice editor with quantities and totals](./docs/images/editor.png) | ![Business template in dark mode](./docs/images/business.png) |
+| ![Invoice editor with quantities and totals](./docs/images/editor.png) | ![Business template and style controls in dark mode](./docs/images/business.png) |
 
 ### Features
 
