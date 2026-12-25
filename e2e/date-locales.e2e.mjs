@@ -254,8 +254,12 @@ test('German to French to English switches and successive document exports keep 
       .click();
     await expect(drawer).toBeHidden();
   }
-  expect(
-    fs.readdirSync(userData).filter(file => file.endsWith('.pdf'))
-  ).toHaveLength(3);
+  // The last file can still be on its way to the disk.
+  await expect
+    .poll(
+      () => fs.readdirSync(userData).filter(file => file.endsWith('.pdf')),
+      { timeout: 30_000 }
+    )
+    .toHaveLength(3);
   expect(errors).toEqual([]);
 });
