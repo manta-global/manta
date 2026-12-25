@@ -116,9 +116,10 @@
   padding: 7px 8px;
   color: var(--ink);
 }
-/* A logo of the user has any proportions: it stays inside the round box. */
+/* A logo of the user has any proportions: it stays inside the round box. A tall logo makes the box higher, down to the next stop. */
 .paper[data-template='route'] .rt-origin .rt-logo:has(> img.mark) {
   width: var(--d);
+  height: calc(var(--d) * min(var(--logo-scale, 1), 1.4));
 }
 .paper[data-template='route'] .rt-logo svg,
 .paper[data-template='route'] .rt-logo .mark {
