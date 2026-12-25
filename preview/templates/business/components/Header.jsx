@@ -13,6 +13,7 @@ import {
   getDocTitleKey,
   isEstimate,
   isCreditNote,
+  isInvoice,
 } from '../../../../app/helpers/docType';
 import {
   formatPostalAddress,
@@ -99,7 +100,9 @@ function Header({ t, invoice, profile, configs }) {
           ))}
           <p>{sellerProfile.email}</p>
           <p>{sellerProfile.phone}</p>
-          {bank.iban ? <p>{bankLine(t, language, bank)}</p> : null}
+          {isInvoice(invoice) && bank.iban ? (
+            <p>{bankLine(t, language, bank)}</p>
+          ) : null}
           {invoice.seller ? (
             <>
               {invoice.seller.taxId ? (

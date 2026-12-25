@@ -8,6 +8,7 @@ import {
   hasPostalAddress,
 } from '../../../../helpers/einvoice/address.js';
 import { resolveProfile } from '../../../../helpers/einvoice/toEn16931.js';
+import { isInvoice } from '../../../../app/helpers/docType';
 import { bankLine, labelled } from '../../labelled';
 const Wrapper = styled.div`
   display: flex;
@@ -54,7 +55,9 @@ function Footer({ t, invoice, profile, configs }) {
         ))}
         <p>{sellerProfile.email}</p>
         <p>{sellerProfile.phone}</p>
-        {bank.iban ? <p>{bankLine(t, currentLanguage, bank)}</p> : null}
+        {isInvoice(invoice) && bank.iban ? (
+          <p>{bankLine(t, currentLanguage, bank)}</p>
+        ) : null}
         {invoice.seller ? (
           <>
             {invoice.seller.taxId ? (

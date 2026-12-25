@@ -105,6 +105,18 @@ describe.each(['minimal', 'business'])('%s template', template => {
     ]);
   });
 
+  it('prints the bank details only on an invoice', () => {
+    const bankLines = docType =>
+      lines({
+        docType,
+        seller: { company: 'Manta Co', bank: { iban: 'DE02', bic: 'BYL' } },
+      }).filter(line => line.includes('DE02'));
+
+    expect(bankLines('invoice')).toEqual(['Bank: DE02 / BYL']);
+    expect(bankLines('estimate')).toEqual([]);
+    expect(bankLines('creditNote')).toEqual([]);
+  });
+
   it('prints the note under its heading', () => {
     const withNote = lines({ note: 'Pay within 30 days.' });
     expect(withNote.slice(withNote.indexOf('Notice'))).toEqual([
@@ -112,6 +124,33 @@ describe.each(['minimal', 'business'])('%s template', template => {
       'Pay within 30 days.',
     ]);
     expect(lines({})).not.toContain('Notice');
+  });
+});
+
+describe('minimal template', () => {
+  it.each([
+    ['before', '01. Work (3 × $ 100.00)'],
+    ['after', '01. Work (3 × 100.00 $)'],
+  ])('prints the unit price of a line, currency %s', (placement, text) => {
+    const { container } = render(
+      <InvoiceTemplate
+        t={i18n.t.bind(i18n)}
+        invoice={{
+          ...INVOICE,
+          rows: [{ ...INVOICE.rows[0], quantity: 3, subtotal: 300 }],
+          currency: { ...INVOICE.currency, placement },
+        }}
+        profile={{ company: 'Manta Co' }}
+        configs={{
+          template: 'minimal',
+          language: 'en',
+          fontSize: '200',
+          useSymbol: true,
+        }}
+      />
+    );
+    const cell = container.querySelector('tbody td');
+    expect(cell.textContent.replace(/\s+/g, ' ').trim()).toBe(text);
   });
 });
 

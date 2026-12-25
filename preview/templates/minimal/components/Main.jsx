@@ -146,19 +146,26 @@ function Main({ invoice, configs, t }) {
       {currencyBefore ? null : currency}
     </>
   );
+  const unitPrice = row => {
+    const price = formatNumber(row.price, fraction, separator);
+    return currencyBefore ? `${currency} ${price}` : `${price} ${currency}`;
+  };
   // Render Items
   const itemComponents = invoice.rows.map((row, index) => (
     <Item key={index}>
       <td>
         {padStart(index + 1, 2, 0)}
         {'. '}
-        {row.description} ({row.quantity}
-        {totals.mode === 'line' &&
-        totals.taxBreakdown.length > 1 &&
-        row.taxRate != null
-          ? ` · ${row.taxRate}%`
-          : ''}
-        )
+        {row.description}{' '}
+        <bdi>
+          ({row.quantity} × {unitPrice(row)}
+          {totals.mode === 'line' &&
+          totals.taxBreakdown.length > 1 &&
+          row.taxRate != null
+            ? ` · ${row.taxRate}%`
+            : ''}
+          )
+        </bdi>
       </td>
       <td>
         {currencyBefore ? currency : null}{' '}
