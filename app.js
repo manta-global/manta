@@ -202,6 +202,12 @@ function setInitialValues() {
     },
   };
 
+  // Only a new profile starts with the Manta blue. A profile without a stored
+  // style keeps DEFAULT_INVOICE_STYLE, so its old invoices print as before.
+  if (!appConfig.has('invoice')) {
+    defaultOptions.invoice.style = { accentColor: '#006EB0' };
+  }
+
   // Set initial values conditionally work for 2 level depth key only,
   // Changing anything deeper would need to be done with migration
   for (const key in defaultOptions) {

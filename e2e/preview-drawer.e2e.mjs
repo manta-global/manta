@@ -154,6 +154,11 @@ test('Settings > Invoices shows the global invoice style', async () => {
     .click();
   const heading = page.getByRole('heading', { name: 'Invoice style' });
   await expect(heading).toBeVisible({ timeout: 15_000 });
+  // A new profile starts with the Manta blue.
+  await expect(page.getByRole('button', { name: '#006EB0' })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
   await page.getByRole('button', { name: '#37D67A' }).click();
   await expect
     .poll(

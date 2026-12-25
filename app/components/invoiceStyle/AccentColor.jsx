@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/popover';
 
 const SWATCHES = [
+  '#006EB0',
   '#D9E3F0',
   '#F47373',
   '#697689',
