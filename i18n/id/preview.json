@@ -88,5 +88,17 @@
   "einvoice": {
     "bank": "Bank",
     "buyerReference": "Referensi Pembeli"
+  },
+  "templates": {
+    "title": "Pilih templat",
+    "back": "Kembali",
+    "groups": {
+      "basic": "Standar",
+      "clear": "Jelas dan modern",
+      "figures": "Menampilkan waktu dan uang",
+      "bold": "Tebal dan grafis",
+      "classic": "Buku dan alat tulis",
+      "form": "Formulir dan dokumen"
+    }
   }
 }

@@ -60,7 +60,7 @@
     "creditsInvoice": "Gutschrift zu Rechnung {{number}} vom {{date}}",
     "totalCredit": "Gutschriftsbetrag",
     "validUntil": "Gültig bis",
-    "itemDescription": "Artikel-\/Leistungsbeschreibung",
+    "itemDescription": "Artikel-/Leistungsbeschreibung",
     "notice": "Hinweis",
     "order": "Nr.",
     "price": "Preis",
@@ -89,5 +89,17 @@
   "einvoice": {
     "bank": "Bank",
     "buyerReference": "Käuferreferenz"
+  },
+  "templates": {
+    "title": "Vorlage wählen",
+    "back": "Zurück",
+    "groups": {
+      "basic": "Standard",
+      "clear": "Klar und modern",
+      "figures": "Zeit und Geld im Bild",
+      "bold": "Kräftig und grafisch",
+      "classic": "Bücher und Briefpapier",
+      "form": "Formulare und Zettel"
+    }
   }
 }

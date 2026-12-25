@@ -1,0 +1,311 @@
+/* Credits: Oswald for the values, Source Sans 3 for the labels. The axis is at --ax from the left edge of the sheet (330px on A4, 339px on Letter).
+   Labels end 14px before it, values start 14px after it. Every row of the sheet is one grid with the same first column. */
+
+.paper[data-template='credits'] {
+  --grey: #595959;
+  font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  color: #000;
+  font-variant-numeric: tabular-nums;
+}
+.paper[data-template='credits'] :is(p, dl, dd, small) {
+  margin: 0;
+}
+.paper[data-template='credits'] .cr-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 26px 30px 26px 30px;
+}
+.paper[data-template='credits'] .cr-main {
+  flex: 1;
+}
+.paper[data-template='credits'] .cr-r {
+  display: grid;
+  grid-template-columns: calc(var(--ax) - 30px) minmax(0, 1fr);
+  padding: 4px 0;
+}
+.paper[data-template='credits'] .cr-l {
+  padding-right: 14px;
+  text-align: right;
+  color: var(--grey);
+  font-size: 15px;
+  line-height: 22px;
+}
+.paper[data-template='credits'] .cr-v {
+  padding-left: 14px;
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 26px;
+}
+.paper[data-template='credits'] .cr-v small {
+  display: block;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 21px;
+  color: #000;
+}
+.paper[data-template='credits'] .cr-v b {
+  font-weight: 500;
+}
+.paper[data-template='credits'] .cr-gap {
+  margin-top: 8px;
+}
+.paper[data-template='credits'] .cr-logo {
+  display: inline-block;
+  --logo: 22px;
+  width: var(--logo);
+  margin-right: 10px;
+  vertical-align: -2px;
+}
+
+/* title and the money */
+.paper[data-template='credits'] .cr-title .cr-l,
+.paper[data-template='credits'] .cr-title .cr-v {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 44px;
+  color: #000;
+}
+.paper[data-template='credits'] .cr-title .cr-l {
+  padding-right: 14px;
+}
+.paper[data-template='credits'] .cr-runtitle .cr-l,
+.paper[data-template='credits'] .cr-runtitle .cr-v {
+  font-size: 34px;
+  line-height: 40px;
+}
+.paper[data-template='credits'] .cr-amount {
+  padding-top: 4px;
+  align-items: end;
+}
+.paper[data-template='credits'] .cr-amount .cr-l {
+  font-size: 18px;
+  line-height: 24px;
+  padding-bottom: 10px;
+  color: #000;
+  font-weight: 600;
+}
+.paper[data-template='credits'] .cr-amount .cr-v {
+  font-weight: 600;
+  font-size: 50px;
+  line-height: 54px;
+  white-space: nowrap;
+}
+.paper[data-template='credits'] .cr-date {
+  align-items: end;
+}
+.paper[data-template='credits'] .cr-date .cr-l {
+  font-size: 18px;
+  line-height: 24px;
+  padding-bottom: 5px;
+  color: #000;
+  font-weight: 600;
+}
+.paper[data-template='credits'] .cr-date .cr-v {
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 36px;
+}
+.paper[data-template='credits'] .cr-sub .cr-v {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+}
+.paper[data-template='credits'] .cr-party .cr-v b {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 500;
+  display: block;
+}
+.paper[data-template='credits'] .cr-party .cr-l {
+  padding-top: 4px;
+}
+.paper[data-template='credits'] .cr-fact {
+  padding: 1px 0;
+}
+.paper[data-template='credits'] .cr-fact .cr-v {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.paper[data-template='credits'] .cr-fact .cr-l {
+  line-height: 22px;
+}
+.paper[data-template='credits'] .cr-note .cr-v {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 15px;
+  line-height: 21px;
+}
+.paper[data-template='credits'] .cr-text .cr-v {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 19px;
+}
+.paper[data-template='credits'] .cr-text .cr-v p {
+  margin-bottom: 5px;
+}
+.paper[data-template='credits'] .cr-text {
+  margin-top: 14px;
+}
+
+/* lines: the one place with a third column, for the amounts */
+.paper[data-template='credits'] .cr-lines {
+  margin-top: 14px;
+}
+.paper[data-template='credits'] .cr-line {
+  grid-template-columns: calc(var(--ax) - 30px) minmax(0, 1fr) minmax(
+      118px,
+      max-content
+    );
+  padding: 4px 0;
+  border-top: 1px solid #b4b4b4;
+}
+.paper[data-template='credits'] .cr-line .cr-l {
+  font-size: 14px;
+  line-height: 19px;
+}
+.paper[data-template='credits'] .cr-line .cr-l b {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #000;
+}
+.paper[data-template='credits'] .cr-line .cr-v {
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 500;
+}
+.paper[data-template='credits'] .cr-line .cr-v small {
+  margin-top: 0;
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--grey);
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 400;
+}
+.paper[data-template='credits'] .cr-a {
+  text-align: right;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 23px;
+  white-space: nowrap;
+}
+.paper[data-template='credits'] .cr-head {
+  padding: 0 0 6px;
+  border-top: 0;
+  border-bottom: 2px solid #000;
+}
+.paper[data-template='credits'] .cr-head > span {
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey);
+}
+.paper[data-template='credits'] .cr-head .cr-v {
+  font-size: 14px;
+  line-height: 20px;
+}
+.paper[data-template='credits'] .cr-carry > span {
+  color: var(--grey);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+.paper[data-template='credits'] .cr-lines > .cr-r:last-child {
+  border-bottom: 1px solid #b4b4b4;
+}
+
+/* sums: the values start at the axis; the widest one starts exactly there, the others end where it ends */
+.paper[data-template='credits'] .cr-sums {
+  display: grid;
+  grid-template-columns: calc(var(--ax) - 30px) max-content;
+  margin-top: 10px;
+}
+.paper[data-template='credits'] .cr-sum {
+  display: contents;
+}
+.paper[data-template='credits'] .cr-sum dt {
+  padding: 2px 14px 2px 0;
+  text-align: right;
+  color: var(--grey);
+  font-size: 15px;
+  line-height: 24px;
+}
+.paper[data-template='credits'] .cr-sum dt small {
+  display: block;
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.paper[data-template='credits'] .cr-sum dd {
+  padding: 2px 0 2px 14px;
+  text-align: right;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.paper[data-template='credits'] .cr-sum[data-k='total'] dt,
+.paper[data-template='credits'] .cr-sum[data-k='balance'] dt {
+  align-self: end;
+  padding-top: 6px;
+  padding-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+}
+.paper[data-template='credits'] .cr-sum[data-k='total'] dd,
+.paper[data-template='credits'] .cr-sum[data-k='balance'] dd {
+  padding-top: 2px;
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 600;
+}
+.paper[data-template='credits']
+  .cr-sum[data-k='total']:has(~ .cr-sum[data-k='balance'])
+  dd {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 500;
+}
+.paper[data-template='credits']
+  .cr-sum[data-k='total']:has(~ .cr-sum[data-k='balance'])
+  dt {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--grey);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.paper[data-template='credits'] .cr-iban {
+  white-space: nowrap;
+  font-size: 24px;
+  font-weight: 500;
+}
+.paper[data-template='credits'] .cr-signrow .cr-v {
+  padding-top: 34px;
+}
+.paper[data-template='credits'] .cr-sign {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: #000;
+}
+.paper[data-template='credits'] .cr-foot {
+  margin-top: 14px;
+  padding: 0;
+}
+.paper[data-template='credits'] .cr-foot .cr-l,
+.paper[data-template='credits'] .cr-foot .cr-v {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--grey);
+}

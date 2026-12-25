@@ -1,0 +1,175 @@
+/* One sheet of an invoice design: <article class="paper" data-template="..." data-size="a4|letter">. Light only, like the real paper.
+   A4 is 794 x 1123 px, US Letter 816 x 1056 px. :where() keeps the selectors weak, so each design (css/<name>.css) can change them. */
+.paper:where([data-template]) .nb {
+  white-space: nowrap;
+}
+.paper:where([data-template]) {
+  --mark-1: #3023ae;
+  --mark-2: #c86dd7;
+  position: relative;
+  display: flex;
+  width: 794px;
+  min-width: 794px;
+  height: 1123px;
+  min-height: 1123px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  color-scheme: light;
+  direction: ltr;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #212529;
+  -webkit-text-size-adjust: 100%;
+}
+.paper:where([data-size='letter']) {
+  width: 816px;
+  min-width: 816px;
+  height: 1056px;
+  min-height: 1056px;
+}
+.paper:where([data-template]) + .paper:where([data-template]) {
+  margin-top: 24px;
+}
+.paper:where([data-template]),
+.paper::before,
+.paper::after,
+.paper:where([data-template]) *,
+.paper:where([data-template]) *::before,
+.paper:where([data-template]) *::after {
+  box-sizing: border-box;
+}
+.paper:where([data-template]) :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.1;
+  color: inherit;
+}
+.paper:where([data-template]) h1 {
+  font-size: 2.5rem;
+}
+.paper:where([data-template]) h2 {
+  font-size: 2rem;
+}
+.paper:where([data-template]) h3 {
+  font-size: 1.75rem;
+}
+.paper:where([data-template]) h4 {
+  font-size: 1.5rem;
+}
+.paper:where([data-template]) h5 {
+  font-size: 1.25rem;
+}
+.paper:where([data-template]) h6 {
+  font-size: 1rem;
+}
+.paper:where([data-template]) p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+.paper:where([data-template]) img,
+.paper:where([data-template]) svg {
+  vertical-align: middle;
+  border-style: none;
+}
+.paper:where([data-template]) table {
+  border-collapse: collapse;
+}
+.paper:where([data-template]) th {
+  text-align: left;
+}
+/* The app page around the sheet styles its own tables: put the sheet back to plain cells. */
+.paper:where([data-template]) :is(td, th) {
+  height: auto;
+  padding: 1px;
+  border: 0;
+  background: none;
+  color: inherit;
+  line-height: inherit;
+  vertical-align: middle;
+  white-space: normal;
+}
+.paper:where([data-template]) .mark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* One long word (a web address, a compound noun) breaks and does not push the numbers off the sheet. */
+.paper:where([data-template]) {
+  overflow-wrap: break-word;
+}
+.paper:where([data-template]) :is(.nm, .ds) {
+  overflow-wrap: anywhere;
+}
+.paper[data-template] [class$='-logo']:empty {
+  display: none;
+}
+/* For Urdu, macOS takes the slanted Nastaliq letters. They are twice as high as a line of these designs and cover the next line.
+   With the locale 'ar' the browser takes the flat Naskh letters, as Windows does. It changes only the choice of the font. */
+.paper[data-template]:lang(ur),
+.paper[data-template] :lang(ur) {
+  -webkit-locale: 'ar';
+}
+/* A logo of the user has any proportions. It gets the height of the design's logo box and may be wider than it.
+   A tall logo gets more height (--logo-scale, from measure.mjs); --logo-grow is the limit where the place is low.
+   A design sets --logo (the size of its box) and, where the place is narrow, --logo-max (the largest width). */
+.paper[data-template] :has(> img.mark) {
+  width: auto;
+}
+.paper[data-template] img.mark {
+  width: auto;
+  height: calc(var(--logo) * 0.95 * min(var(--logo-scale, 1), var(--logo-grow, 2)));
+  max-width: var(--logo-max, calc(var(--logo) * 3.5));
+  object-fit: contain;
+  object-position: left center;
+}
+/* One text is taller than the paper: the sheet grows, and it prints on more than one page. */
+.paper[data-template][data-size][data-grow] {
+  height: auto;
+  overflow: visible;
+}
+@media print {
+  .paper[data-template] {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-after: page;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .paper[data-template] + .paper[data-template] {
+    margin-top: 0;
+  }
+  .paper[data-template]:last-child {
+    break-after: auto;
+  }
+  /* In whole pixels a sheet is a little taller than the page, and that gives an empty page. */
+  .paper[data-template][data-size='a4'] {
+    width: 210mm;
+    min-width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+  }
+  .paper[data-template][data-size='letter'] {
+    width: 8.5in;
+    min-width: 8.5in;
+    height: 11in;
+    min-height: 11in;
+  }
+  .paper[data-template][data-size][data-grow] {
+    height: auto;
+    break-inside: auto;
+  }
+  .paper[data-template] tr {
+    break-inside: avoid;
+  }
+}

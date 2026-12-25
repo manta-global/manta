@@ -1,193 +1,54 @@
-// The facts of one printed document, ready to print: texts, labels, numbers and dates in the language of the paper.
-// Every template draws from this model, so the totals, labels and formats are the same on all of them.
+// The facts of the sample documents, in the form that preview/designs/model.mjs prints. The reminder, the statement and
+// the receipt are planned: the product does not print them, so their texts (planned.json) and their tables are only here.
 import fs from 'node:fs';
+import i18next from 'i18next';
 import { mark } from '../shared/kit.mjs';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
 import { BUSINESS, TODAY, clientOf, invoiceOf } from '../shared/data.mjs';
+import {
+  escapeHtml as esc,
+  model as base,
+} from '../../preview/designs/model.mjs';
+import {
+  addDays,
+  daysBetween as between,
+} from '../../preview/designs/days.mjs';
 
-const REPO = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../..'
-);
-const json = file => JSON.parse(fs.readFileSync(path.join(REPO, file), 'utf8'));
+const REPO = new URL('../../', import.meta.url);
+const json = file => JSON.parse(fs.readFileSync(new URL(file, REPO), 'utf8'));
 const CURRENCIES = json('libs/currencies.json');
-const PREVIEW = {
-  en: json('i18n/en/preview.json'),
-  de: json('i18n/de/preview.json'),
-};
-const FORM = {
-  en: json('i18n/en/form.json').fields,
-  de: json('i18n/de/form.json').fields,
-};
+const PLANNED = json('design/documents/planned.json');
+const i18n = i18next.createInstance();
+i18n.init({
+  initAsync: false,
+  lng: 'en',
+  interpolation: { escapeValue: false },
+  resources: Object.fromEntries(
+    ['en', 'de'].map(lang => [
+      lang,
+      Object.fromEntries(
+        ['preview', 'form', 'items', 'invoices', 'document'].map(ns => [
+          ns,
+          json(`i18n/${lang}/${ns}.json`),
+        ])
+      ),
+    ])
+  ),
+});
+for (const lang of ['en', 'de'])
+  i18n.addResourceBundle(lang, 'document', PLANNED[lang], true);
 
-const ITEMS = {
-  en: json('i18n/en/items.json').units,
-  de: json('i18n/de/items.json').units,
-};
+const UNITS = json('i18n/en/items.json').units;
 /** The sample data has the English name of a unit; the paper shows it in its own language. */
-const unitName = (name, lang) =>
-  ITEMS[lang][Object.keys(ITEMS.en).find(k => ITEMS.en[k] === name)] ?? name;
-
-/** Texts that the product does not have yet (reminder, statement, receipt, pages, signature). Plain and short. */
-const MORE = {
-  en: {
-    reminder: 'Payment reminder',
-    statement: 'Statement',
-    receipt: 'Receipt',
-    date: 'Date',
-    invoiceNo: 'Invoice',
-    issued: 'Issued',
-    daysOver: 'Days overdue',
-    daysPast: 'Days past due',
-    openAmount: 'Open amount',
-    page: 'Page {{n}} of {{of}}',
-    carried: 'Carried forward',
-    brought: 'Brought forward',
-    continued: 'continued',
-    accepted: 'Accepted by',
-    signature: 'Signature',
-    signDate: 'Date',
-    message: 'Message',
-    terms: 'Terms',
-    termText: '{{n}} days',
-    currencyLabel: 'Currency',
-    customerCopy: 'Customer copy',
-    thanks: 'Thank you.',
-    received: 'Payment received',
-    method: 'Method',
-    invoiceTotal: 'Invoice total',
-    paidToDate: 'Paid to date',
-    forInvoice: 'For invoice',
-    asOf: 'As of',
-    customer: 'Customer',
-    from: 'From',
-    withThanks: 'Received with thanks.',
-    open: 'Open items',
-    bucketTotal: 'Total open',
-    days: '{{n}} days',
-    over90: '90+ days',
-    payTo: 'Pay to',
-    reference: 'Reference',
-    amount: 'Amount',
-    status: 'Status',
-    paid: 'Paid',
-    attention: 'Attention',
-    phone: 'Phone',
-    email: 'Email',
-    web: 'Web',
-    quantity: 'Qty',
-    unitPrice: 'Unit price',
-    description: 'Description',
-    item: 'Item',
-    number: 'Number',
-    dueOn: 'Due on',
-    contact: 'Contact',
-    bankDetails: 'Bank details',
-    taxDetails: 'Tax',
-    amountDue: 'Amount due',
-    dueDate: 'Due date',
-    youOwe: 'to pay',
-    estimateTotal: 'Estimate total',
-    validFor: 'Valid until',
-    creditTo: 'Credit',
-    payBy: 'Pay by',
-  },
-  de: {
-    reminder: 'Zahlungserinnerung',
-    statement: 'Kontoauszug',
-    receipt: 'Quittung',
-    date: 'Datum',
-    invoiceNo: 'Rechnung',
-    issued: 'Ausgestellt',
-    daysOver: 'Tage überfällig',
-    daysPast: 'Tage überfällig',
-    openAmount: 'Offener Betrag',
-    page: 'Seite {{n}} von {{of}}',
-    carried: 'Übertrag',
-    brought: 'Übertrag',
-    continued: 'Fortsetzung',
-    accepted: 'Angenommen von',
-    signature: 'Unterschrift',
-    signDate: 'Datum',
-    message: 'Nachricht',
-    terms: 'Zahlungsziel',
-    termText: '{{n}} Tage',
-    currencyLabel: 'Währung',
-    customerCopy: 'Kundenexemplar',
-    thanks: 'Vielen Dank.',
-    received: 'Zahlung erhalten',
-    method: 'Zahlart',
-    invoiceTotal: 'Rechnungsbetrag',
-    paidToDate: 'Bisher bezahlt',
-    forInvoice: 'Zur Rechnung',
-    asOf: 'Stand',
-    customer: 'Kunde',
-    from: 'Von',
-    withThanks: 'Mit Dank erhalten.',
-    open: 'Offene Posten',
-    bucketTotal: 'Summe offen',
-    days: '{{n}} Tage',
-    over90: 'Über 90 Tage',
-    payTo: 'Zahlung an',
-    reference: 'Verwendungszweck',
-    amount: 'Betrag',
-    status: 'Status',
-    paid: 'Bezahlt',
-    attention: 'Zu Händen',
-    phone: 'Telefon',
-    email: 'E-Mail',
-    web: 'Web',
-    quantity: 'Menge',
-    unitPrice: 'Einzelpreis',
-    description: 'Beschreibung',
-    item: 'Position',
-    number: 'Nummer',
-    dueOn: 'Fällig am',
-    contact: 'Kontakt',
-    bankDetails: 'Bankverbindung',
-    taxDetails: 'Steuer',
-    amountDue: 'Zu zahlen',
-    dueDate: 'Fälligkeitsdatum',
-    youOwe: 'zu zahlen',
-    estimateTotal: 'Angebotssumme',
-    validFor: 'Gültig bis',
-    creditTo: 'Gutschrift',
-    payBy: 'Zahlbar bis',
-  },
+const unitName = (name, t) => {
+  const code = Object.keys(UNITS).find(k => UNITS[k] === name);
+  return code ? t(`items:units:${code}`) : name;
 };
-
-const fill = (text, vars = {}) =>
-  text.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '');
-const esc = s =>
-  String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
 const round = n => Math.round(n * 100) / 100;
-const at = key => new Date(`${key}T00:00:00Z`);
-const DAY = 86400000;
-export const addDays = (key, n) =>
-  new Date(at(key).getTime() + n * DAY).toISOString().slice(0, 10);
-const between = (a, b) => Math.round((at(b) - at(a)) / DAY);
 
 const SIZES = { 500: '1.175em', 400: '1.1em', 300: '1.025em', 200: '.95em' };
 const LANG = {
   en: { dateFormat: 'MM/DD/YYYY', separator: 'commaDot', placement: 'before' },
   de: { dateFormat: 'DD.MM.YYYY', separator: 'dotComma', placement: 'after' },
-};
-
-/** Splits the rows into sheets. caps: solo (rows when one sheet holds the totals), first, mid, last (rows on the sheet that ends with the totals). */
-export const paginate = (rows, { solo, first, mid, last }) => {
-  if (rows.length <= solo) return [rows];
-  const pages = [rows.slice(0, first)];
-  let rest = rows.slice(first);
-  while (rest.length > last) {
-    pages.push(rest.slice(0, mid));
-    rest = rest.slice(mid);
-  }
-  pages.push(rest);
-  return pages;
 };
 
 export const model = (doc, options = {}) => {
@@ -200,270 +61,98 @@ export const model = (doc, options = {}) => {
         .map(k => [k, options[k]])
     ),
   };
-  const P = PREVIEW[lang];
-  const F = FORM[lang];
+  const t = i18n.getFixedT(lang);
   const kind = doc.kind ?? 'invoice';
-  // A paid invoice does not ask for money again.
-  const isPaid = kind === 'invoice' && doc.balance === 0;
-  const M = isPaid
-    ? { ...MORE[lang], payTo: MORE[lang].bankDetails }
-    : MORE[lang];
   const seller = options.seller ?? BUSINESS;
   const client =
     typeof doc.client === 'string' ? clientOf(doc.client) : doc.client;
   const currency = doc.currency ?? client.currency ?? 'EUR';
-  const symbol =
-    options.useSymbol === false
-      ? currency
-      : (CURRENCIES[currency]?.symbol ?? currency);
-
-  const number = n => {
-    const text = n.toLocaleString('en', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
-    return fmt.separator === 'dotComma'
+  const decimal = text =>
+    fmt.separator === 'dotComma'
       ? text.replace(/[,.]/g, c => (c === ',' ? '.' : ','))
       : text;
-  };
-  const money = n =>
-    fmt.placement === 'before'
-      ? `${esc(symbol)}\u00a0${number(n)}`
-      : `${number(n)}\u00a0${esc(symbol)}`;
+  const number = n =>
+    decimal(
+      n.toLocaleString('en', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+    );
   const date = key => {
     if (!key) return '';
     const [y, mo, d] = key.split('-');
     return fmt.dateFormat.replace('YYYY', y).replace('MM', mo).replace('DD', d);
   };
-  const t = (key, vars) => {
-    const value = key
-      .split(':')
-      .slice(1)
-      .reduce((o, k) => o?.[k], P);
-    return fill(value ?? key, vars);
+  const country = code =>
+    new Intl.DisplayNames([lang], { type: 'region' }).of(code);
+  const partyOf = p => {
+    const zipCity =
+      p.countryCode === 'US' ? `${p.city} ${p.zip}` : `${p.zip} ${p.city}`;
+    return {
+      company: p.company ?? p.name,
+      person: p.company === undefined ? p.person : p.name,
+      email: p.email,
+      phone: p.phone,
+      street: p.street,
+      zipCity,
+      address: [
+        p.street,
+        zipCity,
+        p.countryCode === 'DE' || p.country ? country(p.countryCode) : '',
+      ].filter(Boolean),
+    };
   };
-  const country = code => {
-    try {
-      return new Intl.DisplayNames([lang], { type: 'region' }).of(code);
-    } catch {
-      return code;
-    }
-  };
-  const addressOf = p =>
-    [
-      p.street,
-      p.countryCode === 'US' ? `${p.city} ${p.zip}` : `${p.zip} ${p.city}`,
-      p.countryCode === 'DE' || p.country ? country(p.countryCode) : '',
-    ].filter(Boolean);
-  const labelled = (label, value) => fill(P.common.labelled, { label, value });
-
-  const titles = {
-    invoice: t('preview:common:invoice'),
-    estimate: t('preview:common:estimate'),
-    creditNote: t('preview:common:creditNote'),
-    reminder: M.reminder,
-    statement: M.statement,
-    receipt: M.receipt,
-  };
-  const isInvoiceLike = /^(invoice|estimate|creditNote)$/.test(kind);
-
-  /* ----- the lines of an invoice, estimate or credit note ----- */
-  const lines = (doc.lines ?? []).map((l, i) => ({
-    n: String(i + 1).padStart(2, '0'),
-    name: esc(l.name),
-    desc: esc(l.description),
-    qty: String(l.qty),
-    unit: unitName(l.unit, lang),
-    price: money(l.price),
-    net: money(l.total),
-    raw: l.total,
-  }));
-  let cols, rows;
-  const nm = r =>
-    `<span class="nm">${r.name}</span> <span class="ds">${r.desc}</span>`;
-  if (isInvoiceLike) {
-    cols = [
-      { k: 'n', label: t('preview:common:order'), w: 'w5' },
-      { k: 'item', label: t('preview:common:itemDescription') },
-      { k: 'price', label: t('preview:common:price'), w: 'w15', num: true },
-      { k: 'qty', label: t('preview:common:qty'), w: 'w10', num: true },
-      { k: 'net', label: t('preview:common:subtotal'), w: 'w15', num: true },
-    ];
-    rows = lines.map(r => ({
-      ...r,
-      lead: `${r.n}. ${nm(r)} <bdi>(${r.qty} × ${r.price})</bdi>`,
-      amt: r.net,
-      cells: [`${r.n}.`, nm(r), r.price, r.qty, r.net],
-    }));
-  }
-
-  /* ----- sums ----- */
-  const sums = [];
   const rate = doc.vat ?? 0;
-  const group = {
-    cat: rate === 0 ? 'Z' : 'S',
-    rate,
-    base: round(doc.subtotal - (doc.off ?? 0)),
-    tax: doc.tax ?? 0,
-  };
-  const catLabel = t(`preview:tax:category:${group.cat}`);
-  if (isInvoiceLike) {
-    sums.push({
-      k: 'subtotal',
-      label: t('preview:common:subtotal'),
-      value: money(doc.subtotal),
-      raw: doc.subtotal,
-    });
-    if (doc.discount)
-      sums.push({
-        k: 'discount',
-        label: `${F.discount.name} ${doc.discount}%`,
-        value: money(doc.off),
-        raw: doc.off,
-        neg: true,
-      });
-    sums.push({
-      k: 'tax',
-      label: group.cat === 'Z' ? catLabel : `${catLabel} ${group.rate}%`,
-      note: t('preview:tax:on', { amount: number(group.base) }),
-      value: money(group.tax),
-      raw: group.tax,
-    });
-    sums.push({
-      k: 'total',
-      label: t(
-        kind === 'creditNote'
-          ? 'preview:common:totalCredit'
-          : 'preview:common:total'
-      ),
-      value: money(doc.total),
-      raw: doc.total,
-    });
-    if (kind === 'invoice' && doc.payments?.length) {
-      const first = doc.payments[0];
-      sums.push({
-        k: 'paid',
-        label: t('preview:common:amountPaid'),
-        note: `${date(first.date)} · ${first.method}`,
-        value: money(doc.paid),
-        raw: doc.paid,
-      });
-      sums.push({
-        k: 'balance',
-        label: t('preview:common:balanceDue'),
-        value: money(doc.balance),
-        raw: doc.balance,
-      });
-    }
-  }
-
-  /* ----- meta (the dates, under the title) ----- */
-  const meta = [];
-  if (isInvoiceLike) {
-    meta.push({
-      k: 'created',
-      label: t('preview:common:created'),
-      value: date(doc.issued),
-    });
-    if (kind === 'creditNote' && doc.credits)
-      meta.push({
-        k: 'credits',
-        text: t('preview:common:creditsInvoice', {
-          number: doc.credits,
-          date: date(invoiceOf(doc.credits)?.issued),
-        }),
-      });
-    if (kind === 'estimate')
-      meta.push({
-        k: 'due',
-        label: t('preview:common:validUntil'),
-        value: date(doc.due),
-      });
-    if (kind === 'invoice' && doc.due)
-      meta.push({
-        k: 'due',
-        label: t('preview:common:due'),
-        value: date(doc.due),
-      });
-  }
-
-  /* ----- the parties ----- */
-  const paysHere = /^(invoice|reminder|statement)$/.test(kind);
-  const bank = seller.iban
-    ? { iban: seller.iban, bic: seller.bic, account: seller.name }
-    : null;
-  const S = {
-    company: esc(seller.name),
-    person: esc(seller.person),
-    address: addressOf(seller).map(esc),
-    email: esc(seller.email),
-    phone: esc(seller.phone),
-    website: esc(seller.website),
-    // As in the product, only a document that asks for money shows the bank line.
-    bank:
-      paysHere &&
-      bank &&
-      labelled(
-        t('preview:einvoice:bank'),
-        `${bank.iban} / ${bank.bic} (${bank.account})`
-      ),
-    taxId:
-      seller.taxNumber && labelled(t('preview:tax:taxId'), seller.taxNumber),
-    vatId: seller.vatId && labelled(t('preview:tax:vatId'), seller.vatId),
-    ibanOnly: bank?.iban,
-    bicOnly: bank?.bic,
-    zipCity: esc(`${seller.zip} ${seller.city}`),
-    street: esc(seller.street),
-  };
-  const B = {
-    company: esc(client.company),
-    person: esc(client.name),
-    address: addressOf(client).map(esc),
-    email: esc(client.email),
-    phone: esc(client.phone),
-    zipCity: esc(`${client.zip} ${client.city}`),
-    street: esc(client.street),
-    buyerRef:
-      client.buyerReference &&
-      labelled(
-        t('preview:einvoice:buyerReference'),
-        `<span class="nb">${esc(client.buyerReference)}</span>`
-      ),
-    buyerRefValue: client.buyerReference && esc(client.buyerReference),
-    vatId:
-      client.vatId && labelled(t('preview:tax:recipientTaxId'), client.vatId),
-    vatIdValue: client.vatId,
-  };
-
-  const m = {
-    lang,
+  const subtotal = doc.subtotal ?? 0;
+  const facts = {
+    ...doc,
     kind,
-    doc,
-    number: doc.number,
-    title: titles[kind],
-    t,
-    M,
-    F,
-    labelled,
-    money,
-    number_: number,
-    date,
-    esc,
-    fill,
-    mark: (flat = false) => mark({ flat }),
     currency,
-    symbol,
-    seller: S,
-    buyer: B,
-    client,
-    lines,
-    rows,
-    cols,
-    sums,
-    meta,
-    note: esc(doc.note ?? ''),
-    status: doc.status,
-    group,
+    symbol:
+      options.useSymbol === false
+        ? currency
+        : (CURRENCIES[currency]?.symbol ?? currency),
+    creditedOn: doc.credits && invoiceOf(doc.credits)?.issued,
+    days: doc.term,
+    lines: (doc.lines ?? []).map(l => ({
+      name: l.name,
+      desc: l.description,
+      qty: decimal(String(l.qty)),
+      unit: unitName(l.unit, t),
+      price: l.price,
+      total: l.total,
+    })),
+    subtotal,
+    discount: doc.discount && { percent: doc.discount, amount: doc.off },
+    taxes: [
+      {
+        category: rate === 0 ? 'Z' : 'S',
+        rate,
+        base: round(subtotal - (doc.off ?? 0)),
+        amount: doc.tax ?? 0,
+      },
+    ],
+    total: doc.total ?? 0,
+    seller: {
+      ...partyOf(seller),
+      website: seller.website,
+      iban: seller.iban,
+      bic: seller.bic,
+      account: seller.name,
+      taxId: seller.taxNumber,
+      vatId: seller.vatId,
+    },
+    buyer: {
+      ...partyOf(client),
+      buyerRef: client.buyerReference,
+      vatId: client.vatId,
+    },
+  };
+  const M = i18n.getResourceBundle(lang, 'document');
+  const m = base(facts, {
+    ...{ lang, t, M, number, date, placement: fmt.placement },
+    logo: (flat = false) => options.logo ?? mark({ flat }),
+    other: () => model(doc, { ...options, lang: lang === 'de' ? 'en' : 'de' }),
     opt: {
       accent: options.accent ?? '#006EB0',
       fontSize: SIZES[options.fontSize ?? '200'] ?? '.875em',
@@ -473,25 +162,32 @@ export const model = (doc, options = {}) => {
       showLogo: options.showLogo !== false,
       showRecipient: options.showRecipient !== false,
       showBuyerReference: options.showBuyerReference !== false,
-      logo: options.logo,
       size: options.size === 'letter' ? 'letter' : 'a4',
     },
-    // The product prints a note only for its own payment terms, not for a custom due date.
-    termNote:
-      kind === 'invoice'
-        ? (F.dueDate.paymentTerms[`net${doc.term}`]?.description ?? '')
-        : '',
-    creditedOn: date(doc.credits && invoiceOf(doc.credits)?.issued),
-    termText: doc.term ? fill(M.termText, { n: doc.term }) : '',
-    total: doc.total == null ? '' : money(doc.total),
-    totalRaw: doc.total,
-    balanceRaw: doc.balance,
-    subtotalRaw: doc.subtotal,
-    carry: raw => money(raw),
-    dueDays: doc.due ? between(TODAY, doc.due) : 0,
-  };
+  });
+  // Minimal and Business print the bank account in one line, and only where the document asks for money.
+  if (/^(invoice|reminder|statement)$/.test(kind))
+    m.seller.bank = m.labelled(
+      t('preview:einvoice:bank'),
+      `${seller.iban} / ${seller.bic} (${seller.name})`
+    );
+  if (/^(invoice|estimate|creditNote)$/.test(kind))
+    return {
+      ...m,
+      // The product prints a note only for its own payment terms, not for a custom due date.
+      termNote:
+        kind === 'invoice' &&
+        i18n.exists(`form:fields:dueDate:paymentTerms:net${doc.term}`, {
+          lng: lang,
+        })
+          ? t(`form:fields:dueDate:paymentTerms:net${doc.term}:description`)
+          : '',
+    };
 
-  /* ----- reminder, statement, receipt ----- */
+  m.title = M[kind];
+  m.letter = undefined;
+  const { money } = m;
+  let cols, rows;
   if (kind === 'reminder') {
     const inv = doc.invoice;
     const over = between(inv.due, doc.issued);
@@ -671,7 +367,5 @@ export const model = (doc, options = {}) => {
       who: '',
     };
   }
-  m.cols = cols;
-  m.rows = m.rows ?? rows;
   return m;
 };

@@ -1,0 +1,276 @@
+/* Playbill: Alfa Slab One and League Gothic for the head (sizes set in the markup to fill the width), Bitter for text. Black ink only. */
+
+.paper[data-template='playbill'] {
+  font-family: 'Bitter', Georgia, serif;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: #000;
+  font-variant-numeric: tabular-nums;
+}
+.paper[data-template='playbill'] .pb-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 28px 36px 24px;
+}
+.paper[data-template='playbill'] :is(p, dl, dd, h2) {
+  margin: 0;
+}
+
+/* the head: a stack of centred lines */
+.paper[data-template='playbill'] .pb-head {
+  text-align: center;
+}
+.paper[data-template='playbill'] .pb-l {
+  white-space: nowrap;
+  text-align: center;
+  margin: 0;
+}
+.paper[data-template='playbill'] .pb-l.pb-wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.paper[data-template='playbill'] .pb-slab {
+  font-family: 'Alfa Slab One', Georgia, serif;
+  line-height: 1.08;
+  font-weight: 400;
+}
+.paper[data-template='playbill'] .pb-gothic {
+  font-family: 'League Gothic', 'Arial Narrow', sans-serif;
+  line-height: 1.04;
+  font-weight: 400;
+}
+.paper[data-template='playbill'] .pb-amount {
+  line-height: 1.12;
+}
+.paper[data-template='playbill'] .pb-logo {
+  display: flex;
+  justify-content: center;
+  --logo: 26px;
+  width: var(--logo);
+  margin: 0 auto 6px;
+}
+.paper[data-template='playbill'] .pb-logo:has(> img) {
+  width: 100%;
+}
+.paper[data-template='playbill'] .pb-logo img.mark {
+  object-position: center;
+}
+.paper[data-template='playbill'] .pb-rule {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0;
+}
+.paper[data-template='playbill'] .pb-rule i {
+  display: block;
+  height: 5px;
+  border-top: 3px solid #000;
+  border-bottom: 1px solid #000;
+}
+.paper[data-template='playbill'] .pb-rule b {
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: #000;
+  transform: rotate(45deg);
+}
+.paper[data-template='playbill'] .pb-flank {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-family: 'League Gothic', 'Arial Narrow', sans-serif;
+  font-size: 22px;
+  line-height: 24px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.paper[data-template='playbill'] .pb-flank i {
+  flex: 1;
+  height: 0;
+  border-top: 1px solid #000;
+}
+.paper[data-template='playbill'] .pb-small {
+  padding: 2px 0;
+}
+.paper[data-template='playbill'] .pb-small p {
+  line-height: 17px;
+}
+.paper[data-template='playbill'] .pb-sub {
+  font-style: italic;
+  font-weight: 500;
+}
+.paper[data-template='playbill'] .pb-run .pb-rule {
+  margin-bottom: 10px;
+}
+
+/* dates, letter, aging */
+.paper[data-template='playbill'] .pb-dates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 22px;
+  padding: 2px 0 8px;
+  text-align: center;
+}
+.paper[data-template='playbill'] .pb-dates b {
+  font-weight: 700;
+}
+.paper[data-template='playbill'] .pb-letter {
+  max-width: 640px;
+  margin: 0 auto 10px;
+}
+.paper[data-template='playbill'] .pb-letter p {
+  margin-bottom: 4px;
+}
+.paper[data-template='playbill'] .pb-aging {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  margin-bottom: 8px;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+.paper[data-template='playbill'] .pb-aging dt {
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.paper[data-template='playbill'] .pb-aging dd {
+  font-weight: 700;
+}
+
+/* the plain table */
+.paper[data-template='playbill'] .pb-tbl {
+  width: 100%;
+}
+.paper[data-template='playbill'] .pb-tbl th {
+  padding: 4px 0 3px;
+  border-top: 3px solid #000;
+  border-bottom: 1px solid #000;
+  font-family: 'League Gothic', 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+.paper[data-template='playbill'] .pb-tbl td {
+  padding: 4px 0;
+  border-bottom: 1px solid #777;
+  vertical-align: top;
+}
+.paper[data-template='playbill'] .pb-tbl :is(th, td).num {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 14px;
+}
+.paper[data-template='playbill'] .pb-tbl .nm {
+  font-weight: 700;
+}
+.paper[data-template='playbill'] .pb-tbl .ds {
+  color: #333;
+  margin-left: 4px;
+}
+.paper[data-template='playbill'] .pb-tbl .carry td {
+  font-style: italic;
+}
+.paper[data-template='playbill'] .pb-tbl :is(th, td).k-n {
+  width: 16%;
+}
+.paper[data-template='playbill'] .pb-tbl :is(th, td).k-issued,
+.paper[data-template='playbill'] .pb-tbl :is(th, td).k-due {
+  width: 15%;
+}
+.paper[data-template='playbill'] .pb-tbl :is(th, td).k-qty {
+  width: 9%;
+}
+.paper[data-template='playbill'] .pb-tbl :is(th, td).k-price,
+.paper[data-template='playbill'] .pb-tbl :is(th, td).k-net {
+  width: 16%;
+}
+
+/* sums */
+.paper[data-template='playbill'] .pb-sums {
+  width: 330px;
+  margin: 8px 0 0 auto;
+}
+.paper[data-template='playbill'] .sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+  border-bottom: 1px solid #777;
+}
+.paper[data-template='playbill'] .sum dt small {
+  display: block;
+  color: #333;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+.paper[data-template='playbill'] .sum dd {
+  text-align: right;
+  white-space: nowrap;
+}
+.paper[data-template='playbill'] .sum:is([data-k='total'], [data-k='balance']) {
+  font-family: 'League Gothic', 'Arial Narrow', sans-serif;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-top: 3px solid #000;
+  border-bottom: 3px double #000;
+  margin-top: 4px;
+}
+.paper[data-template='playbill'] .has-bal .sum[data-k='total'] {
+  font-family: 'Bitter', Georgia, serif;
+  font-size: 13.5px;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-weight: 700;
+  text-transform: none;
+  border-top: 0;
+  border-bottom: 1px solid #777;
+  margin-top: 0;
+}
+.paper[data-template='playbill'] .has-bal .sum[data-k='balance'] {
+  border-top: 3px solid #000;
+}
+
+/* the end: note, signature, where to pay */
+.paper[data-template='playbill'] .pb-end {
+  margin-top: 10px;
+  text-align: center;
+}
+.paper[data-template='playbill'] .pb-note {
+  margin-bottom: 4px;
+  font-style: italic;
+}
+.paper[data-template='playbill'] .pb-pay .pb-flank {
+  margin-top: 0;
+}
+.paper[data-template='playbill'] .pb-sign {
+  margin: 8px 0;
+  text-align: left;
+}
+.paper[data-template='playbill'] .pb-sign > div {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+.paper[data-template='playbill'] .pb-sign i {
+  display: block;
+  height: 44px;
+  border-bottom: 1px solid #000;
+  margin-bottom: 4px;
+}
+.paper[data-template='playbill'] .pb-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  text-align: center;
+  font-weight: 600;
+}

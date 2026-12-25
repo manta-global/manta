@@ -1,0 +1,282 @@
+/* Letter: DIN 5008 form B, black on white */
+.paper[data-template='letter'] {
+  --ink: #111;
+  --grey: #4a4a4a;
+  --hair: #b9b9b9;
+  font-family: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.67px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.paper[data-template='letter'] p {
+  margin: 0;
+}
+.paper[data-template='letter'] .l-sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.paper[data-template='letter'] .l-fold {
+  position: absolute;
+  left: 0;
+  width: 5mm;
+  border-top: 0.75px solid #777;
+}
+.paper[data-template='letter'] .l-hole {
+  width: 8mm;
+}
+.paper[data-template='letter'] .l-head {
+  position: absolute;
+  top: 13mm;
+  left: 25mm;
+  right: 20mm;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.paper[data-template='letter'] .l-head b {
+  font-weight: 600;
+}
+.paper[data-template='letter'] .l-logo {
+  --logo: 14mm;
+  width: var(--logo);
+  color: var(--ink);
+}
+.paper[data-template='letter'] .l-flow {
+  position: absolute;
+  top: 50mm;
+  left: 20mm;
+  right: 10mm;
+  bottom: 38mm;
+  display: flex;
+  flex-direction: column;
+}
+.paper[data-template='letter'] .l-flow > * {
+  flex: none;
+}
+/* The address field starts at 45 mm and the information block at 50 mm; the subject follows them at 98.5 mm, or lower when they are longer. */
+.paper[data-template='letter'] .l-top {
+  display: grid;
+  grid-template-columns: 105mm 75mm;
+  min-height: 48.5mm;
+}
+.paper[data-template='letter'] .l-addr {
+  width: 85mm;
+  min-height: 45mm;
+  margin-top: -5mm;
+  padding-left: 5mm;
+}
+.paper[data-template='letter'] .l-ret {
+  height: 17.7mm;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 1.2mm;
+  font-size: 10.7px;
+  color: var(--grey);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 0.5px;
+  line-height: 1.2;
+}
+.paper[data-template='letter'] .l-addr address {
+  font-style: normal;
+  font-size: 13.4px;
+  line-height: 1.4;
+}
+.paper[data-template='letter'] .l-addr b {
+  font-weight: 600;
+}
+.paper[data-template='letter'] .l-info {
+  align-content: start;
+  margin: 0;
+  display: grid;
+  gap: 5px;
+}
+.paper[data-template='letter'] .l-info div {
+  display: grid;
+  grid-template-columns: 27mm minmax(0, 1fr);
+  gap: 6px;
+}
+.paper[data-template='letter'] .l-info dt {
+  color: var(--grey);
+}
+.paper[data-template='letter'] .l-info dd {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.paper[data-template='letter'] .l-info .l-contact {
+  margin-top: 10px;
+}
+.paper[data-template='letter'] .l-page {
+  font-size: 11.5px;
+  color: var(--grey);
+}
+.paper[data-template='letter'] .l-subject {
+  margin: 0 10mm 0 5mm;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+}
+.paper[data-template='letter'] .l-run {
+  position: absolute;
+  top: 14mm;
+  left: 25mm;
+  right: 20mm;
+  font-size: 12.67px;
+  color: var(--grey);
+  border-bottom: 0.5px solid var(--hair);
+  padding-bottom: 6px;
+}
+.paper[data-template='letter'] .l-body {
+  margin: 5.7mm 10mm 0 5mm;
+}
+.paper[data-template='letter'] .l-cont {
+  position: absolute;
+  top: 28mm;
+  left: 25mm;
+  right: 20mm;
+  bottom: 38mm;
+  margin: 0;
+}
+.paper[data-template='letter'] .l-body > p {
+  margin-bottom: 9px;
+  max-width: 150mm;
+}
+.paper[data-template='letter'] .l-tbl {
+  width: 100%;
+  margin-top: 12px;
+}
+.paper[data-template='letter'] .l-tbl th {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 0 5px;
+  border-bottom: 1px solid var(--ink);
+  vertical-align: bottom;
+}
+.paper[data-template='letter'] .l-tbl td {
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--hair);
+  vertical-align: top;
+  line-height: 1.3;
+}
+.paper[data-template='letter'] .l-tbl .num {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 12px;
+}
+.paper[data-template='letter'] .l-tbl .nm {
+  display: block;
+  font-weight: 600;
+}
+.paper[data-template='letter'] .l-tbl .ds {
+  display: block;
+  color: var(--grey);
+}
+.paper[data-template='letter'] .l-tbl .k-n {
+  white-space: nowrap;
+  padding-right: 12px;
+}
+.paper[data-template='letter']:is(
+    [data-kind='invoice'],
+    [data-kind='estimate'],
+    [data-kind='creditNote']
+  )
+  .l-tbl
+  .k-n {
+  width: 30px;
+  color: var(--grey);
+}
+.paper[data-template='letter'] .l-tbl .k-qty {
+  width: 50px;
+}
+.paper[data-template='letter'] .l-tbl .carry td {
+  font-weight: 600;
+  font-style: italic;
+}
+.paper[data-template='letter'] .l-sums {
+  margin: 12px 0 0 auto;
+  width: 270px;
+}
+.paper[data-template='letter'] .l-sums th {
+  text-align: left;
+  font-weight: 400;
+  padding: 3px 0;
+}
+.paper[data-template='letter'] .l-sums small {
+  display: block;
+  color: var(--grey);
+  font-size: 11.5px;
+}
+.paper[data-template='letter'] .l-sums td {
+  text-align: right;
+  padding: 3px 0;
+  white-space: nowrap;
+}
+.paper[data-template='letter'] .l-sums tr[data-k='total'] th,
+.paper[data-template='letter'] .l-sums tr[data-k='total'] td {
+  font-weight: 700;
+  font-size: 14.5px;
+  border-top: 1px solid var(--ink);
+  padding-top: 6px;
+}
+.paper[data-template='letter'] .l-sums tr[data-k='balance'] th,
+.paper[data-template='letter'] .l-sums tr[data-k='balance'] td {
+  font-weight: 700;
+}
+.paper[data-template='letter'] .l-aging {
+  width: 100%;
+  margin: 14px 0 6px;
+}
+.paper[data-template='letter'] .l-aging th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--grey);
+  border-bottom: 0.5px solid var(--hair);
+  padding-bottom: 3px;
+}
+.paper[data-template='letter'] .l-aging td {
+  font-weight: 600;
+  padding-top: 4px;
+}
+.paper[data-template='letter'] .l-note {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+.paper[data-template='letter'] .l-bye {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+.paper[data-template='letter'] .l-who {
+  margin-top: 26px;
+  font-weight: 500;
+}
+.paper[data-template='letter'] .l-sign {
+  margin-top: 26px;
+  width: 100mm;
+  border-top: 0.75px solid var(--ink);
+  padding-top: 3px;
+  font-size: 11.5px;
+  color: var(--grey);
+}
+.paper[data-template='letter'] .l-foot {
+  position: absolute;
+  left: 25mm;
+  right: 20mm;
+  bottom: 11mm;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.3fr;
+  gap: 14px;
+  border-top: 0.75px solid var(--ink);
+  padding-top: 7px;
+  font-size: 11.3px;
+  line-height: 1.4;
+  color: var(--grey);
+}
+.paper[data-template='letter'] .l-foot b {
+  color: var(--ink);
+  font-weight: 600;
+}

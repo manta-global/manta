@@ -14,7 +14,7 @@
 
 ## Change one document
 
-In the preview, select **Minimal** or **Business**. Adjust the language, date format, alignment, font size or logo size. Choose **Save Style** to keep these settings for this document. Choose **Use Default Style** to follow the settings again.
+In the preview, select the picture under **Template**. A list of the 50 templates opens next to the document, and the document changes with each choice. Use the back arrow to return to the other controls. Adjust the language and the date format, and turn the logo or the recipient on or off. **Minimal** and **Business** also let you change the alignment, font size, logo size and accent color. The other templates have a fixed look, and they start a new page when the items do not fit. Choose **Save Style** to keep these settings for this document. Choose **Use Default Style** to follow the settings again.
 
 ![Business template in the dark interface with the style controls open](images/business.png)
 

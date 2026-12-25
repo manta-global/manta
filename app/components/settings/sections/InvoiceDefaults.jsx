@@ -1,6 +1,6 @@
 import { MAX_CURRENCY_FRACTION } from '../../../../helpers/money.js';
 import { keys, sortBy } from 'lodash';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import currencies from '../../../../libs/currencies.json';
@@ -13,6 +13,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet';
 import { Switch } from '@/components/ui/switch';
 import {
   DEFAULT_ESTIMATE_NUMBERING,
@@ -27,12 +34,12 @@ import TaxRates from './TaxRates';
 import EInvoiceSettings from './EInvoiceSettings.jsx';
 import EmailTemplates from './EmailTemplates.jsx';
 import { getTaxRates } from '../../../helpers/tax';
-import Template from '../../invoiceStyle/Template';
+import Template, { TemplateList } from '../../invoiceStyle/Template';
 import Alignment from '../../invoiceStyle/Alignment';
 import FontSize from '../../invoiceStyle/FontSize';
 import LogoSize from '../../invoiceStyle/LogoSize';
 import AccentColor from '../../invoiceStyle/AccentColor';
-import { STYLE_TOGGLES } from '../../invoiceStyle/Toggler';
+import { hasFreeStyle, togglesOf } from '../../invoiceStyle/Toggler';
 import {
   SettingsBlock,
   SettingsGroup,
@@ -99,8 +106,12 @@ export default function InvoiceDefaults({
     { value: 'after', label: t('settings:fields:currency:afterAmount') },
   ];
   const style = { ...DEFAULT_INVOICE_STYLE, ...draft.style };
-  const setTemplate = (_name, template) =>
+  const free = hasFreeStyle(draft.template);
+  const [picking, setPicking] = useState(false);
+  const chooseTemplate = template => {
     saveNow(current => ({ ...current, template }));
+    setPicking(false);
+  };
   const patchStyle = (name, value) =>
     setDraft(prev => ({
       ...prev,
@@ -304,21 +315,41 @@ export default function InvoiceDefaults({
             t={t}
             UILang={UILang}
             template={draft.template}
-            update={setTemplate}
+            onOpen={() => setPicking(true)}
           />
-          <Alignment
-            t={t}
-            UILang={UILang}
-            alignItems={style.alignItems}
-            update={patchStyle}
-          />
-          <FontSize
-            t={t}
-            UILang={UILang}
-            fontSize={style.fontSize}
-            update={patchStyle}
-          />
-          {style.showLogo ? (
+          <Sheet open={picking} onOpenChange={setPicking}>
+            <SheetContent side="right">
+              <SheetHeader>
+                <SheetTitle>{t('preview:templates:title')}</SheetTitle>
+              </SheetHeader>
+              <SheetBody>
+                <TemplateList
+                  t={t}
+                  UILang={UILang}
+                  template={draft.template}
+                  onChoose={chooseTemplate}
+                  className="grid-cols-3 gap-4"
+                />
+              </SheetBody>
+            </SheetContent>
+          </Sheet>
+          {free ? (
+            <>
+              <Alignment
+                t={t}
+                UILang={UILang}
+                alignItems={style.alignItems}
+                update={patchStyle}
+              />
+              <FontSize
+                t={t}
+                UILang={UILang}
+                fontSize={style.fontSize}
+                update={patchStyle}
+              />
+            </>
+          ) : null}
+          {free && style.showLogo ? (
             <LogoSize
               t={t}
               UILang={UILang}
@@ -327,7 +358,7 @@ export default function InvoiceDefaults({
             />
           ) : null}
         </SettingsBlock>
-        {STYLE_TOGGLES.map(([name]) => (
+        {togglesOf(draft.template).map(([name]) => (
           <SettingsRow
             key={name}
             label={t(`settings:fields:style:toggles:${name}`)}
@@ -341,7 +372,7 @@ export default function InvoiceDefaults({
             />
           </SettingsRow>
         ))}
-        {style.customAccentColor ? (
+        {free && style.customAccentColor ? (
           <SettingsBlock>
             <AccentColor
               t={t}

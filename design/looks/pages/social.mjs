@@ -27,10 +27,13 @@ import {
   invoiceOf,
   money,
 } from '../../shared/data.mjs';
-import { paper } from '../../documents/paper.mjs';
+import { paper, stylesOf } from '../../documents/paper.mjs';
 import { appPage } from '../shell.mjs';
 import { invoicesPage } from './app-sales.mjs';
 
+const PAPER_CSS = stylesOf('minimal')
+  .map(url => `<link rel="stylesheet" href="${url}">`)
+  .join('');
 const VERSION = JSON.parse(
   fs.readFileSync(new URL('../../../package.json', import.meta.url), 'utf8')
 ).version;
@@ -75,7 +78,7 @@ const preview = () =>
     title: 'Preview',
     sub: invoiceOf('INV-0148').number,
     actions: `${segment(['Minimal', 'Business'], 'Minimal', 'Template')}${btn('Export PDF', { kind: 'primary', icon: 'FileDown' })}`,
-    body: `<link rel="stylesheet" href="/documents/css/paper.css"><div class="pv-ground">${paper('minimal', invoiceOf('INV-0148'))}</div>`,
+    body: `${PAPER_CSS}<div class="pv-ground">${paper('minimal', invoiceOf('INV-0148'))}</div>`,
   }).body;
 
 /** One frame. `key` is the class that places its parts in social.css. */
@@ -174,7 +177,7 @@ export default {
       [1200, 630],
       'Open Graph, e-invoices',
       () =>
-        `<div class="tx">${brand(44)}<h1>E-invoices, offline.</h1><p>XRechnung and Factur-X, made on your computer.</p></div><div class="files" aria-hidden="true"><div class="file"><b>XRechnung</b><span>UBL XML</span>${icon('FileCode')}</div><div class="file"><b>Factur-X</b><span>EN 16931 PDF</span>${icon('FileText')}</div></div><div class="sheet-art" aria-hidden="true" inert><link rel="stylesheet" href="/documents/css/paper.css">${paper('minimal', sample)}</div>`
+        `<div class="tx">${brand(44)}<h1>E-invoices, offline.</h1><p>XRechnung and Factur-X, made on your computer.</p></div><div class="files" aria-hidden="true"><div class="file"><b>XRechnung</b><span>UBL XML</span>${icon('FileCode')}</div><div class="file"><b>Factur-X</b><span>EN 16931 PDF</span>${icon('FileText')}</div></div><div class="sheet-art" aria-hidden="true" inert>${PAPER_CSS}${paper('minimal', sample)}</div>`
     ),
     page(
       'og-release',

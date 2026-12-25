@@ -1,8 +1,7 @@
 // node design/lab/lengths.mjs [template,template]   Prints invoices of 1 to 45 lines (A4 and Letter, en and de, with and without
 // a discount and a part payment) and reports text that the sheet cuts off or that covers other text. It also measures how many
 // lines fit on each kind of sheet: the largest safe `caps` of a template.
-import fs from 'node:fs';
-import { TEMPLATES, paper } from '../documents/paper.mjs';
+import { TEMPLATES, paper, stylesOf } from '../documents/paper.mjs';
 import { DOCS } from '../documents/samples.mjs';
 import { inspect } from './inspect.mjs';
 import { withBrowser } from './tools.mjs';
@@ -72,11 +71,8 @@ await withBrowser(jobs, 6, async ({ browser, base, next }) => {
   };
   for (let job; (job = next());) {
     const { t, size } = job;
-    css = ['paper', t]
-      .filter(f =>
-        fs.existsSync(new URL(`../documents/css/${f}.css`, import.meta.url))
-      )
-      .map(f => `<link rel="stylesheet" href="/documents/css/${f}.css">`)
+    css = stylesOf(t)
+      .map(url => `<link rel="stylesheet" href="${url}">`)
       .join('');
     await page.goto(`${base}/blank`, { waitUntil: 'load' });
     const faults = [];

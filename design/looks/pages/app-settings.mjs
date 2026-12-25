@@ -6,6 +6,8 @@ import {
   mark,
   segment,
   slider,
+  templateButton,
+  templateList,
   toggle,
 } from '../../shared/kit.mjs';
 import {
@@ -107,7 +109,7 @@ const invoiceStyle = () =>
   group(
     'Invoice Style',
     `${block(
-      `<div class="field"><label>Template</label><div class="set-wide">${segment(['Minimal', 'Business'], 'Minimal', 'Template')}</div></div><div class="field"><label>Alignment</label><div class="set-wide">${segment(
+      `<div class="field"><label>Template</label>${templateButton({ id: 'minimal', name: 'Minimal' })}</div><div class="field"><label>Alignment</label><div class="set-wide">${segment(
         [
           ['Top', 'AlignVerticalJustifyStart'],
           ['Middle', 'AlignVerticalJustifyCenter'],
@@ -384,6 +386,21 @@ export default {
       draw: () =>
         settingsPage('settings-export', exportsBody(), {
           more: { sheet: importSheet() },
+        }),
+    },
+    {
+      key: 'settings-templates',
+      label: 'Choose a template',
+      draw: () =>
+        settingsPage('settings-invoice', invoice(), {
+          offset: 1100,
+          more: {
+            sheet: sheet({
+              title: 'Choose a template',
+              close: 'settings-invoice',
+              body: `<div style="--cols:3;display:grid;gap:24px">${templateList('minimal')}</div>`,
+            }),
+          },
         }),
     },
     {

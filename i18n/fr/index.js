@@ -3,6 +3,7 @@ import common from './common.json';
 import contacts from './contacts.json';
 import items from './items.json';
 import dashboard from './dashboard.json';
+import document from './document.json';
 import email from './email.json';
 import dialog from './dialog.json';
 import form from './form.json';
@@ -19,6 +20,7 @@ export default {
   contacts,
   items,
   dashboard,
+  document,
   email,
   dialog,
   form,

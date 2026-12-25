@@ -1,7 +1,13 @@
 // The parts that every page is made of. Each function returns HTML. The classes are in looks/css/app.css.
+import fs from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as lucide from 'lucide-react';
+import { TEMPLATE_GROUPS } from '../../preview/designs/catalog.mjs';
+
+const EN = JSON.parse(
+  fs.readFileSync(new URL('../../i18n/en/preview.json', import.meta.url))
+);
 
 const drawn = new Map();
 /** A Lucide icon by its component name, the same set as the product: icon('ReceiptText'). */
@@ -147,3 +153,14 @@ export const table = (columns, list, { label = 'List', cls = '' } = {}) => {
 /** A menu that is open: menu([['Preview', 'Eye'], '-', ['Delete', 'Trash2', 'danger']]). */
 export const menu = (entries, { label = 'Actions', cls = '' } = {}) =>
   `<div class="menu ${cls}" role="menu" aria-label="${label}">${entries.map(e => (e === '-' ? '<hr>' : `<button type="button" role="menuitem" class="${e[2] ?? ''}">${e[1] ? icon(e[1]) : ''}<span>${e[0]}</span>${e[3] ? kbd(e[3]) : ''}</button>`)).join('')}</div>`;
+
+/** The template control and the list that it opens. The pictures are those of the app. */
+const picture = id =>
+  `<img src="/static/imgs/templates/${id}.webp" alt="" width="210" height="297">`;
+export const templateButton = ({ id, name }) =>
+  `<button type="button" class="tpl-btn" aria-label="Template: ${name}">${picture(id)}${name}${icon('ChevronRight')}</button>`;
+export const templateList = on =>
+  TEMPLATE_GROUPS.map(
+    g =>
+      `<section class="tpl-group"><h3>${EN.templates.groups[g.key]}</h3><div>${g.templates.map(t => `<button type="button" aria-pressed="${t.id === on}">${picture(t.id)}${t.name}</button>`).join('')}</div></section>`
+  ).join('');

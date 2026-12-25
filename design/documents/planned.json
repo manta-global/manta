@@ -1,0 +1,142 @@
+{
+  "en": {
+    "bill": {
+      "receipt": "Received from"
+    },
+    "share": {
+      "open": "Share of total open",
+      "invoice": "Share of invoice total"
+    },
+    "reminder": "Payment reminder",
+    "statement": "Statement",
+    "receipt": "Receipt",
+    "invoiceNo": "Invoice",
+    "daysOver": "Days overdue",
+    "daysPast": "Days past due",
+    "openAmount": "Open amount",
+    "received": "Payment received",
+    "invoiceTotal": "Invoice total",
+    "asOf": "As of",
+    "withThanks": "Received with thanks.",
+    "open": "Open items",
+    "bucketTotal": "Total open",
+    "openByAge": "Open by age",
+    "openInvoices": "Open invoices",
+    "stage": "Reminder",
+    "overdue_one": "{{count}} day overdue",
+    "overdue_other": "{{count}} days overdue",
+    "today": "Today",
+    "oldest": "Oldest open invoice",
+    "days": "days",
+    "debtAge": "Age of the debt",
+    "broadsheet": {
+      "reminder": "Pay {{amount}} by {{date}}",
+      "statement_one": "{{amount}} open on {{count}} invoice",
+      "statement_other": "{{amount}} open on {{count}} invoices",
+      "receipt": "{{amount}} received on {{date}}",
+      "deckReminder": "Invoice {{number}} was due on {{date}} and is {{days}} days overdue.",
+      "deckStatement": "Open invoices of {{client}} as of {{date}}.",
+      "deckReceipt": "Payment for invoice {{number}} by {{method}}."
+    },
+    "questions": {
+      "received": "How much was received?",
+      "receivedWhen": "When?",
+      "asOf": "As of when?",
+      "about": "What about?",
+      "age": "How old?"
+    },
+    "sentence": {
+      "reminder": "{{seller}} reminds {{client}} that {{amount}} on invoice {{number}} was due on {{due}} and asks for payment by {{date}}.",
+      "statement_one": "As of {{date}}, {{client}} owes {{seller}} {{amount}} on {{count}} open invoice.",
+      "statement_other": "As of {{date}}, {{client}} owes {{seller}} {{amount}} on {{count}} open invoices.",
+      "receipt": "{{seller}} confirms that {{client}} paid {{amount}} for invoice {{number}} on {{date}}."
+    },
+    "steps": {
+      "receipt": {
+        "what": "What was paid for",
+        "cost": "What it cost",
+        "end": "How it was paid"
+      },
+      "reminder": {
+        "what": "What is open",
+        "cost": "What you owe",
+        "end": "How to pay"
+      },
+      "statement": {
+        "what": "What is open",
+        "cost": "What you owe",
+        "end": "How to pay"
+      }
+    }
+  },
+  "de": {
+    "bill": {
+      "receipt": "Erhalten von"
+    },
+    "share": {
+      "open": "Anteil an Summe offen",
+      "invoice": "Anteil am Rechnungsbetrag"
+    },
+    "reminder": "Zahlungserinnerung",
+    "statement": "Kontoauszug",
+    "receipt": "Quittung",
+    "invoiceNo": "Rechnung",
+    "daysOver": "Tage überfällig",
+    "daysPast": "Tage überfällig",
+    "openAmount": "Offener Betrag",
+    "received": "Zahlung erhalten",
+    "invoiceTotal": "Rechnungsbetrag",
+    "asOf": "Stand",
+    "withThanks": "Mit Dank erhalten.",
+    "open": "Offene Posten",
+    "bucketTotal": "Summe offen",
+    "openByAge": "Offen nach Alter",
+    "openInvoices": "Offene Rechnungen",
+    "stage": "Erinnerung",
+    "overdue_one": "{{count}} Tag überfällig",
+    "overdue_other": "{{count}} Tage überfällig",
+    "today": "Heute",
+    "oldest": "Älteste offene Rechnung",
+    "days": "Tage",
+    "debtAge": "Alter der Forderung",
+    "broadsheet": {
+      "reminder": "{{amount}} bis {{date}} zahlen",
+      "statement_one": "{{amount}} offen auf {{count}} Rechnung",
+      "statement_other": "{{amount}} offen auf {{count}} Rechnungen",
+      "receipt": "{{amount}} erhalten am {{date}}",
+      "deckReminder": "Rechnung {{number}} war am {{date}} fällig und ist seit {{days}} Tagen überfällig.",
+      "deckStatement": "Offene Rechnungen von {{client}}, Stand {{date}}.",
+      "deckReceipt": "Zahlung zur Rechnung {{number}}, {{method}}."
+    },
+    "questions": {
+      "received": "Wie viel ist eingegangen?",
+      "receivedWhen": "Wann?",
+      "asOf": "Zu welchem Stichtag?",
+      "about": "Worum geht es?",
+      "age": "Wie alt?"
+    },
+    "sentence": {
+      "reminder": "{{seller}} erinnert {{client}} an {{amount}} aus Rechnung {{number}}, fällig am {{due}}, und bittet um Zahlung bis zum {{date}}.",
+      "statement_one": "Zum {{date}} schuldet {{client}} {{seller}} {{amount}} aus {{count}} offenen Rechnung.",
+      "statement_other": "Zum {{date}} schuldet {{client}} {{seller}} {{amount}} aus {{count}} offenen Rechnungen.",
+      "receipt": "{{seller}} bestätigt, dass {{client}} am {{date}} {{amount}} für Rechnung {{number}} bezahlt hat."
+    },
+    "steps": {
+      "receipt": {
+        "what": "Wofür gezahlt wurde",
+        "cost": "Was es kostete",
+        "end": "So wurde gezahlt"
+      },
+      "reminder": {
+        "what": "Was offen ist",
+        "cost": "Was Sie schulden",
+        "end": "So zahlen Sie"
+      },
+      "statement": {
+        "what": "Was offen ist",
+        "cost": "Was Sie schulden",
+        "end": "So zahlen Sie"
+      }
+    }
+  }
+}

@@ -6,15 +6,13 @@ export default function MainContent({ t, invoice, configs, profile, UILang }) {
     <main className="min-w-0 flex-1 overflow-auto pt-8 pb-8">
       {invoice._id ? (
         <div className="print-area" data-invoice-id={invoice._id}>
-          <div className="paper" dir="ltr">
-            <InvoiceTemplate
-              t={t}
-              invoice={invoice}
-              configs={configs}
-              profile={profile}
-              UILang={UILang}
-            />
-          </div>
+          <InvoiceTemplate
+            t={t}
+            invoice={invoice}
+            configs={configs}
+            profile={profile}
+            UILang={UILang}
+          />
         </div>
       ) : (
         <p className="flex h-full items-center justify-center text-xs tracking-wide text-neutral-500 uppercase">

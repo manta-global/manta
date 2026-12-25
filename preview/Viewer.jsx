@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/i18n';
 import MainContent from './containers/MainContent';
 import * as ActionsCreator from './actions';
+import { sheetsSettled } from './designs/DesignSheets';
 import { getConfigs, getInvoice, getProfile, getUILang } from './reducers';
 
 const ipc = window.manta.ipc;
@@ -34,6 +35,7 @@ export default function Viewer() {
     let cancelled = false;
 
     async function signalReady() {
+      await sheetsSettled();
       await document.fonts.ready;
       const imgs = Array.from(document.querySelectorAll('.print-area img'));
       await Promise.all(

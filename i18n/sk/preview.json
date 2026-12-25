@@ -91,5 +91,17 @@
   "einvoice": {
     "bank": "Banka",
     "buyerReference": "Referencia odberateľa"
+  },
+  "templates": {
+    "title": "Vyberte šablónu",
+    "back": "Späť",
+    "groups": {
+      "basic": "Štandardné",
+      "clear": "Čisté a moderné",
+      "figures": "Čas a peniaze",
+      "bold": "Výrazné a grafické",
+      "classic": "Knihy a papiernictvo",
+      "form": "Formuláre a tlačivá"
+    }
   }
 }

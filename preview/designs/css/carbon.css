@@ -1,0 +1,310 @@
+/* Carbon: a printed form pad */
+.paper[data-template='carbon'] {
+  --ink: #14203a;
+  --ink2: #46526c;
+  --rule: #8a95ad;
+  --red: #b0152a;
+  --tint: #fdf3b8;
+  font-family: 'Libre Franklin', sans-serif;
+  font-size: 12.67px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.paper[data-template='carbon'] p {
+  margin: 0;
+}
+.paper[data-template='carbon'] .c-sheet {
+  width: 100%;
+  padding: 34px 38px 26px;
+  display: flex;
+  flex-direction: column;
+}
+.paper[data-template='carbon'] .c-row {
+  display: grid;
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+.paper[data-template='carbon'] .c-box {
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 7px 10px 8px;
+  min-width: 0;
+  display: block;
+}
+.paper[data-template='carbon'] .c-lab {
+  display: block;
+  font-size: 10.7px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  margin-bottom: 2px;
+}
+.paper[data-template='carbon'] .c-val {
+  display: block;
+  font-weight: 500;
+}
+.paper[data-template='carbon'] .c-mono,
+.paper[data-template='carbon'] .c-mono-v .c-val {
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.paper[data-template='carbon'] .c-top {
+  grid-template-columns: 1fr 270px;
+  border-bottom: 0;
+}
+.paper[data-template='carbon'] .c-top > .c-from {
+  grid-column: 1;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 14px;
+}
+.paper[data-template='carbon'] .c-logo {
+  --logo: 54px;
+  width: var(--logo);
+  flex: none;
+  margin-right: 14px;
+  color: var(--ink);
+  padding-top: 3px;
+}
+.paper[data-template='carbon'] .c-company {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.paper[data-template='carbon'] .c-side {
+  display: flex;
+  flex-direction: column;
+}
+.paper[data-template='carbon'] .c-side .c-box {
+  flex: 1;
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='carbon'] .c-copy {
+  display: flex;
+  justify-content: space-between;
+  background: var(--tint);
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 4px 10px;
+  font-size: 10.7px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.paper[data-template='carbon'] .c-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 2px 0 9px;
+}
+.paper[data-template='carbon'] .c-no {
+  display: block;
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.paper[data-template='carbon'] .c-dates {
+  grid-template-columns: repeat(var(--n), 1fr);
+}
+.paper[data-template='carbon'] .c-dates .c-wide {
+  grid-column: span 2;
+}
+.paper[data-template='carbon'] .c-parties {
+  grid-template-columns: 1.45fr 1fr;
+}
+.paper[data-template='carbon'] .c-parties.c-solo {
+  grid-template-columns: 1fr;
+}
+.paper[data-template='carbon'] .c-to b {
+  font-weight: 700;
+}
+.paper[data-template='carbon'] .c-message {
+  padding: 10px 14px 12px;
+}
+.paper[data-template='carbon'] .c-message p {
+  margin-top: 7px;
+}
+.paper[data-template='carbon'] .c-aging {
+  grid-template-columns: repeat(5, 1fr);
+}
+.paper[data-template='carbon'] .c-run {
+  grid-template-columns: 1fr 200px;
+}
+.paper[data-template='carbon'] .c-right {
+  text-align: right;
+}
+.paper[data-template='carbon'] .c-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+}
+.paper[data-template='carbon'] .c-tbl {
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid var(--ink);
+  border-collapse: collapse;
+}
+.paper[data-template='carbon'] .c-tbl th {
+  background: var(--tint);
+  font-size: 10.7px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='carbon'] .c-tbl td {
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  vertical-align: top;
+  height: 46px;
+}
+.paper[data-template='carbon'] .c-tbl .num {
+  text-align: right;
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: -0.02em;
+}
+.paper[data-template='carbon'] .c-tbl th.num {
+  font-family: inherit;
+  font-size: 10.7px;
+  letter-spacing: 0.06em;
+}
+.paper[data-template='carbon'] .c-tbl .nm {
+  display: block;
+  font-weight: 600;
+}
+.paper[data-template='carbon'] .c-tbl .ds {
+  display: block;
+  color: var(--ink2);
+}
+.paper[data-template='carbon'] .c-tbl td.k-n {
+  color: var(--ink2);
+  font-family: 'Martian Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+}
+.paper[data-template='carbon'] .c-tbl tr:first-child td {
+  border-top: 0;
+}
+.paper[data-template='carbon'] .c-tbl .carry td {
+  height: 36px;
+  background: #f3f5f9;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.paper[data-template='carbon'] .c-fill {
+  /* 0px, not 0%: the blank rows take only the height that is left. */
+  flex: 1 0 0px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ink);
+  border-top: 0;
+  overflow: hidden;
+}
+.paper[data-template='carbon'] .c-fill > div {
+  flex: 1 1 0;
+  min-height: 40px;
+  max-height: 62px;
+  display: grid;
+  border-bottom: 1px solid var(--rule);
+}
+.paper[data-template='carbon'] .c-fill > div:last-child {
+  border-bottom: 0;
+  max-height: none;
+}
+.paper[data-template='carbon'] .c-fill i {
+  border-left: 1px solid var(--rule);
+}
+.paper[data-template='carbon'] .c-fill i:first-child {
+  border-left: 0;
+}
+.paper[data-template='carbon'] .c-bottom {
+  grid-template-columns: 1fr 290px;
+  margin-top: 14px;
+}
+.paper[data-template='carbon'] .c-notes {
+  padding: 10px 14px;
+}
+.paper[data-template='carbon'] .c-notes p {
+  margin-top: 3px;
+}
+.paper[data-template='carbon'] .c-notes .c-lab:not(:first-child) {
+  margin-top: 12px;
+}
+.paper[data-template='carbon'] .c-sums {
+  padding: 0;
+  position: relative;
+}
+.paper[data-template='carbon'] .c-sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.paper[data-template='carbon'] .c-sum small {
+  display: block;
+  color: var(--ink2);
+  font-size: 11px;
+}
+.paper[data-template='carbon'] .c-sum b {
+  font-weight: 500;
+}
+.paper[data-template='carbon'] .c-sum:last-of-type {
+  border-bottom: 0;
+}
+.paper[data-template='carbon'] .c-sum[data-k='total'] {
+  background: var(--tint);
+  font-weight: 700;
+  font-size: 14px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 9px 12px;
+}
+.paper[data-template='carbon'] .c-sum[data-k='total'] b {
+  font-weight: 700;
+  font-size: 14px;
+}
+.paper[data-template='carbon'] .c-sum[data-k='balance'] {
+  font-weight: 700;
+}
+.paper[data-template='carbon'] .c-stamp {
+  position: absolute;
+  right: 12px;
+  top: -46px;
+  transform: rotate(-7deg);
+  border: 3px solid var(--red);
+  color: var(--red);
+  padding: 2px 14px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: #fff;
+}
+.paper[data-template='carbon'] .c-sign {
+  grid-template-columns: 1.6fr 1fr;
+  margin-top: 12px;
+}
+.paper[data-template='carbon'] .c-sign .c-box {
+  height: 64px;
+}
+.paper[data-template='carbon'] .c-foot {
+  margin-top: 10px;
+  font-size: 10.7px;
+  color: var(--ink2);
+  display: flex;
+  justify-content: space-between;
+}

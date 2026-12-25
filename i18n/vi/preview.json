@@ -88,5 +88,17 @@
   "einvoice": {
     "bank": "Ngân hàng",
     "buyerReference": "Mã tham chiếu người mua"
+  },
+  "templates": {
+    "title": "Chọn mẫu",
+    "back": "Quay lại",
+    "groups": {
+      "basic": "Tiêu chuẩn",
+      "clear": "Rõ ràng và hiện đại",
+      "figures": "Hiển thị thời gian và tiền",
+      "bold": "Đậm và đồ họa",
+      "classic": "Sổ sách và văn phòng phẩm",
+      "form": "Biểu mẫu và giấy tờ"
+    }
   }
 }

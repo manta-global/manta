@@ -88,5 +88,17 @@
   "einvoice": {
     "bank": "银行",
     "buyerReference": "买方参考号"
+  },
+  "templates": {
+    "title": "选择模板",
+    "back": "返回",
+    "groups": {
+      "basic": "标准",
+      "clear": "简洁现代",
+      "figures": "时间与金额",
+      "bold": "醒目图形",
+      "classic": "账簿与文具",
+      "form": "表格与单据"
+    }
   }
 }

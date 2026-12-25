@@ -1,6 +1,14 @@
 // The invoice and estimate editor, the preview drawer, the e-invoice part of the drawer, and the two small questions around them.
 // The structure follows app/components/form/editor, preview, einvoice and email. The sheet of paper comes from documents/paper.mjs.
-import { badge, btn, icon, iconBtn, table } from '../../shared/kit.mjs';
+import {
+  badge,
+  btn,
+  icon,
+  iconBtn,
+  table,
+  templateButton,
+  templateList,
+} from '../../shared/kit.mjs';
 import {
   CLIENTS,
   ESTIMATES,
@@ -13,7 +21,7 @@ import {
   estimateOf,
   invoiceOf,
 } from '../../shared/data.mjs';
-import { paper } from '../../documents/paper.mjs';
+import { paper, stylesOf } from '../../documents/paper.mjs';
 import { appPage } from '../shell.mjs';
 
 const esc = s =>
@@ -218,7 +226,9 @@ const footer = ({
 };
 
 /* ---------- The paper in a box that scales it with CSS zoom ---------- */
-const PAPER_CSS = '<link rel="stylesheet" href="/documents/css/paper.css">';
+const PAPER_CSS = stylesOf('minimal')
+  .map(url => `<link rel="stylesheet" href="${url}">`)
+  .join('');
 const sheetOf = (template, doc, options) =>
   `<div class="paper-fit no-contrast">${paper(template, doc, options)}</div>`;
 const SCROLL =
@@ -352,7 +362,7 @@ const einvoiceBlock = ok =>
   `<section class="pv-einv" data-einvoice-export><h3>E-invoice</h3><p>${ok ? 'Ready to Export' : '1 problem to fix'}</p>${ok ? '<p class="dim">No profile or bank issues on the sample check.</p>' : `<div class="issue"><b>Client</b><div>${icon('CircleAlert')}<span>Add a buyer reference (Leitweg-ID) on the client.<small>BR-DE-15</small></span></div></div>`}${btn('Export XRechnung (XML)', { kind: 'primary', off: !ok })}${btn('Export Factur-X (PDF)', { off: !ok })}<small>Validate exports before sending.</small></section>`;
 
 const styleControls = ({ template, doc, einvoice }) =>
-  `${sec('Template', tgc([['Minimal'], ['Business']], template, 'Template'))}${sec('Language', `<button type="button" class="control" aria-label="Language">English${icon('ChevronDown')}</button>`)}${sec('Date Format', `<button type="button" class="control" aria-label="Date Format">${date(TODAY)} (MM/DD/YYYY)${icon('ChevronDown')}</button>`)}${sec(
+  `${sec('Template', templateButton(template))}${sec('Language', `<button type="button" class="control" aria-label="Language">English${icon('ChevronDown')}</button>`)}${sec('Date Format', `<button type="button" class="control" aria-label="Date Format">${date(TODAY)} (MM/DD/YYYY)${icon('ChevronDown')}</button>`)}${sec(
     'Alignment',
     tgc(
       [
@@ -372,9 +382,20 @@ const drawer = ({
   saveStyle = false,
   einvoice,
   scrollSide = false,
+  list = false,
 }) => {
   const label = doc.number;
-  return `<section class="sheet wide pv" role="dialog" aria-modal="true" aria-label="Preview ${label}"><header><div><h2>Preview ${label}</h2><p>This document uses the default style from Settings.</p></div>${iconBtn('X', 'Close')}</header><div class="sheet-body pv-body"${scrollSide ? ' data-scroll="end"' : ''}><div class="pv-paper" aria-label="Document">${sheetOf(template, doc)}</div><aside class="pv-side" aria-label="Style"${scrollSide ? ' data-scroll="end"' : ''}>${styleControls({ template: template === 'business' ? 'Business' : 'Minimal', doc, einvoice })}</aside></div><footer>${btn('Save Style', { off: !saveStyle, cls: 'me-auto' })}${btn('Close', { kind: 'ghost' })}${mail ? `${btn('Share PDF…', { icon: 'Share' })}${btn('Email Invoice', { icon: 'Mail' })}` : ''}${btn('Export PDF', { kind: 'primary', icon: 'FileDown' })}</footer></section>`;
+  const side = list
+    ? `<div class="pv-list-head">${iconBtn('ChevronLeft', 'Back', { href: 'preview' })}<h3>Choose a template</h3></div><div class="pv-list">${templateList(template)}</div>`
+    : styleControls({
+        template: {
+          id: template,
+          name: template === 'business' ? 'Business' : 'Minimal',
+        },
+        doc,
+        einvoice,
+      });
+  return `<section class="sheet wide pv" role="dialog" aria-modal="true" aria-label="Preview ${label}"><header><div><h2>Preview ${label}</h2><p>This document uses the default style from Settings.</p></div>${iconBtn('X', 'Close')}</header><div class="sheet-body pv-body"${scrollSide ? ' data-scroll="end"' : ''}><div class="pv-paper" aria-label="Document">${sheetOf(template, doc)}</div><aside class="pv-side${list ? ' pv-picks' : ''}" aria-label="Style"${scrollSide ? ' data-scroll="end"' : ''}>${side}</aside></div><footer>${btn('Save Style', { off: !saveStyle, cls: 'me-auto' })}${btn('Close', { kind: 'ghost' })}${mail ? `${btn('Share PDF…', { icon: 'Share' })}${btn('Email Invoice', { icon: 'Mail' })}` : ''}${btn('Export PDF', { kind: 'primary', icon: 'FileDown' })}</footer></section>`;
 };
 
 /** The list that lies blurred behind the drawer. */
@@ -482,6 +503,11 @@ export default {
       label: 'Preview, Business',
       draw: () =>
         preview({ doc: previewDoc, template: 'business', saveStyle: true }),
+    },
+    {
+      key: 'preview-templates',
+      label: 'Preview, choose a template',
+      draw: () => preview({ doc: previewDoc, list: true }),
     },
     {
       key: 'preview-estimate',

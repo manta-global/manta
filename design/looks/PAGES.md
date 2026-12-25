@@ -1,6 +1,6 @@
 # Pages and sizes
 
-Each look has these 133 pages. The key is the last part of the address: `/lab/d/<look>/<key>.html`. "Product file" is the part of the app that the page copies: when you change that file, change the page.
+Each look has these 135 pages. The key is the last part of the address: `/lab/d/<look>/<key>.html`. "Product file" is the part of the app that the page copies: when you change that file, change the page.
 
 ## Sizes
 
@@ -24,12 +24,12 @@ Every app, website, email and brand page has a light and a dark version. The app
 | Estimates: list, row menu, empty | `estimates`, `estimate-menu`, `estimates-empty` | `app/containers/Estimates.jsx`, `app/components/estimates/` |
 | Recurring: list, open, edit, empty | `recurring`, `recurring-detail`, `recurring-edit`, `recurring-empty` | `app/containers/Recurring.jsx`, `app/components/recurring/` |
 | Editor: new, edit, end of the form, fields menu, suggestions, errors, new estimate, unsaved changes | `new-invoice`, `edit-invoice`, `edit-invoice-end`, `customize-fields`, `client-suggestions`, `invoice-errors`, `new-estimate`, `unsaved-changes` | `app/containers/Form.jsx`, `app/components/form/editor/` |
-| Preview: Minimal, Business, estimate | `preview`, `preview-business`, `preview-estimate` | `app/components/preview/InvoicePreviewSheet.jsx`, `app/components/invoiceStyle/`, `preview/templates/` |
+| Preview: Minimal, Business, template list, estimate | `preview`, `preview-business`, `preview-templates`, `preview-estimate` | `app/components/preview/InvoicePreviewSheet.jsx`, `app/components/invoiceStyle/`, `preview/templates/` |
 | E-invoice: problems, ready | `einvoice`, `einvoice-ok` | `app/components/preview/EInvoiceExport.jsx`, `app/components/einvoice/EInvoiceChecklist.jsx` |
 | Email address needed | `email-address` | `app/components/email/EmailAddressDialog.jsx` |
 | Clients: list, empty, open, edit, new | `clients`, `clients-empty`, `client-detail`, `client-edit`, `client-new` | `app/containers/Contacts.jsx`, `app/components/contacts/` |
 | Items: list, empty, archived, open, edit | `items`, `items-empty`, `items-archived`, `item-detail`, `item-edit` | `app/containers/Items.jsx`, `app/components/items/` |
-| Settings: 7 sections, tax rate, e-invoice consent, import | `settings-profile`, `settings-invoice`, `settings-appearance`, `settings-language`, `settings-export`, `settings-sounds`, `settings-updates`, `settings-tax-dialog`, `settings-einvoice-consent`, `settings-import` | `app/containers/Settings.jsx`, `app/components/settings/` |
+| Settings: 7 sections, tax rate, e-invoice consent, template list, import | `settings-profile`, `settings-invoice`, `settings-appearance`, `settings-language`, `settings-export`, `settings-sounds`, `settings-updates`, `settings-tax-dialog`, `settings-einvoice-consent`, `settings-templates`, `settings-import` | `app/containers/Settings.jsx`, `app/components/settings/` |
 | Search and commands, shortcuts, collapsed sidebar | `search`, `search-commands`, `shortcuts`, `sidebar-collapsed` | `CommandPalette.jsx`, `ShortcutsDialog.jsx`, `AppSidebar.jsx` in `app/components/layout/` |
 | Update available, update ready | `update-available`, `update-ready` | `app/components/layout/UpdateProvider.jsx` |
 | Crash page, loading | `app-error`, `loading` | `app/components/shared/ErrorBoundary.jsx` |

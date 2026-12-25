@@ -1,0 +1,341 @@
+/* Crate: Saira Stencil One for the marks, Saira for text. Black ink and one rust red mark (the date). Corner angles frame the head. */
+
+.paper[data-template='crate'] {
+  font-family: 'Saira', 'Arial Narrow', Arial, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+  --c-rust: #a8340f;
+}
+.paper[data-template='crate'] .c-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 34px 36px 30px;
+}
+.paper[data-template='crate'] :is(p, dl, dd, h1, h2) {
+  margin: 0;
+}
+.paper[data-template='crate']
+  :is(
+    h1,
+    h2,
+    .c-lab,
+    .c-amount,
+    .c-date,
+    .c-kind,
+    .c-who,
+    .c-tbl th,
+    .c-sum[data-k='total'] dt,
+    .c-sum[data-k='total'] dd,
+    .c-sum[data-k='balance'] dt,
+    .c-sum[data-k='balance'] dd
+  ) {
+  font-family: 'Saira Stencil One', 'Saira', sans-serif;
+  font-weight: 400;
+}
+
+/* the head: four angles, the number, FROM and TO */
+.paper[data-template='crate'] .c-head {
+  position: relative;
+  padding: 22px 26px 22px;
+}
+.paper[data-template='crate'] .c-head i {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border: 0 solid #111;
+}
+.paper[data-template='crate'] .c-a1 {
+  left: 0;
+  top: 0;
+  border-left-width: 9px !important;
+  border-top-width: 9px !important;
+}
+.paper[data-template='crate'] .c-a2 {
+  right: 0;
+  top: 0;
+  border-right-width: 9px !important;
+  border-top-width: 9px !important;
+}
+.paper[data-template='crate'] .c-a3 {
+  left: 0;
+  bottom: 0;
+  border-left-width: 9px !important;
+  border-bottom-width: 9px !important;
+}
+.paper[data-template='crate'] .c-a4 {
+  right: 0;
+  bottom: 0;
+  border-right-width: 9px !important;
+  border-bottom-width: 9px !important;
+}
+.paper[data-template='crate'] .c-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 28px;
+}
+.paper[data-template='crate'] .c-kind {
+  font-size: 22px;
+  line-height: 28px;
+  text-transform: uppercase;
+}
+.paper[data-template='crate'] .c-logo {
+  display: block;
+  --logo: 34px;
+  width: var(--logo);
+}
+.paper[data-template='crate'] .c-number {
+  margin: 2px 0 12px;
+  line-height: 1.02;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.paper[data-template='crate'] .c-marks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+}
+.paper[data-template='crate'] .c-mark h2 {
+  margin: 0 0 3px;
+  font-size: 18px;
+  line-height: 22px;
+  text-transform: uppercase;
+}
+.paper[data-template='crate'] .c-who {
+  font-size: 16px;
+  line-height: 21px;
+  text-transform: none;
+  margin-bottom: 1px;
+}
+.paper[data-template='crate'] .c-mark p {
+  overflow-wrap: anywhere;
+}
+
+/* the band: the amount and the date */
+.paper[data-template='crate'] .c-band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 10px 0 10px;
+  border-top: 5px solid #111;
+  border-bottom: 2px solid #111;
+}
+.paper[data-template='crate'] .c-lab {
+  font-size: 15px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+.paper[data-template='crate'] .c-amount {
+  line-height: 52px;
+  white-space: nowrap;
+}
+.paper[data-template='crate'] .c-sub {
+  margin-top: 2px;
+  font-weight: 500;
+}
+.paper[data-template='crate'] .c-by {
+  text-align: right;
+  color: var(--c-rust);
+}
+.paper[data-template='crate'] .c-date {
+  line-height: 40px;
+}
+.paper[data-template='crate'] .c-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 30px;
+  margin-top: 10px;
+}
+.paper[data-template='crate'] .c-meta > div {
+  display: flex;
+  gap: 8px;
+}
+.paper[data-template='crate'] .c-meta dt {
+  color: #333;
+}
+.paper[data-template='crate'] .c-meta dd {
+  font-weight: 700;
+}
+.paper[data-template='crate'] .c-texts {
+  margin-top: 2px;
+  font-weight: 600;
+}
+.paper[data-template='crate'] .c-letter {
+  margin-top: 12px;
+  max-width: 640px;
+}
+.paper[data-template='crate'] .c-letter p {
+  margin-bottom: 4px;
+}
+.paper[data-template='crate'] .c-aging {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 6px 0;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+.paper[data-template='crate'] .c-aging dt {
+  color: #333;
+}
+.paper[data-template='crate'] .c-aging dd {
+  font-weight: 700;
+}
+.paper[data-template='crate'] .c-run {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 5px solid #111;
+  margin-bottom: 6px;
+}
+.paper[data-template='crate'] .c-run h1 {
+  font-size: 30px;
+  line-height: 34px;
+}
+.paper[data-template='crate'] .c-run p {
+  font-weight: 600;
+}
+
+/* the packing list */
+.paper[data-template='crate'] .c-lines {
+  margin-top: 20px;
+}
+.paper[data-template='crate'] .c-tbl {
+  width: 100%;
+}
+.paper[data-template='crate'] .c-tbl th {
+  padding: 3px 0;
+  border-bottom: 2px solid #111;
+  font-size: 15px;
+  line-height: 20px;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+.paper[data-template='crate'] .c-tbl td {
+  padding: 6px 0;
+  border-bottom: 1px dashed #666;
+  vertical-align: top;
+}
+.paper[data-template='crate'] .c-tbl :is(th, td).num {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 14px;
+}
+.paper[data-template='crate'] .c-tbl :is(th, td).k-n {
+  white-space: nowrap;
+  padding-right: 14px;
+}
+.paper[data-template='crate']:is(
+    [data-kind='invoice'],
+    [data-kind='estimate'],
+    [data-kind='creditNote']
+  )
+  .c-tbl
+  :is(th, td).k-n {
+  width: 38px;
+  padding-right: 0;
+}
+.paper[data-template='crate'] .c-tbl td.k-n {
+  font-family: 'Saira Stencil One', sans-serif;
+  font-size: 14px;
+}
+.paper[data-template='crate'] .c-tbl td.k-qty {
+  font-weight: 700;
+}
+.paper[data-template='crate'] .c-tbl .nm {
+  font-weight: 700;
+}
+.paper[data-template='crate'] .c-tbl .ds {
+  color: #333;
+  margin-left: 6px;
+}
+.paper[data-template='crate'] .c-tbl .carry td {
+  font-weight: 600;
+  color: #333;
+}
+
+/* bank, note, sums */
+.paper[data-template='crate'] .c-end {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 14px;
+}
+.paper[data-template='crate'] .c-left {
+  flex: 1;
+  min-width: 0;
+}
+.paper[data-template='crate'] .c-bank h2 {
+  margin: 0 0 2px;
+  font-size: 18px;
+  line-height: 22px;
+  text-transform: uppercase;
+}
+.paper[data-template='crate'] .c-iban {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.paper[data-template='crate'] .c-note {
+  margin-top: 10px;
+  max-width: 300px;
+}
+.paper[data-template='crate'] .c-sums {
+  flex: none;
+  width: 330px;
+}
+.paper[data-template='crate'] .c-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #666;
+}
+.paper[data-template='crate'] .c-sum dt {
+  min-width: 0;
+}
+.paper[data-template='crate'] .c-sum dt small {
+  display: block;
+  color: #333;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+.paper[data-template='crate'] .c-sum dd {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.paper[data-template='crate'] .c-sum:is([data-k='total'], [data-k='balance']) {
+  font-size: 21px;
+  line-height: 32px;
+  border-bottom: 5px solid #111;
+}
+.paper[data-template='crate'] .c-sum[data-k='total'] {
+  border-top: 5px solid #111;
+  margin-top: 6px;
+}
+.paper[data-template='crate'] .c-sum[data-k='balance'] {
+  border-top: 0;
+}
+.paper[data-template='crate'] .c-sign {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-top: 12px;
+}
+.paper[data-template='crate'] .c-sign i {
+  display: block;
+  height: 52px;
+  border-bottom: 1px solid #111;
+  margin-bottom: 4px;
+}

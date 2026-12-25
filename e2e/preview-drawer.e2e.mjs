@@ -125,6 +125,35 @@ test('preview drawer edits the style per invoice and exports a PDF', async () =>
   const head = fs.readFileSync(path.join(exportDir, pdfs[0])).subarray(0, 4);
   expect(head.toString('utf8')).toBe('%PDF');
 
+  // Another template: its sheet shows at once, without the style controls that it does not use.
+  await drawer.getByRole('button', { name: 'Template' }).click();
+  const side = drawer.getByRole('complementary');
+  const chosen = side.getByRole('button', { pressed: true });
+  await expect(chosen).toHaveText('Minimal');
+  await expect(chosen).toBeFocused();
+  await side.getByRole('button', { name: 'Slip', exact: true }).click();
+  await expect(chosen).toHaveText('Slip');
+  const sheet = drawer.locator('.paper[data-template="slip"]');
+  await expect(sheet).toHaveCount(1);
+  await expect(sheet).toContainText('Drawer Client');
+  await page.screenshot({ path: path.join(shotDir, 'template-list.png') });
+  // Escape goes back to the style controls and does not close the drawer.
+  await page.keyboard.press('Escape');
+  await expect(drawer.getByRole('button', { name: 'Template' })).toBeFocused();
+  await expect(drawer.getByRole('button', { name: '#F47373' })).toHaveCount(0);
+  await saveStyle.click();
+  await expect(saveStyle).toBeDisabled();
+  await page.screenshot({ path: path.join(shotDir, 'drawer-design.png') });
+  // The export has the same file name each time.
+  const pdf = path.join(exportDir, pdfs[0]);
+  fs.rmSync(pdf);
+  await drawer.getByRole('button', { name: 'Export PDF' }).click();
+  await expect
+    .poll(() => fs.existsSync(pdf) && fs.statSync(pdf).size, {
+      timeout: 30_000,
+    })
+    .toBeGreaterThan(0);
+
   // Back to the default style.
   await drawer.getByRole('button', { name: 'Use default style' }).click();
   await expect(
@@ -168,4 +197,20 @@ test('Settings > Invoices shows the global invoice style', async () => {
     .toMatchObject({ accentColor: '#37D67A' });
   await heading.scrollIntoViewIfNeeded();
   await page.screenshot({ path: path.join(shotDir, 'settings-style.png') });
+
+  // The default template.
+  await page.getByRole('button', { name: 'Template', exact: true }).click();
+  const list = page.getByRole('dialog', { name: 'Choose a template' });
+  await expect(list.getByRole('button', { pressed: true })).toHaveText(
+    'Minimal'
+  );
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(shotDir, 'settings-list.png') });
+  await list.getByRole('button', { name: 'Counter', exact: true }).click();
+  await expect(list).toBeHidden();
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.manta.settings.get('invoice.template'))
+    )
+    .toBe('counter');
 });

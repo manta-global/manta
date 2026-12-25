@@ -1,6 +1,6 @@
-// What the tools look for in an open page. It runs in the browser, so it uses nothing from outside the function.
+// What the tools look for in an open page. It runs in the browser, so it loads what it needs from the lab server.
 // wide: how far the page is wider than the window. low: text under the WCAG AA contrast. sheet: on paper, text that is cut off or that covers other text.
-export const inspect = contrast => {
+export const inspect = async contrast => {
   document.head.append(
     Object.assign(document.createElement('style'), {
       textContent:
@@ -12,54 +12,13 @@ export const inspect = contrast => {
     low: [],
     sheet: [],
   };
-  for (const sheet of document.querySelectorAll('body > .paper')) {
-    const texts = [];
-    const nodes = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
-    while (nodes.nextNode()) {
-      const node = nodes.currentNode;
-      const text = node.data.trim();
-      if (!text || node.parentElement.closest('[aria-hidden="true"]')) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      const lines = [...range.getClientRects()].filter(r => r.width > 1);
-      // A line box is taller than its letters: compare only the middle of it.
-      texts.push(
-        ...lines.map(r => ({
-          text: text.slice(0, 24),
-          left: r.left + 1,
-          right: r.right - 1,
-          top: r.top + r.height * 0.3,
-          bottom: r.bottom - r.height * 0.3,
-        }))
-      );
-      for (let el = node.parentElement; el; el = el.parentElement) {
-        const edge = el.getBoundingClientRect();
-        const cut =
-          getComputedStyle(el).overflow !== 'visible' &&
-          lines.some(
-            r =>
-              r.left < edge.left - 1 ||
-              r.right > edge.right + 1 ||
-              r.top < edge.top - 1 ||
-              r.bottom > edge.bottom + 1
-          );
-        if (cut) out.sheet.push(`cut off "${text.slice(0, 24)}"`);
-        if (cut || el === sheet) break;
-      }
-    }
-    texts.forEach((a, i) => {
-      const b = texts
-        .slice(i + 1)
-        .find(
-          b =>
-            a.left < b.right &&
-            b.left < a.right &&
-            a.top < b.bottom &&
-            b.top < a.bottom
-        );
-      if (b) out.sheet.push(`"${a.text}" covers "${b.text}"`);
-    });
-  }
+  const { faults } = await import('/preview/designs/faults.mjs');
+  for (const sheet of document.querySelectorAll('body > .paper'))
+    out.sheet.push(
+      ...faults(sheet)
+        .filter(f => f.kind !== 'edge')
+        .map(f => `${f.kind} ${f.text}`)
+    );
   if (!contrast) return out;
   const canvas = document
     .createElement('canvas')

@@ -90,5 +90,17 @@
   "einvoice": {
     "bank": "Banque",
     "buyerReference": "Référence acheteur"
+  },
+  "templates": {
+    "title": "Choisir un modèle",
+    "back": "Retour",
+    "groups": {
+      "basic": "Standard",
+      "clear": "Clair et moderne",
+      "figures": "Temps et chiffres",
+      "bold": "Audacieux et graphique",
+      "classic": "Livres et papeterie",
+      "form": "Formulaires et documents"
+    }
   }
 }

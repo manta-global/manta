@@ -90,5 +90,17 @@
   "einvoice": {
     "bank": "Banca",
     "buyerReference": "Riferimento acquirente"
+  },
+  "templates": {
+    "title": "Scegli un modello",
+    "back": "Indietro",
+    "groups": {
+      "basic": "Standard",
+      "clear": "Chiaro e moderno",
+      "figures": "Tempi e cifre",
+      "bold": "Audace e grafico",
+      "classic": "Libri e cancelleria",
+      "form": "Moduli e documenti"
+    }
   }
 }

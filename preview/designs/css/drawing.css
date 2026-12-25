@@ -1,0 +1,462 @@
+/* Drawing: dark blue ink on white. Trim line at 26px, zone band of 20px, frame at 46px. */
+.paper[data-template='drawing'] {
+  --ink: #14285a;
+  --soft: #4a5a85;
+  font-family: 'B612 Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.paper[data-template='drawing'] p {
+  margin: 0;
+}
+.paper[data-template='drawing'] .d-sheet {
+  position: relative;
+  flex: 1;
+}
+.paper[data-template='drawing'] .d-trim {
+  position: absolute;
+  inset: 26px;
+  border: 1px solid var(--ink);
+}
+.paper[data-template='drawing'] .d-in {
+  position: absolute;
+  inset: 46px;
+  border: 2px solid var(--ink);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.paper[data-template='drawing'] .d-zone {
+  position: absolute;
+  display: grid;
+  font-size: 10.7px;
+  color: var(--ink);
+}
+.paper[data-template='drawing'] .d-zone span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.paper[data-template='drawing'] .d-zt,
+.paper[data-template='drawing'] .d-zb {
+  left: 46px;
+  right: 46px;
+  height: 20px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.paper[data-template='drawing'] .d-zt {
+  top: 26px;
+}
+.paper[data-template='drawing'] .d-zb {
+  bottom: 26px;
+}
+.paper[data-template='drawing'] .d-zl,
+.paper[data-template='drawing'] .d-zr {
+  top: 46px;
+  bottom: 46px;
+  width: 20px;
+  grid-template-rows: repeat(6, 1fr);
+}
+.paper[data-template='drawing'] .d-zl {
+  left: 26px;
+}
+.paper[data-template='drawing'] .d-zr {
+  right: 26px;
+}
+.paper[data-template='drawing'] .d-zt span + span,
+.paper[data-template='drawing'] .d-zb span + span {
+  border-left: 1px solid var(--ink);
+}
+.paper[data-template='drawing'] .d-zl span + span,
+.paper[data-template='drawing'] .d-zr span + span {
+  border-top: 1px solid var(--ink);
+}
+.paper[data-template='drawing'] .d-cm {
+  position: absolute;
+  background: var(--ink);
+}
+.paper[data-template='drawing'] .d-cm-t,
+.paper[data-template='drawing'] .d-cm-b {
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 30px;
+}
+.paper[data-template='drawing'] .d-cm-t {
+  top: 26px;
+}
+.paper[data-template='drawing'] .d-cm-b {
+  bottom: 26px;
+}
+.paper[data-template='drawing'] .d-cm-l,
+.paper[data-template='drawing'] .d-cm-r {
+  top: calc(50% - 1px);
+  height: 2px;
+  width: 30px;
+}
+.paper[data-template='drawing'] .d-cm-l {
+  left: 26px;
+}
+.paper[data-template='drawing'] .d-cm-r {
+  right: 26px;
+}
+
+.paper[data-template='drawing'] .d-l {
+  display: block;
+  font-size: 10.7px;
+  line-height: 1.2;
+  color: var(--soft);
+}
+.paper[data-template='drawing'] .d-v {
+  display: block;
+  font-weight: 700;
+}
+.paper[data-template='drawing'] .d-c {
+  padding: 4px 8px 5px;
+  border: 1px solid var(--ink);
+  margin: 0 -1px -1px 0;
+  min-width: 0;
+}
+.paper[data-template='drawing'] .d-c p {
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* notes (reminder and statement text) and the aging */
+.paper[data-template='drawing'] .d-notes {
+  border: 1px solid var(--ink);
+  padding: 6px 10px 8px;
+}
+.paper[data-template='drawing'] .d-notes .d-l {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.paper[data-template='drawing'] .d-notes ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+}
+.paper[data-template='drawing'] .d-notes li {
+  counter-increment: n;
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  margin-top: 4px;
+  font-size: 11.5px;
+}
+.paper[data-template='drawing'] .d-notes p {
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+.paper[data-template='drawing'] .d-notes ol + p {
+  margin-top: 6px;
+}
+.paper[data-template='drawing'] .d-notes li::before {
+  content: counter(n) '.';
+  color: var(--soft);
+}
+.paper[data-template='drawing'] .d-aging {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 1px 0 0;
+}
+.paper[data-template='drawing'] .d-aging dd {
+  margin: 0;
+  font-size: 11.5px;
+}
+.paper[data-template='drawing'] .d-aging dt {
+  font-weight: 400;
+}
+
+/* the parts list */
+.paper[data-template='drawing'] .d-list {
+  flex: 1 0 auto;
+}
+.paper[data-template='drawing'] .d-tbl {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  border: 2px solid var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.paper[data-template='drawing'] .d-tbl :is(th, td) {
+  border: 1px solid var(--ink);
+  padding: 4px 8px;
+  vertical-align: top;
+}
+.paper[data-template='drawing'] .d-tbl th {
+  font-size: 10.7px;
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--ink);
+  padding: 5px 8px;
+}
+.paper[data-template='drawing'] .d-tbl .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.paper[data-template='drawing'] .d-tbl .k-n {
+  width: 44px;
+  color: var(--soft);
+}
+.paper[data-template='drawing'] .d-tbl .k-qty {
+  width: 80px;
+}
+.paper[data-template='drawing'] .d-tbl .k-price {
+  width: 118px;
+}
+.paper[data-template='drawing'] .d-tbl .k-net {
+  width: 128px;
+}
+.paper[data-template='drawing'] .d-tbl .nm {
+  font-weight: 700;
+}
+.paper[data-template='drawing'] .d-tbl .ds {
+  display: block;
+  font-size: 11px;
+  color: var(--soft);
+  line-height: 1.3;
+}
+.paper[data-template='drawing'] .d-tbl .carry td {
+  color: var(--soft);
+}
+.paper[data-template='drawing'] .d-tbl .carry td:first-child {
+  text-align: right;
+}
+.paper[data-template='drawing'] .d-fill {
+  height: 100%;
+}
+.paper[data-template='drawing'] .d-fill td {
+  padding: 0;
+}
+.paper[data-template='drawing'] .d-fill td,
+.paper[data-template='drawing'] .d-fill {
+  border-top: 0;
+}
+.paper[data-template='drawing'] .d-tbl tfoot td {
+  vertical-align: middle;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+.paper[data-template='drawing'] .d-tbl tfoot td:first-child {
+  text-align: right;
+}
+.paper[data-template='drawing'] .d-tbl tfoot small {
+  font-size: 10.7px;
+  color: var(--soft);
+}
+.paper[data-template='drawing'] .d-tbl tfoot b {
+  font-weight: 400;
+}
+.paper[data-template='drawing'] .d-sum[data-k='total'] td {
+  font-weight: 700;
+  border-top: 2px solid var(--ink);
+}
+.paper[data-template='drawing'] .d-sum[data-k='total'] b {
+  font-weight: 700;
+}
+.paper[data-template='drawing'] .d-sum[data-k='balance'] td {
+  font-weight: 700;
+}
+.paper[data-template='drawing'] .d-sum[data-k='balance'] b {
+  font-weight: 700;
+}
+.paper[data-template='drawing'] .d-sum:first-child td {
+  border-top: 2px solid var(--ink);
+}
+
+/* the bottom: box at the left, title block at the right */
+.paper[data-template='drawing'] .d-bottom {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.paper[data-template='drawing'] .d-side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-bottom: 2px;
+}
+.paper[data-template='drawing'] .d-pay .d-l {
+  margin-bottom: 3px;
+}
+.paper[data-template='drawing'] .d-iban {
+  display: block;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+.paper[data-template='drawing'] .d-bic {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.paper[data-template='drawing'] .d-note {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 30em;
+}
+.paper[data-template='drawing'] .d-sign {
+  display: grid;
+  gap: 22px;
+}
+.paper[data-template='drawing'] .d-sign div {
+  border-bottom: 1px solid var(--ink);
+  height: 34px;
+  display: flex;
+  align-items: flex-end;
+}
+.paper[data-template='drawing'] .d-sign span {
+  font-size: 10.7px;
+  color: var(--soft);
+  transform: translateY(14px);
+}
+.paper[data-template='drawing'] .d-sign {
+  padding-bottom: 14px;
+}
+
+.paper[data-template='drawing'] .d-tb {
+  width: 432px;
+  flex: none;
+  border: 2px solid var(--ink);
+  padding: 0 1px 1px 0;
+}
+.paper[data-template='drawing'] .d-tb .d-c {
+  border-width: 0 1px 1px 0;
+  margin: 0;
+}
+.paper[data-template='drawing'] .d-tb {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.paper[data-template='drawing'] .d-tb > * {
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='drawing'] .d-tb > :last-child {
+  border-bottom: 0;
+}
+.paper[data-template='drawing'] .d-tb .d-c {
+  border: 0;
+  border-right: 1px solid var(--ink);
+}
+.paper[data-template='drawing'] .d-tb .d-c:last-child {
+  border-right: 0;
+}
+.paper[data-template='drawing'] .d-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.paper[data-template='drawing'] .d-party {
+  padding: 5px 8px 7px;
+}
+.paper[data-template='drawing'] .d-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.25;
+  margin: 2px 0 3px;
+}
+.paper[data-template='drawing'] .d-name b {
+  font-weight: 700;
+}
+.paper[data-template='drawing'] b.d-name {
+  display: block;
+}
+.paper[data-template='drawing'] .d-logo {
+  flex: none;
+  --logo: 24px;
+  --logo-max: 90px;
+  width: var(--logo);
+}
+.paper[data-template='drawing'] .d-row-no {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.paper[data-template='drawing'] .d-title .d-v {
+  display: none;
+}
+.paper[data-template='drawing'] .d-title {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+.paper[data-template='drawing'] .d-title .d-l {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.paper[data-template='drawing'] .d-num .d-v {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.paper[data-template='drawing'] .d-facts {
+  display: flex;
+  flex-wrap: wrap;
+}
+.paper[data-template='drawing'] .d-facts .d-c {
+  flex: 1 1 100px;
+  border-bottom: 0;
+}
+.paper[data-template='drawing'] .d-facts .d-wide {
+  flex-basis: 100%;
+}
+.paper[data-template='drawing'] .d-total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 7px 10px 8px;
+  border-top: 2px solid var(--ink);
+}
+.paper[data-template='drawing'] .d-total .d-v {
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.paper[data-template='drawing'] .d-total .d-l {
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.paper[data-template='drawing'] .d-facts {
+  border-top: 0;
+}
+.paper[data-template='drawing'] .d-solo {
+  grid-template-columns: 1fr;
+}
+.paper[data-template='drawing'][data-kind='statement'] .d-tbl .k-n,
+.paper[data-template='drawing'][data-kind='reminder'] .d-tbl .k-n {
+  width: 112px;
+}
+.paper[data-template='drawing'][data-kind='receipt'] .d-tbl .k-n {
+  width: 120px;
+}
+.paper[data-template='drawing'][data-kind='receipt'] .d-tbl .k-amt {
+  width: 150px;
+}
+.paper[data-template='drawing'] .d-facts {
+  overflow: hidden;
+}
+.paper[data-template='drawing'] .d-facts .d-c {
+  margin-right: -1px;
+}
+.paper[data-template='drawing'] .d-facts .d-wide {
+  border-top: 1px solid var(--ink);
+  margin-right: 0;
+}

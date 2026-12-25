@@ -21,14 +21,23 @@ const TYPES = {
   '.ttf': 'font/ttf',
 };
 
+const PRODUCT = [
+  ['/product/', '../static'],
+  ['/static/', '../static'],
+  ['/preview/designs/', '../preview/designs'],
+];
+
 const OS = ['mac', 'win', 'linux'];
 
 /** The file for a URL path, or null when it is outside its folder or does not exist. */
 const fileOf = pathname => {
-  // /product/ is static/ of the app: the fonts of the invoice templates.
-  const [base, rest] = pathname.startsWith('/product/')
-    ? [path.resolve(ROOT, '../static'), pathname.slice(8)]
-    : [ROOT, pathname];
+  // These folders are part of the product. /product/ and /static/ are its static/ folder with the fonts, /preview/designs/ has the invoice designs.
+  const [url, folder] = PRODUCT.find(([u]) => pathname.startsWith(u)) ?? [
+    '',
+    ROOT,
+  ];
+  const base = path.resolve(ROOT, folder);
+  const rest = `/${pathname.slice(url.length)}`;
   const file = path.resolve(base, `.${rest}`);
   if (file !== base && !file.startsWith(base + path.sep)) return null;
   const target =

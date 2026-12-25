@@ -1,7 +1,6 @@
 // The invoice templates of Manta: the two of today, and new ones for the future. Each one prints the same 11 documents.
-import fs from 'node:fs';
 import { ITEMS } from './items.mjs';
-import { paper } from './paper.mjs';
+import { paper, stylesOf } from './paper.mjs';
 import { SAMPLES } from './samples.mjs';
 
 /** The pages of every template. A planned page shows a document the product does not print yet. */
@@ -61,9 +60,6 @@ export default {
   render: (id, page) => {
     const [doc, options] = SAMPLES[page];
     const template = id.replace(/^doc-/, '');
-    const styles = ['paper', template].filter(name =>
-      fs.existsSync(new URL(`css/${name}.css`, import.meta.url))
-    );
     const label = PAGES.find(p => p.key === page).label;
     return `<!doctype html>
 <html lang="${options.lang ?? 'en'}">
@@ -72,7 +68,9 @@ export default {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${label} · ${template}</title>
-${styles.map(name => `<link rel="stylesheet" href="/documents/css/${name}.css">`).join('\n')}
+${stylesOf(template)
+  .map(url => `<link rel="stylesheet" href="${url}">`)
+  .join('\n')}
 <style>html,body{margin:0;background:#fff}body .paper{box-shadow:none;border-radius:0}</style>
 <script src="/lab/ui/page.js" data-lab-page defer></script>
 </head>

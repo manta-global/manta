@@ -1,68 +1,74 @@
 // paper(template, doc, options) -> HTML of the sheets of one document: <article class="paper"> for each page.
-// Styles: css/paper.css (the sheet and the first six templates) and css/<template>.css (the others). Every rule is under .paper, so app pages can load them too.
+// The designs of the product are in preview/designs. Minimal and Business are React in the product (preview/templates);
+// templates/ has a copy of them as plain HTML. Styles: stylesOf(template).
 //
-//   template  the name of a file in templates/. minimal and business are built (preview/templates); the others are new.
+//   template  the name of a design
 //   doc       a document of shared/data.mjs: { kind: 'invoice'|'estimate'|'creditNote', number, client (id or client object), issued, due, lines, discount, off, vat, tax, subtotal, total, payments, paid, balance, currency, note, credits }
 //             or the planned kinds: 'reminder' { invoice, issued }, 'statement' { items, issued }, 'receipt' { invoice, payment }
 //   options   size 'a4' | 'letter'; lang 'en' | 'de'; dateFormat, separator ('commaDot'|'dotComma'), placement ('before'|'after'); useSymbol;
 //             accent (hex, minimal and business), fontSize ('100'..'500', minimal and business), logoSize (percent), align ('top'|'middle'|'bottom'),
 //             showLogo, showRecipient, showBuyerReference, logo (HTML for the logo), seller (default: the business of data.mjs), perPage ({ solo, first, mid, last }).
-// A document with many lines runs over more than one sheet: page numbers, the carried subtotal and the repeated table head.
+// The lab knows how many lines fit on a sheet (caps). The product measures it, because its texts have any length.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { model, paginate } from './model.mjs';
+import { sheets } from '../../preview/designs/sheets.mjs';
+import { model } from './model.mjs';
 
-const DIR = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  'templates'
-);
-/** Every file in templates/ is one template. common.mjs holds the shared parts. */
-export const TEMPLATES = Object.fromEntries(
-  await Promise.all(
+const here = path.dirname(fileURLToPath(import.meta.url));
+const BUILT = path.join(here, 'templates');
+const DESIGNS = path.join(here, '../../preview/designs/templates');
+const load = dir =>
+  Promise.all(
     fs
-      .readdirSync(DIR)
-      .filter(f => f.endsWith('.mjs') && f !== 'common.mjs')
+      .readdirSync(dir)
       .map(async f => [
         path.basename(f, '.mjs'),
-        (await import(path.join(DIR, f))).default,
+        (await import(path.join(dir, f))).default,
       ])
-  )
-);
+  );
+/** Every file in the two folders is one template. */
+export const TEMPLATES = Object.fromEntries([
+  ...(await load(BUILT)),
+  ...(await load(DESIGNS)),
+]);
+
+/** The style sheets that a template needs, as paths on the lab server. */
+export const stylesOf = template => [
+  '/preview/designs/css/fonts.css',
+  '/preview/designs/css/sheet.css',
+  fs.existsSync(path.join(BUILT, `${template}.mjs`))
+    ? '/documents/css/paper.css'
+    : `/preview/designs/css/${template}.css`,
+];
+
+/** Lines on each sheet. caps: solo (one sheet with the totals), first, mid, last (the sheet that ends with the totals). */
+const split = (n, { solo, first, mid, last }) => {
+  if (n <= solo) return [n];
+  const counts = [Math.min(first, n)];
+  let rest = n - counts[0];
+  while (rest > last) {
+    counts.push(Math.min(mid, rest));
+    rest -= counts.at(-1);
+  }
+  return [...counts, rest];
+};
 
 export const paper = (template, doc, options = {}) => {
   const tpl = TEMPLATES[template];
   if (!tpl) throw new Error(`No template "${template}"`);
   const m = model(doc, options);
-  const letterSize = m.opt.size === 'letter';
   const caps = {
     ...(typeof tpl.caps === 'function' ? tpl.caps(m) : tpl.caps),
-    ...(letterSize && tpl.capsLetter),
+    ...(m.opt.size === 'letter' && tpl.capsLetter),
     ...options.perPage,
   };
   // The caps are for three sums (subtotal, tax, total). A discount or a part payment makes the block taller: each row takes the place of one line.
   const more = options.perPage ? 0 : Math.max(0, m.sums.length - 3);
   caps.solo = Math.max(1, caps.solo - more);
   caps.last = Math.max(1, caps.last - more);
-  const chunks = /^(invoice|estimate|creditNote)$/.test(m.kind)
-    ? paginate(m.rows, caps)
-    : [m.rows];
-  let before = 0;
-  return chunks
-    .map((rows, i) => {
-      const sum = rows.reduce((all, r) => all + (r.raw ?? 0), 0);
-      const last = i === chunks.length - 1;
-      const pg = {
-        i,
-        of: chunks.length,
-        rows,
-        last,
-        first: i === 0,
-        carryIn: i > 0 ? m.carry(Math.round(before * 100) / 100) : '',
-        carryOut: last ? '' : m.carry(Math.round((before + sum) * 100) / 100),
-      };
-      before += sum;
-      return `<article class="paper" data-template="${template}" data-size="${m.opt.size}" data-kind="${m.kind}" data-page="${i + 1}" lang="${m.lang}">${tpl.sheet(m, pg)}</article>`;
-    })
-    .join('\n');
+  const counts = /^(invoice|estimate|creditNote)$/.test(m.kind)
+    ? split(m.rows.length, caps)
+    : [m.rows.length];
+  return sheets(template, tpl, m, counts).join('\n');
 };

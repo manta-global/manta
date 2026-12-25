@@ -1,0 +1,388 @@
+.paper[data-template='broadsheet'] {
+  --ink: #111;
+  --soft: #3d3d3d;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 13.3px;
+  line-height: 1.38;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.paper[data-template='broadsheet'] :is(p, h1, h2, h3, dl, dd, ol) {
+  margin: 0;
+  padding: 0;
+}
+.paper[data-template='broadsheet'] .bs-sheet {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 36px 28px;
+}
+
+/* masthead and dateline */
+.paper[data-template='broadsheet'] .bs-mast {
+  display: grid;
+  grid-template-columns: 112px 1fr 112px;
+  align-items: center;
+  column-gap: 14px;
+}
+.paper[data-template='broadsheet'] .bs-name {
+  font-family: 'Gloock', serif;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1;
+  font-size: clamp(30px, calc(880px / var(--n)), 66px);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.paper[data-template='broadsheet'] .bs-small {
+  grid-template-columns: 1fr;
+}
+.paper[data-template='broadsheet'] .bs-small .bs-ear {
+  display: none;
+}
+.paper[data-template='broadsheet'] .bs-small .bs-name {
+  font-size: 34px;
+}
+.paper[data-template='broadsheet'] .bs-ear {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.paper[data-template='broadsheet'] .bs-logo {
+  --logo: 44px;
+  --logo-max: 112px;
+  width: var(--logo);
+  color: var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-right {
+  text-align: right;
+  color: var(--soft);
+}
+.paper[data-template='broadsheet'] .bs-dateline {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 5px 0 4px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  font-style: italic;
+}
+.paper[data-template='broadsheet'] .bs-dateline span:nth-child(2) {
+  text-align: center;
+}
+.paper[data-template='broadsheet'] .bs-dateline span:first-child,
+.paper[data-template='broadsheet'] .bs-dateline span:last-child {
+  flex: 1;
+}
+.paper[data-template='broadsheet'] .bs-dateline span:last-child {
+  text-align: right;
+}
+
+/* headline */
+.paper[data-template='broadsheet'] .bs-lead {
+  padding: 20px 0 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-lead h1 {
+  font-family: 'Gloock', serif;
+  font-weight: 400;
+  font-size: 49px;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0 20px;
+}
+.paper[data-template='broadsheet'] .bs-deck {
+  margin-top: 10px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+/* three columns with thin rules */
+.paper[data-template='broadsheet'] h3 {
+  font-family: 'Gloock', serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.2;
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-facts,
+.paper[data-template='broadsheet'] .bs-end {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-col {
+  padding: 0 16px;
+  min-width: 0;
+}
+.paper[data-template='broadsheet'] .bs-col:first-child {
+  padding-left: 0;
+}
+.paper[data-template='broadsheet'] .bs-col:last-child {
+  padding-right: 0;
+}
+.paper[data-template='broadsheet'] .bs-col + .bs-col {
+  border-left: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-strong {
+  font-weight: 700;
+}
+.paper[data-template='broadsheet'] dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.paper[data-template='broadsheet'] dd {
+  text-align: right;
+}
+.paper[data-template='broadsheet'] dt {
+  color: var(--soft);
+}
+
+.paper[data-template='broadsheet'] .bs-prose {
+  column-count: 3;
+  column-gap: 32px;
+  column-rule: 1px solid var(--ink);
+  padding: 14px 0;
+  hyphens: manual;
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-prose p {
+  margin-bottom: 8px;
+}
+.paper[data-template='broadsheet'] .bs-prose.bs-one {
+  column-count: 1;
+}
+.paper[data-template='broadsheet'] .bs-aging {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-aging > div {
+  display: block;
+  padding: 0 10px;
+  text-align: left;
+}
+.paper[data-template='broadsheet'] .bs-aging > div + div {
+  border-left: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-aging dd {
+  text-align: left;
+  font-weight: 700;
+}
+
+/* items run through the three columns */
+.paper[data-template='broadsheet'] .bs-items {
+  flex: none;
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+}
+.paper[data-template='broadsheet'] .bs-items ol {
+  list-style: none;
+  column-count: 3;
+  column-gap: 32px;
+  column-rule: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-items li {
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  column-gap: 4px;
+  padding: 0 0 11px;
+  margin-bottom: 11px;
+  border-bottom: 1px dotted #777;
+}
+.paper[data-template='broadsheet'] .bs-n {
+  color: var(--soft);
+  font-size: 12px;
+  padding-top: 1px;
+}
+.paper[data-template='broadsheet'] .bs-nm {
+  font-weight: 700;
+  line-height: 1.25;
+}
+.paper[data-template='broadsheet'] .bs-net {
+  font-weight: 700;
+  text-align: right;
+}
+.paper[data-template='broadsheet'] .bs-ds {
+  grid-column: 2 / 4;
+  color: var(--soft);
+  font-size: 12.3px;
+  line-height: 1.3;
+}
+.paper[data-template='broadsheet'] .bs-ds:empty {
+  display: none;
+}
+.paper[data-template='broadsheet'] .bs-calc {
+  grid-column: 2 / 4;
+  font-size: 12.3px;
+  color: var(--soft);
+}
+.paper[data-template='broadsheet'] .bs-carry {
+  display: flex;
+  justify-content: space-between;
+  font-style: italic;
+  padding: 6px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin: 0 0 12px;
+}
+.paper[data-template='broadsheet'] ol + .bs-carry {
+  margin: 4px 0 0;
+}
+.paper[data-template='broadsheet'] .bs-flat {
+  flex: none;
+}
+.paper[data-template='broadsheet'] .bs-tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+.paper[data-template='broadsheet'] .bs-tbl th {
+  font-family: 'Gloock', serif;
+  font-weight: 400;
+  font-size: 13.5px;
+  padding: 3px 6px 4px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-tbl td {
+  padding: 6px 6px 6px 0;
+  border-bottom: 1px dotted #777;
+  vertical-align: top;
+}
+.paper[data-template='broadsheet'] .bs-tbl .num {
+  text-align: right;
+  padding-right: 0;
+}
+.paper[data-template='broadsheet'] .bs-tbl .carry td {
+  font-style: italic;
+}
+
+/* few lines: the front page gets bigger type, lines get room */
+.paper[data-template='broadsheet'] .bs-few .bs-lead {
+  padding: 46px 0 40px;
+}
+.paper[data-template='broadsheet'] .bs-few .bs-lead h1.bs-long {
+  font-size: 54px;
+}
+.paper[data-template='broadsheet'] .bs-few .bs-lead h1 {
+  font-size: 66px;
+  margin: 0 30px;
+}
+.paper[data-template='broadsheet'] .bs-few .bs-deck {
+  font-size: 17px;
+  margin-top: 14px;
+}
+.paper[data-template='broadsheet'] .bs-few .bs-items li {
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+  font-size: 14.3px;
+}
+.paper[data-template='broadsheet'] .bs-few .bs-ds,
+.paper[data-template='broadsheet'] .bs-few .bs-calc {
+  font-size: 13px;
+}
+.paper[data-template='broadsheet'] .bs-end {
+  margin-top: auto;
+  border-top: 1px solid var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-cont {
+  padding: 26px 0 20px;
+}
+.paper[data-template='broadsheet'] .bs-cont h1 {
+  font-size: 40px;
+}
+
+/* sheets after the first: the totals follow the lines */
+.paper[data-template='broadsheet'] .bs-run .bs-end {
+  margin-top: 0;
+}
+
+/* the end: payment, note and sums */
+.paper[data-template='broadsheet'] .bs-end {
+  border-bottom: 3px double var(--ink);
+  grid-template-columns: minmax(0, 2fr) minmax(min-content, 1fr);
+  grid-auto-flow: row;
+}
+.paper[data-template='broadsheet'] .bs-end .bs-col:first-child {
+  padding-right: 20px;
+}
+.paper[data-template='broadsheet'] .bs-iban {
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.paper[data-template='broadsheet'] .bs-note {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: 14px;
+}
+.paper[data-template='broadsheet'] .bs-pay p {
+  margin-bottom: 1px;
+}
+.paper[data-template='broadsheet'] .bs-sums {
+  padding-top: 2px;
+}
+.paper[data-template='broadsheet'] .bs-sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 2px 0;
+}
+.paper[data-template='broadsheet'] .bs-sum dt {
+  color: var(--ink);
+}
+.paper[data-template='broadsheet'] .bs-sum small {
+  display: block;
+  font-size: 11px;
+  color: var(--soft);
+  line-height: 1.2;
+}
+.paper[data-template='broadsheet'] .bs-total {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 2px solid var(--ink);
+  font-family: 'Gloock', serif;
+  font-size: 19px;
+}
+.paper[data-template='broadsheet'] .bs-sum[data-k='balance'] {
+  font-weight: 700;
+  border-top: 1px solid var(--ink);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+.paper[data-template='broadsheet'] .bs-sign {
+  margin-top: 26px;
+  border-top: 1px solid var(--ink);
+  width: 85%;
+  font-size: 12px;
+  color: var(--soft);
+}
+.paper[data-template='broadsheet'] .bs-short {
+  width: 45%;
+}
+
+.paper[data-template='broadsheet'][data-size='letter'] .bs-lead h1 {
+  font-size: 44px;
+}
+.paper[data-template='broadsheet'][data-size='letter'] .bs-sheet {
+  padding-top: 26px;
+  padding-bottom: 26px;
+}
+.paper[data-template='broadsheet'] .bs-nb {
+  white-space: nowrap;
+}
+.paper[data-template='broadsheet'] :is(.bs-note, .bs-deck, .bs-prose p) {
+  text-wrap: pretty;
+}

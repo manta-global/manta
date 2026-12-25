@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { isEqual } from 'lodash';
-import { FileDown, Loader2, Mail, Share } from 'lucide-react';
+import { ChevronLeft, FileDown, Loader2, Mail, Share } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -31,6 +31,7 @@ import {
 } from '../../../preview/constants/defaultConfigs';
 import { useEmailInvoice } from '../email/EmailHost';
 import InvoiceStyleFields from '../invoiceStyle/InvoiceStyleFields';
+import { TemplateList } from '../invoiceStyle/Template';
 import EInvoiceExport from './EInvoiceExport';
 import InvoicePaper from './InvoicePaper';
 
@@ -77,6 +78,8 @@ function PreviewBody({ doc }) {
   // Unsaved style changes; null means "show the saved style".
   const [draft, setDraft] = useState(null);
   const [busy, setBusy] = useState(false);
+  // The side column: null = style, 'templates' = the list, 'back' = style after the list.
+  const [side, setSide] = useState(null);
 
   const defaults = useMemo(
     () => getDefaultPreviewConfigs(invoiceSettings, generalSettings),
@@ -181,23 +184,36 @@ function PreviewBody({ doc }) {
         </div>
         <aside
           aria-label={t('preview:drawer:style')}
-          className="flex w-72 shrink-0 flex-col gap-6 overflow-y-auto border-s p-4"
+          className="flex w-72 shrink-0 flex-col border-s"
         >
-          <InvoiceStyleFields
-            t={t}
-            UILang={UILang}
-            configs={configs}
-            update={update}
-            documentFields
-          />
-          {showEInvoice ? (
-            <EInvoiceExport
+          {side === 'templates' ? (
+            <TemplatePanel
               t={t}
-              invoice={doc}
-              invoiceSettings={invoiceSettings}
-              snapshot={snapshot}
+              UILang={UILang}
+              template={configs.template}
+              onChoose={id => update('template', id)}
+              onBack={() => setSide('back')}
             />
-          ) : null}
+          ) : (
+            <div className="flex flex-col gap-6 overflow-y-auto p-4">
+              <InvoiceStyleFields
+                t={t}
+                UILang={UILang}
+                configs={configs}
+                update={update}
+                onPickTemplate={() => setSide('templates')}
+                focusTemplate={side === 'back'}
+              />
+              {showEInvoice ? (
+                <EInvoiceExport
+                  t={t}
+                  invoice={doc}
+                  invoiceSettings={invoiceSettings}
+                  snapshot={snapshot}
+                />
+              ) : null}
+            </div>
+          )}
         </aside>
       </div>
       <SheetFooter>
@@ -251,5 +267,39 @@ function PreviewBody({ doc }) {
         </Button>
       </SheetFooter>
     </>
+  );
+}
+
+// The template list in the side column. The document next to it follows each choice.
+function TemplatePanel({ onBack, ...list }) {
+  const { t, UILang } = list;
+  return (
+    <div
+      className="flex min-h-0 flex-1 flex-col"
+      onKeyDown={event => {
+        // Escape goes back one step; the next one closes the drawer.
+        if (event.key !== 'Escape') return;
+        event.stopPropagation();
+        onBack();
+      }}
+    >
+      <div className="flex items-center gap-1 px-2 pt-2 pb-1">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-label={t('preview:templates:back', { lng: UILang })}
+          onClick={onBack}
+        >
+          <ChevronLeft className="rtl:rotate-180" />
+        </Button>
+        <h3 className="text-sm font-medium">
+          {t('preview:templates:title', { lng: UILang })}
+        </h3>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 pt-2 pb-4">
+        <TemplateList {...list} />
+      </div>
+    </div>
   );
 }

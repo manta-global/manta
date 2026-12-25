@@ -748,11 +748,18 @@ screen('einvoice-ok', async ({ page, shot }, k) => {
   await esc(page);
   await openPreview(page, 'Invoices', 'INV-0148', 'Invoice Actions');
 });
-screen('preview-business', async ({ page, shot }, k) => {
+screen('preview-templates', async ({ page, shot }, k) => {
   await page
     .getByRole('dialog')
-    .getByRole('button', { name: 'Business', ...E })
+    .getByRole('button', { name: 'Template', ...E })
     .click();
+  await sleep(300);
+  await shot(k);
+});
+screen('preview-business', async ({ page, shot }, k) => {
+  const side = page.getByRole('dialog').getByRole('complementary');
+  await side.getByRole('button', { name: 'Business', ...E }).click();
+  await side.getByRole('button', { name: 'Back', ...E }).click();
   await sleep(800);
   await shot(k);
   await esc(page);
@@ -795,6 +802,13 @@ const scrollPart = (key, part) =>
   });
 scrollPart('settings-invoice-2', 1);
 scrollPart('settings-invoice-3', 2);
+screen('settings-templates', async ({ page, shot }, k) => {
+  await page.getByRole('button', { name: 'Template', ...E }).click();
+  await page.getByRole('dialog', { name: 'Choose a template' }).waitFor();
+  await sleep(400);
+  await shot(k);
+  await esc(page);
+});
 screen('settings-tax-dialog', async ({ page, shot }, k) => {
   await page.evaluate(() => {
     const box = [...document.querySelectorAll('*')].filter(

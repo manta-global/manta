@@ -37,6 +37,7 @@
     "design": "node design/lab/serve.mjs",
     "design:check": "node design/lab/check.mjs",
     "design:lengths": "node design/lab/lengths.mjs",
+    "design:stress": "node design/lab/stress.mjs",
     "design:thumbs": "node design/lab/thumbs.mjs",
     "design:product": "node design/lab/product.mjs",
     "prepare": "husky"

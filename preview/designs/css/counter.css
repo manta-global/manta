@@ -1,0 +1,294 @@
+/* Counter: the amount and the date first, on pale green */
+.paper[data-template='counter'] {
+  --pine: #123f2c;
+  --ink: #17261e;
+  --pale: #e1f0df;
+  --line: #b9d6b7;
+  --muted: #3f5a4b;
+  font-family:
+    'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.67px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.paper[data-template='counter'] p {
+  margin: 0;
+}
+.paper[data-template='counter'] .k-sheet {
+  width: 100%;
+  padding: 38px 46px 30px;
+  display: flex;
+  flex-direction: column;
+}
+.paper[data-template='counter'] .k-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.paper[data-template='counter'] .k-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Gabarito', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--pine);
+}
+.paper[data-template='counter'] .k-logo {
+  --logo: 38px;
+  width: var(--logo);
+  --logo-max: 160px;
+  color: var(--pine);
+}
+.paper[data-template='counter'] .k-doc {
+  font-family: 'Gabarito', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--muted);
+}
+.paper[data-template='counter'] .k-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  background: var(--pale);
+  color: var(--pine);
+  border-radius: 20px;
+  padding: 26px 32px 28px;
+}
+.paper[data-template='counter'] .k-lab {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.paper[data-template='counter'] .k-big {
+  font-family: 'Gabarito', sans-serif;
+  font-weight: 800;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.paper[data-template='counter'] .k-mid {
+  font-size: 38px;
+  margin-top: 8px;
+  letter-spacing: -0.02em;
+}
+.paper[data-template='counter'] .k-mid.k-long {
+  font-size: 24px;
+  line-height: 1.2;
+  white-space: normal;
+}
+.paper[data-template='counter'] .k-sub {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.paper[data-template='counter'] .k-date .k-lab {
+  margin-bottom: 0;
+}
+.paper[data-template='counter'] .k-info {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  padding: 22px 32px 6px;
+}
+.paper[data-template='counter'] .k-info h2 {
+  font-family: 'Gabarito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pine);
+  margin: 0 0 4px;
+}
+.paper[data-template='counter'] .k-info dl {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.paper[data-template='counter'] .k-info dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 250px;
+}
+.paper[data-template='counter'] .k-info dt {
+  color: var(--muted);
+}
+.paper[data-template='counter'] .k-info dd {
+  margin: 0;
+  font-weight: 700;
+}
+.paper[data-template='counter'] .k-refs {
+  margin-top: 8px;
+}
+.paper[data-template='counter'] .k-strong {
+  font-weight: 700;
+}
+.paper[data-template='counter'] .k-letter {
+  padding: 16px 32px 0;
+}
+.paper[data-template='counter'] .k-letter p {
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.paper[data-template='counter'] .k-aging {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 12px 32px 0;
+}
+.paper[data-template='counter'] .k-aging div {
+  background: var(--pale);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.paper[data-template='counter'] .k-aging dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+.paper[data-template='counter'] .k-aging dd {
+  margin: 2px 0 0;
+  font-family: 'Gabarito', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--pine);
+}
+.paper[data-template='counter'] .k-h {
+  font-family: 'Gabarito', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--pine);
+  margin: 22px 0 6px;
+}
+.paper[data-template='counter'] .k-tbl {
+  width: 100%;
+  margin-top: 8px;
+}
+.paper[data-template='counter'] .k-h + .k-tbl {
+  margin-top: 0;
+}
+.paper[data-template='counter'] .k-tbl th {
+  font-size: 12.67px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 2px solid var(--pine);
+  vertical-align: bottom;
+}
+.paper[data-template='counter'] .k-tbl td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.paper[data-template='counter'] .k-tbl .num {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 14px;
+}
+.paper[data-template='counter'] .k-tbl .nm {
+  display: block;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.paper[data-template='counter'] .k-tbl .ds {
+  display: block;
+  color: var(--muted);
+}
+.paper[data-template='counter'] .k-tbl .k-qty {
+  width: 56px;
+}
+.paper[data-template='counter'] .k-tbl .carry td {
+  font-weight: 700;
+  color: var(--pine);
+  background: var(--pale);
+}
+.paper[data-template='counter'] .k-end {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 36px;
+  margin-top: 22px;
+  align-items: start;
+}
+.paper[data-template='counter'] .k-pay {
+  border: 2px solid var(--pine);
+  border-radius: 14px;
+  padding: 14px 18px 16px;
+  color: var(--pine);
+}
+.paper[data-template='counter'] .k-pay h2 {
+  font-family: 'Gabarito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.paper[data-template='counter'] .k-iban {
+  font-family: 'Gabarito', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.paper[data-template='counter'] .k-sign .k-line {
+  height: 54px;
+  border-bottom: 1.5px solid var(--pine);
+  margin-top: 6px;
+}
+.paper[data-template='counter'] .k-sign .k-line span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.paper[data-template='counter'] .k-sign .k-short {
+  width: 50%;
+}
+.paper[data-template='counter'] .k-sums {
+  margin: 0;
+}
+.paper[data-template='counter'] .k-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.paper[data-template='counter'] .k-sum dt small {
+  display: block;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.paper[data-template='counter'] .k-sum dd {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.paper[data-template='counter'] .k-sum[data-k='total'] {
+  border-bottom: 2px solid var(--pine);
+  font-family: 'Gabarito', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--pine);
+  padding: 10px 0 8px;
+}
+.paper[data-template='counter'] .k-sum[data-k='total'] dd {
+  font-weight: 800;
+}
+.paper[data-template='counter'] .k-sum[data-k='balance'] {
+  font-weight: 800;
+  font-size: 14px;
+}
+.paper[data-template='counter'] .k-note {
+  margin-top: 20px;
+  max-width: 420px;
+}
+.paper[data-template='counter'] .k-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.paper[data-template='counter'] .k-foot span:last-child {
+  white-space: nowrap;
+}

@@ -1,0 +1,113 @@
+// Facts: the construction of a food label (a frame, bars of three weights, hairline rows) used as an invoice.
+// Heading, facts per invoice, lines, sums, and the big total in the place of the calorie line. Black only.
+import {
+  grid,
+  hasBank,
+  headline as lead,
+  isDoc,
+  lineOf,
+  pageOf,
+  settled,
+} from '../common.mjs';
+
+const KEYS = ['item', 'qty', 'price', 'net'];
+/** The amount that matters most: what to pay, what is credited or what was received. */
+const headline = m => {
+  const last = m.sums.at(-1);
+  const total = m.sums.find(s => s.k === 'total');
+  if (m.kind === 'receipt') return total;
+  if (last.k === 'balance' && last.raw === 0) return total;
+  return last;
+};
+
+/** The date line under the label: pay by, valid for, paid on (the issue date where the document has no such date). */
+const when = m => {
+  const { byLabel, by } = lead(m);
+  const term = m.kind === 'invoice' && !settled(m) ? m.termText : '';
+  return [`${byLabel} ${by}`, term].filter(Boolean).join(' · ');
+};
+
+const ref = m => m.number || m.invoice?.number || '';
+
+const title = (m, pg) => {
+  if (pg.i > 0)
+    return `<header class="f-title f-run"><h1>${[m.title, m.number].filter(Boolean).join(' ')}</h1><p class="f-no">${pageOf(m, pg)}</p></header><i class="f-b2" aria-hidden="true"></i>`;
+  const logo = m.opt.showLogo
+    ? `<span class="f-logo">${m.logo(true)}</span>`
+    : '';
+  return `<header class="f-title"><div><h1>${m.title}</h1>${ref(m) ? `<p class="f-no">${ref(m)}</p>` : ''}</div>${logo}</header>`;
+};
+
+const parties = m => {
+  const s = m.seller,
+    b = m.buyer,
+    T = m.M;
+  const from = `<div class="f-who"><h2>${T.from}</h2><p class="f-strong">${s.company}</p>${s.address.map(lineOf).join('')}${lineOf(s.email)}${lineOf(s.phone)}${lineOf(s.taxId)}${lineOf(s.vatId)}</div>`;
+  const to = m.opt.showRecipient
+    ? `<div class="f-who"><h2>${m.t('preview:common:billedTo')}</h2><p class="f-strong">${b.company || b.person}</p>${b.company ? lineOf(b.person) : ''}${b.address.map(lineOf).join('')}${lineOf(b.email)}${lineOf(b.vatId)}${m.opt.showBuyerReference ? lineOf(b.buyerRef) : ''}</div>`
+    : '';
+  const pairs = [
+    ...m.meta.filter(x => !x.text),
+    ...(m.kind === 'invoice' && m.termText
+      ? [{ label: m.M.terms, value: m.termText }]
+      : []),
+  ];
+  const dates = `<dl class="f-pairs">${pairs.map(x => `<div class="f-p"><dt>${x.label}</dt><dd>${x.value}</dd></div>`).join('')}</dl>`;
+  const credit = m.meta
+    .filter(x => x.text)
+    .map(x => `<p class="f-cred">${x.text}</p>`)
+    .join('');
+  return `<section class="f-facts"><div class="f-two${to ? '' : ' f-one'}">${from}${to}</div>${dates}${credit}</section>`;
+};
+
+const big = m => {
+  const h = headline(m);
+  return `<i class="f-b3" aria-hidden="true"></i><section class="f-big" aria-label="${h.label}"><div><p class="f-lab">${h.label}</p><p class="f-by">${when(m)}</p></div><p class="f-amt" style="font-size:${Math.max(20, Math.min(50, Math.floor(400 / ([...h.value].length * 0.64))))}px">${h.value}</p></section><i class="f-b2" aria-hidden="true"></i>`;
+};
+
+const letter = m =>
+  m.letter
+    ? `<div class="f-letter">${[m.letter.hello, ...m.letter.paragraphs, m.letter.bye && `${m.letter.bye}<br>${m.letter.who}`].filter(Boolean).map(lineOf).join('')}</div>`
+    : '';
+
+const aging = m =>
+  m.buckets
+    ? `<dl class="f-aging">${m.buckets.map(b => `<div><dt>${b.label}</dt><dd>${b.value}</dd></div>`).join('')}</dl>`
+    : '';
+
+const sums = (m, pg) => {
+  if (!pg.last) return '';
+  const rows = m.sums
+    .map(x => {
+      const sub = x.k === 'discount' ? ' f-sub' : '';
+      return `<div class="f-p f-s${sub}" data-k="${x.k}"><dt>${x.label}</dt><dd>${x.neg ? '−' : ''}${x.value}</dd></div>${x.note ? `<p class="f-n">${x.note}</p>` : ''}`;
+    })
+    .join('');
+  return `<i class="f-b2" aria-hidden="true"></i><dl class="f-sums">${rows}</dl>`;
+};
+
+const foot = (m, pg) => {
+  if (!pg.last) return '';
+  const s = m.seller,
+    M = m.M;
+  const pay = hasBank(m)
+    ? `<div class="f-pay"><h2>${M.bankDetails}</h2><p class="f-iban">${s.iban}</p><p>${[s.bic, ref(m) && `${M.reference}: ${ref(m)}`].filter(Boolean).join(' · ')}</p><p>${s.company}</p></div>`
+    : m.kind === 'estimate'
+      ? `<div class="f-pay f-sign"><h2>${M.accepted}</h2><p class="f-line"><span>${M.signature}</span></p><p class="f-line"><span>${M.date}</span></p></div>`
+      : '';
+  const note = m.note ? `<p class="f-note">${m.note}</p>` : '';
+  return `<footer class="f-foot"><i class="f-b3" aria-hidden="true"></i>${pay}${note}</footer>`;
+};
+
+export default {
+  caps: { solo: 8, first: 12, mid: 20, last: 10 },
+  capsLetter: { solo: 6, first: 8, mid: 14, last: 7 },
+  sheet: (m, pg) => {
+    const first = pg.i === 0;
+    const { html } = grid(m, pg, {
+      keys: isDoc(m) ? KEYS : undefined,
+      cls: 'f-tbl',
+    });
+    return `<div class="f-sheet${pg.last ? '' : ' f-full'}"><div class="f-label">${title(m, pg)}${first ? parties(m) + big(m) + letter(m) : ''}<div class="f-lines">${m.rows.length ? html : ''}${first ? aging(m) : ''}</div>${sums(m, pg)}${foot(m, pg)}</div></div>`;
+  },
+};

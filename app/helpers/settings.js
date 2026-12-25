@@ -1,5 +1,6 @@
 import { isSupportedFraction } from '../../helpers/money.js';
 import { COUNTRY_CODES } from '../../helpers/einvoice/codes.js';
+import { TEMPLATES } from '../../preview/designs/catalog.mjs';
 import { getTaxRatesErrors } from './tax';
 
 export const SETTINGS_SECTIONS = ['profile', 'invoice', 'general'];
@@ -7,7 +8,7 @@ export const SETTINGS_SECTIONS = ['profile', 'invoice', 'general'];
 const THEMES = new Set(['system', 'light', 'dark']);
 const SOUNDS = new Set(['default', 'cs']);
 // Older installs store 'default'; it renders as Minimal.
-const TEMPLATES = new Set(['minimal', 'business', 'default']);
+const TEMPLATE_IDS = new Set([...TEMPLATES.map(t => t.id), 'default']);
 const SEPARATORS = new Set(['commaDot', 'dotComma', 'spaceDot']);
 const PLACEMENTS = new Set(['before', 'after']);
 const TAX_METHODS = new Set(['default', 'reverse']);
@@ -210,7 +211,7 @@ export function getSettingsErrors(section, data) {
     errors.invoice = 'settings:errors:invoiceInvalid';
     return errors;
   }
-  if (data.template != null && !TEMPLATES.has(data.template)) {
+  if (data.template != null && !TEMPLATE_IDS.has(data.template)) {
     errors.template = 'settings:errors:templateInvalid';
   }
   const currency = data.currency;

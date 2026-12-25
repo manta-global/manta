@@ -1,0 +1,253 @@
+/* Sentence: one large sentence in the top half, marker lines under the key facts, the small print below. */
+
+.paper[data-template='sentence'] {
+  font-family: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: #111;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.paper[data-template='sentence'] .z-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 34px 52px 30px;
+}
+.paper[data-template='sentence'] :is(p, dl, dd, h1, h2) {
+  margin: 0;
+}
+
+.paper[data-template='sentence'] .z-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.paper[data-template='sentence'] .z-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+}
+.paper[data-template='sentence'] .z-logo {
+  display: block;
+  --logo: 26px;
+  width: var(--logo);
+}
+.paper[data-template='sentence'] .z-run {
+  padding-bottom: 10px;
+  border-bottom: 2px solid #111;
+  margin-bottom: 14px;
+}
+
+/* the sentence: the type size comes from its length (inline style) */
+.paper[data-template='sentence'] .z-sentence {
+  flex: none;
+  margin-bottom: 22px;
+  min-height: 300px;
+  margin-top: 34px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #000;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.paper[data-template='sentence'][data-size='letter'] .z-sentence {
+  min-height: 280px;
+  margin-top: 26px;
+}
+.paper[data-template='sentence'] .z-sentence mark {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 -0.22em 0 #ffd91a;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.04em;
+  margin: 0 -0.04em;
+}
+
+/* the small print */
+.paper[data-template='sentence'] .z-facts {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 1fr;
+  gap: 0 28px;
+  padding: 12px 0 14px;
+  border-top: 2px solid #111;
+  border-bottom: 1px solid #777;
+}
+.paper[data-template='sentence'] .z-facts h2 {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 2px;
+}
+.paper[data-template='sentence'] .z-facts dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.paper[data-template='sentence'] .z-facts dd {
+  font-weight: 600;
+  text-align: right;
+}
+.paper[data-template='sentence'] .z-facts dt {
+  color: #333;
+}
+.paper[data-template='sentence'] .z-facts p + p {
+  margin-top: 0;
+}
+.paper[data-template='sentence'] .z-letter {
+  padding: 12px 0 0;
+  max-width: 600px;
+}
+.paper[data-template='sentence'] .z-letter p {
+  margin-bottom: 4px;
+}
+.paper[data-template='sentence'] .z-aging {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 6px 0;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+.paper[data-template='sentence'] .z-aging dt {
+  color: #333;
+}
+.paper[data-template='sentence'] .z-aging dd {
+  font-weight: 700;
+}
+
+.paper[data-template='sentence'] .z-lines {
+  margin-top: 14px;
+}
+.paper[data-template='sentence'] .z-tbl {
+  width: 100%;
+}
+.paper[data-template='sentence'] .z-tbl th {
+  padding: 3px 0;
+  border-bottom: 2px solid #111;
+  font-weight: 600;
+  font-size: 12px;
+  vertical-align: bottom;
+}
+.paper[data-template='sentence'] .z-tbl td {
+  padding: 4px 0;
+  border-bottom: 1px solid #b4b4b4;
+  vertical-align: top;
+}
+.paper[data-template='sentence'] .z-tbl :is(th, td).num {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 14px;
+}
+.paper[data-template='sentence'] .z-tbl .nm {
+  font-weight: 600;
+}
+.paper[data-template='sentence'] .z-tbl .ds {
+  color: #444;
+  margin-left: 6px;
+}
+.paper[data-template='sentence'] .z-tbl .carry td {
+  font-weight: 500;
+  color: #333;
+}
+.paper[data-template='sentence'] .z-tbl :is(th, td).k-n {
+  width: 22%;
+}
+.paper[data-template='sentence'] .z-tbl :is(th, td).k-issued,
+.paper[data-template='sentence'] .z-tbl :is(th, td).k-due {
+  width: 15%;
+}
+
+.paper[data-template='sentence'] .z-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 36px;
+  margin-top: 14px;
+}
+.paper[data-template='sentence'] .z-left {
+  flex: 1;
+  min-width: 0;
+}
+.paper[data-template='sentence'] .z-bank h2 {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  color: #444;
+}
+.paper[data-template='sentence'] .z-iban {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.paper[data-template='sentence'] .z-note {
+  margin-top: 10px;
+}
+.paper[data-template='sentence'] .z-sums {
+  flex: none;
+  width: 290px;
+}
+.paper[data-template='sentence'] .z-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 3px 0;
+  border-bottom: 1px solid #b4b4b4;
+}
+.paper[data-template='sentence'] .z-sum dt small {
+  display: block;
+  color: #444;
+  font-size: 11px;
+  line-height: 14px;
+}
+.paper[data-template='sentence'] .z-sum dd {
+  text-align: right;
+  white-space: nowrap;
+}
+.paper[data-template='sentence'] .z-sum[data-k='total'],
+.paper[data-template='sentence'] .z-sum[data-k='balance'] {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  border-bottom: 2px solid #111;
+}
+.paper[data-template='sentence'] .z-sum[data-k='total'] {
+  border-top: 2px solid #111;
+  margin-top: 3px;
+}
+
+.paper[data-template='sentence'] .z-sign {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-top: 12px;
+}
+.paper[data-template='sentence'] .z-sign i {
+  display: block;
+  height: 46px;
+  border-bottom: 1px solid #111;
+  margin-bottom: 4px;
+}
+.paper[data-template='sentence'] .z-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+  color: #333;
+}
+.paper[data-template='sentence'] .z-foot span:last-child {
+  white-space: nowrap;
+}
+.paper[data-template='sentence'] .z-doc .z-sentence {
+  min-height: 420px;
+}
+.paper[data-template='sentence'][data-size='letter'] .z-doc .z-sentence {
+  min-height: 392px;
+}

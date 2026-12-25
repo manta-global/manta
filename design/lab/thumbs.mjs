@@ -1,8 +1,10 @@
-// node design/lab/thumbs.mjs [item or collection, ...]   The small pictures on the overview (lab/thumbs/<item>-<kind>.webp). Needs cwebp.
+// node design/lab/thumbs.mjs [item or collection, ...]   The small pictures on the overview (lab/thumbs/<item>-<kind>.webp), and those of
+// the template picker in the app (static/imgs/templates/<name>.webp). Needs cwebp.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, allPages, withBrowser } from './tools.mjs';
+const PICKER = path.join(ROOT, '../static/imgs/templates');
 const pages = allPages(process.argv.slice(2).join(',') || undefined);
 // A collection says which page each picture shows; null means the first page of the item.
 const jobs = [...new Map(pages.map(p => [p.id, p])).values()].flatMap(first =>
@@ -31,17 +33,25 @@ await withBrowser(jobs, 6, async ({ browser, base, next }) => {
         });
     const png = `/tmp/lab-thumb-${job.id}-${job.kind}.png`;
     await page.screenshot({ path: png, animations: 'disabled' });
-    execFileSync('cwebp', [
-      '-quiet',
-      '-q',
+    const save = (quality, width, file) =>
+      execFileSync('cwebp', [
+        '-quiet',
+        '-q',
+        quality,
+        '-resize',
+        String(width),
+        '0',
+        png,
+        '-o',
+        file,
+      ]);
+    save(
       '74',
-      '-resize',
-      String(job.out),
-      '0',
-      png,
-      '-o',
-      path.join(ROOT, 'lab/thumbs', `${job.id}-${job.kind}.webp`),
-    ]);
+      job.out,
+      path.join(ROOT, `lab/thumbs/${job.id}-${job.kind}.webp`)
+    );
+    if (job.c.key === 'documents')
+      save('72', 320, path.join(PICKER, `${job.id.replace('doc-', '')}.webp`));
     await page.close();
   }
 });

@@ -1,4 +1,4 @@
-// The invoice templates: what each one is, and when to use it. The drawing is in templates/<name>.mjs.
+// The invoice templates: what each one is, and when to use it. All of them are in the app. The drawing is in preview/designs/templates/<name>.mjs (Minimal and Business: a copy in templates/).
 export const ITEMS = [
   {
     id: 'doc-minimal',
@@ -50,7 +50,7 @@ export const ITEMS = [
     id: 'doc-carbon',
     name: '1. Carbon',
     section: 'doc-form',
-    status: 'not-chosen',
+    status: 'built',
     summary:
       'A printed form pad. Ruled boxes, a tinted copy line, and the number in red, in the style of a form.',
     facts: [
@@ -71,7 +71,7 @@ export const ITEMS = [
     id: 'doc-pelagic',
     name: '2. Pelagic',
     section: 'doc-clear',
-    status: 'not-chosen',
+    status: 'built',
     summary:
       'Deep indigo from the logo. A wide margin column holds the facts, the lines have the room to the right.',
     facts: [
@@ -95,7 +95,7 @@ export const ITEMS = [
     id: 'doc-counter',
     name: '3. Counter',
     section: 'doc-clear',
-    status: 'not-chosen',
+    status: 'built',
     summary:
       'The total and the due date first, very large, on a pale green block. The lines follow, plainly.',
     facts: [
@@ -116,7 +116,7 @@ export const ITEMS = [
     id: 'doc-letter',
     name: '4. Letter',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'A quiet business letter. The address sits in the window of a DIN 5008 envelope. Black on white, no colour.',
     facts: [
@@ -137,7 +137,7 @@ export const ITEMS = [
     id: 'doc-grid',
     name: '5. Grid',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'A poster of the Swiss school. Everything hangs from one strict column grid, in black, with one red line.',
     facts: [
@@ -158,7 +158,7 @@ export const ITEMS = [
     id: 'doc-slip',
     name: '6. Slip',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'The invoice on top, a payment slip to tear off at the foot. The slip has all that a bank transfer needs.',
     facts: [
@@ -179,7 +179,7 @@ export const ITEMS = [
     id: 'doc-calendar',
     name: '7. Calendar',
     section: 'doc-figures',
-    status: 'open',
+    status: 'built',
     summary:
       'A calendar of the month, with the day of issue and the day to pay marked in it.',
     facts: [
@@ -203,7 +203,7 @@ export const ITEMS = [
     id: 'doc-route',
     name: '8. Route',
     section: 'doc-figures',
-    status: 'open',
+    status: 'built',
     summary:
       'A line on a transit map. The stops are the steps of the invoice, from issued to paid.',
     facts: [
@@ -227,7 +227,7 @@ export const ITEMS = [
     id: 'doc-blocks',
     name: '9. Blocks',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'Circle, square and quarter circle in three plain colours, in the spirit of the Bauhaus workshops.',
     facts: [
@@ -248,7 +248,7 @@ export const ITEMS = [
     id: 'doc-poster',
     name: '10. Poster',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'The amount as a headline across the whole sheet, in heavy condensed letters.',
     facts: [
@@ -266,7 +266,7 @@ export const ITEMS = [
     id: 'doc-folio',
     name: '11. Folio',
     section: 'doc-classic',
-    status: 'open',
+    status: 'built',
     summary:
       'A page of a well made book. A narrow text block, wide margins, old style figures, and footnotes for the bank and tax facts.',
     facts: [
@@ -287,7 +287,7 @@ export const ITEMS = [
     id: 'doc-atelier',
     name: '12. Atelier',
     section: 'doc-classic',
-    status: 'open',
+    status: 'built',
     summary:
       'Engraved stationery. Centred, light and formal, inside a double hairline frame.',
     facts: [
@@ -308,7 +308,7 @@ export const ITEMS = [
     id: 'doc-broadsheet',
     name: '13. Broadsheet',
     section: 'doc-classic',
-    status: 'open',
+    status: 'built',
     summary:
       'The front page of a newspaper. The company is the masthead and the amount to pay is the headline.',
     facts: [
@@ -329,7 +329,7 @@ export const ITEMS = [
     id: 'doc-ledger',
     name: '14. Ledger',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A page from an account book. Pale blue lines, a red double line at the margin, and separate columns for units and cents.',
     facts: [
@@ -347,7 +347,7 @@ export const ITEMS = [
     id: 'doc-drawing',
     name: '15. Drawing',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A technical drawing. The frame has zone letters at its edge and the invoice facts are in the title block.',
     facts: [
@@ -365,7 +365,7 @@ export const ITEMS = [
     id: 'doc-facts',
     name: '16. Facts',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'The label on the back of a food packet, for an invoice. Thick and thin bars put the numbers in order.',
     facts: [
@@ -389,7 +389,7 @@ export const ITEMS = [
     id: 'doc-till',
     name: '17. Till',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A till receipt on a full sheet. Dotted leaders lead from each item to its price.',
     facts: [
@@ -407,7 +407,7 @@ export const ITEMS = [
     id: 'doc-plaintext',
     name: '18. Plain text',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'An invoice as a text file. Every letter sits on the same grid, and lines are made of characters.',
     facts: [
@@ -425,7 +425,7 @@ export const ITEMS = [
     id: 'doc-sentence',
     name: '19. Sentence',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'The invoice as one large sentence: who pays whom, how much, for what and by when.',
     facts: [
@@ -449,7 +449,7 @@ export const ITEMS = [
     id: 'doc-steps',
     name: '20. Steps',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'Three numbered steps: what you bought, what it costs, how to pay.',
     facts: [
@@ -467,7 +467,7 @@ export const ITEMS = [
     id: 'doc-questions',
     name: '21. Questions',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'Plain questions in large type, each with its answer in the same line: how much, by when, from whom, for whom, for what, how to pay.',
     facts: [
@@ -485,7 +485,7 @@ export const ITEMS = [
     id: 'doc-panels',
     name: '22. Panels',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'A wall of flat panels in different sizes. The larger the panel, the more important the fact.',
     facts: [
@@ -506,7 +506,7 @@ export const ITEMS = [
     id: 'doc-horizon',
     name: '23. Horizon',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'One dark band across the sheet holds the amount, the date and the IBAN. All else is above or below it.',
     facts: [
@@ -524,7 +524,7 @@ export const ITEMS = [
     id: 'doc-flow',
     name: '24. Flow',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'A drawing of the payment: an arrow leads from the client to the seller and carries the amount.',
     facts: [
@@ -545,7 +545,7 @@ export const ITEMS = [
     id: 'doc-credits',
     name: '25. Credits',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'Set like the end titles of a film. Every label ends at one vertical line and every value starts there.',
     facts: [
@@ -566,7 +566,7 @@ export const ITEMS = [
     id: 'doc-bilingual',
     name: '26. Bilingual',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'Every label in two languages. The values stand in the middle and both sides read the same facts.',
     facts: [
@@ -590,7 +590,7 @@ export const ITEMS = [
     id: 'doc-largeprint',
     name: '27. Large print',
     section: 'doc-clear',
-    status: 'open',
+    status: 'built',
     summary:
       'Large letters, short lines and strong contrast. Made for people who see less well.',
     facts: [
@@ -608,7 +608,7 @@ export const ITEMS = [
     id: 'doc-bars',
     name: '28. Bars',
     section: 'doc-figures',
-    status: 'open',
+    status: 'built',
     summary:
       'A bar next to each line shows its part of the total, so the largest item is clear at once.',
     facts: [
@@ -626,7 +626,7 @@ export const ITEMS = [
     id: 'doc-sum',
     name: '29. Sum',
     section: 'doc-figures',
-    status: 'open',
+    status: 'built',
     summary:
       'The invoice as a sum on paper: a column of large figures, a plus, a line and the result.',
     facts: [
@@ -644,7 +644,7 @@ export const ITEMS = [
     id: 'doc-ruler',
     name: '30. Ruler',
     section: 'doc-figures',
-    status: 'open',
+    status: 'built',
     summary:
       'A measuring rule across the top. Each mark is one day from the issue date to the due date.',
     facts: [
@@ -662,7 +662,7 @@ export const ITEMS = [
     id: 'doc-spine',
     name: '31. Spine',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'The title runs up the left edge in huge letters, like the spine of a book.',
     facts: [
@@ -683,7 +683,7 @@ export const ITEMS = [
     id: 'doc-playbill',
     name: '32. Playbill',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'A theatre poster of the 19th century. Every line of the head has its own size and fills the width.',
     facts: [
@@ -707,7 +707,7 @@ export const ITEMS = [
     id: 'doc-tiles',
     name: '33. Tiles',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'A row of glazed wall tiles across the top and a thin row at the foot.',
     facts: [
@@ -725,7 +725,7 @@ export const ITEMS = [
     id: 'doc-tide',
     name: '34. Tide',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'Wave lines rise at the foot of the sheet, after the sea of the manta.',
     facts: [
@@ -743,7 +743,7 @@ export const ITEMS = [
     id: 'doc-deco',
     name: '35. Deco',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary: 'A sunburst and stepped lines, after the cinemas of the 1930s.',
     facts: [
       [
@@ -763,7 +763,7 @@ export const ITEMS = [
     id: 'doc-crate',
     name: '36. Crate',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'Marks on a shipping crate: stencil letters, corner angles and a large number.',
     facts: [
@@ -781,7 +781,7 @@ export const ITEMS = [
     id: 'doc-desktop',
     name: '37. Desktop',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'The windows of an early computer screen. Each part of the invoice is one window with a title bar.',
     facts: [
@@ -808,7 +808,7 @@ export const ITEMS = [
     id: 'doc-swatch',
     name: '38. Swatch',
     section: 'doc-bold',
-    status: 'open',
+    status: 'built',
     summary:
       'A paint chart. Each line has its own colour chip with the line number on it.',
     facts: [
@@ -829,7 +829,7 @@ export const ITEMS = [
     id: 'doc-monogram',
     name: '39. Monogram',
     section: 'doc-classic',
-    status: 'open',
+    status: 'built',
     summary:
       'The first letter of the company as a very large ornament, with the text set around it.',
     facts: [
@@ -853,7 +853,7 @@ export const ITEMS = [
     id: 'doc-bond',
     name: '40. Bond',
     section: 'doc-classic',
-    status: 'open',
+    status: 'built',
     summary:
       'A share certificate: an engraved border of fine curves and a rosette behind the amount.',
     facts: [
@@ -871,7 +871,7 @@ export const ITEMS = [
     id: 'doc-catalogue',
     name: '41. Catalogue',
     section: 'doc-classic',
-    status: 'open',
+    status: 'built',
     summary:
       'A museum catalogue. Each line is an entry with a large number, its name, a description and the price.',
     facts: [
@@ -889,7 +889,7 @@ export const ITEMS = [
     id: 'doc-recipe',
     name: '42. Recipe',
     section: 'doc-classic',
-    status: 'open',
+    status: 'built',
     summary:
       'Set like a recipe: the quantity first and in bold, then the name, then the price.',
     facts: [
@@ -907,7 +907,7 @@ export const ITEMS = [
     id: 'doc-folder',
     name: '43. Folder',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A file folder with its tab at the top. The number is on the tab and the invoice is inside.',
     facts: [
@@ -925,7 +925,7 @@ export const ITEMS = [
     id: 'doc-ticket',
     name: '44. Ticket',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A travel ticket at the top of the sheet: the facts on the main part, the amount on the stub.',
     facts: [
@@ -943,7 +943,7 @@ export const ITEMS = [
     id: 'doc-timetable',
     name: '45. Timetable',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A dense timetable for long invoices. Two columns of lines with bands, and all sums in one row at the foot.',
     facts: [
@@ -967,7 +967,7 @@ export const ITEMS = [
     id: 'doc-checklist',
     name: '46. Checklist',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A box to tick in front of each line, so the client can check what arrived.',
     facts: [
@@ -985,7 +985,7 @@ export const ITEMS = [
     id: 'doc-airmail',
     name: '47. Airmail',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'An airmail envelope: a striped edge, the address in the middle and the amount where the stamp goes.',
     facts: [
@@ -1003,7 +1003,7 @@ export const ITEMS = [
     id: 'doc-notepad',
     name: '48. Notepad',
     section: 'doc-form',
-    status: 'open',
+    status: 'built',
     summary:
       'A page from a dotted notepad, with headings and the total written by hand.',
     facts: [

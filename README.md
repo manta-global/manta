@@ -56,7 +56,7 @@ The issue tracker, discussions and wiki of the original project do not apply to 
 
 - **Dashboard.** Check outstanding balances, overdue invoices and six months of payments by currency.
 - **Invoice editor.** Reuse clients and catalog items, drag lines to reorder them and save your preferred fields. Search or jump to a page with the search bar.
-- **Templates.** Choose Minimal or Business. Set a default style or save a different style for one document. Add a PNG, JPG or SVG logo.
+- **Templates.** Choose from 50 invoice templates, from plain to bold. Set a default style or save a different style for one document. Add a PNG, JPG or SVG logo.
 - **Estimates and recurring invoices.** Convert estimates to invoices. Recurring schedules create drafts when Manta runs. You decide when to send them.
 - **Payments and credits.** Record partial or full payments and follow links between an invoice and its credit notes. Pending invoices can show as Partially paid or Overdue.
 - **Delivery.** Export a PDF or open an invoice email or payment reminder in your mail app. Attach the PDF yourself. Manta selects it in the export folder.

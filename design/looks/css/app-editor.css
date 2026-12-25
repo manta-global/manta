@@ -104,6 +104,7 @@
 .pv-paper .paper-fit { zoom: calc(100cqw / 794px); }
 .pv-side { flex: none; width: 288px; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; padding: 16px; border-left: 1px solid var(--border); }
 .pv-side > * { flex: none; }
+.pv-side.pv-picks { gap: 0; padding: 0; overflow: hidden; } .pv-list-head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 4px; } .pv-list-head h3 { font-weight: 500; } .pv-side > .pv-list { flex: 1; min-height: 0; display: grid; align-content: start; gap: 20px; overflow-y: auto; padding: 8px 16px 16px; }
 .pv-sec { display: grid; gap: 8px; } .pv-sec .lab { font-weight: 500; }
 .pv-side .slider { gap: 8px; } .pv-side .slider-top { line-height: 20px; }
 .pv-toggles { display: grid; } .pv-toggles .toggle-row { min-height: 31px; }
@@ -149,6 +150,7 @@
   .sheet-body.pv-body { flex-direction: column; overflow-y: auto; }
   .pv-paper { flex: none; overflow: visible; padding: 12px 16px; }
   .pv-side { width: auto; overflow: visible; border-left: 0; border-top: 1px solid var(--border); padding: 16px; }
+  .pv-body:has(.pv-picks) .pv-paper { display: none; } .pv-side.pv-picks { border-top: 0; padding: 0; } .pv-list { --cols: 3; }
   .tgc button { min-height: 42px; } .swatch { width: 36px; height: 36px; } .swatches { gap: 10px; }
   .pv-toggles .toggle-row { min-height: 44px; }
   .sheet.pv > footer .me-auto { margin-right: 0; flex: 1 1 100%; } .sheet.pv > footer .btn { flex: 1 1 auto; }

@@ -5,39 +5,45 @@ import DateFormat from './DateFormat';
 import Alignment from './Alignment';
 import FontSize from './FontSize';
 import LogoSize from './LogoSize';
-import Toggler from './Toggler';
+import Toggler, { hasFreeStyle } from './Toggler';
 import AccentColor from './AccentColor';
 
-// Style controls for the printed document. Settings shows only the style
-// part; the preview drawer also shows template, language and date format.
+// Style controls for the printed document in the preview drawer.
 export default function InvoiceStyleFields({
   t,
   UILang,
   configs,
   update,
-  documentFields = false,
+  onPickTemplate,
+  focusTemplate,
 }) {
   const props = { t, UILang, update };
+  const free = hasFreeStyle(configs.template);
   return (
     <div className="flex flex-col gap-6">
-      {documentFields ? (
+      <Template
+        {...props}
+        template={configs.template}
+        onOpen={onPickTemplate}
+        autoFocus={focusTemplate}
+      />
+      <Language {...props} language={configs.language} />
+      <DateFormat
+        {...props}
+        language={configs.language}
+        dateFormat={configs.dateFormat}
+      />
+      {free ? (
         <>
-          <Template {...props} template={configs.template} />
-          <Language {...props} language={configs.language} />
-          <DateFormat
-            {...props}
-            language={configs.language}
-            dateFormat={configs.dateFormat}
-          />
+          <Alignment {...props} alignItems={configs.alignItems} />
+          <FontSize {...props} fontSize={configs.fontSize} />
         </>
       ) : null}
-      <Alignment {...props} alignItems={configs.alignItems} />
-      <FontSize {...props} fontSize={configs.fontSize} />
-      {configs.showLogo ? (
+      {free && configs.showLogo ? (
         <LogoSize {...props} logoSize={configs.logoSize} />
       ) : null}
       <Toggler {...props} configs={configs} />
-      {configs.customAccentColor ? (
+      {free && configs.customAccentColor ? (
         <AccentColor {...props} accentColor={configs.accentColor} />
       ) : null}
     </div>

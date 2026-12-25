@@ -89,5 +89,17 @@
   "einvoice": {
     "bank": "Bank",
     "buyerReference": "Buyer Reference"
+  },
+  "templates": {
+    "title": "Choose a template",
+    "back": "Back",
+    "groups": {
+      "basic": "Standard",
+      "clear": "Clear and modern",
+      "figures": "Shows time and money",
+      "bold": "Bold and graphic",
+      "classic": "Books and stationery",
+      "form": "Forms and papers"
+    }
   }
 }

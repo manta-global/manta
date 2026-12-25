@@ -1,0 +1,286 @@
+/* Pelagic: deep indigo, a wide margin column for the facts */
+.paper[data-template='pelagic'] {
+  --indigo: #1a1463;
+  --indigo-2: #3023ae;
+  --muted: #55577a;
+  --hair: #dddaf1;
+  font-family: 'Rethink Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 12.67px;
+  line-height: 1.45;
+  color: #15123d;
+  font-feature-settings: 'tnum';
+}
+.paper[data-template='pelagic'] p {
+  margin: 0;
+}
+.paper[data-template='pelagic'] .p-sheet {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 218px 1fr;
+  padding: 46px 40px 34px 40px;
+}
+.paper[data-template='pelagic'] .p-margin {
+  padding-right: 20px;
+  overflow-wrap: anywhere;
+  border-right: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.paper[data-template='pelagic'] .p-logo {
+  --logo: 60px;
+  --logo-max: 198px;
+  width: var(--logo);
+}
+.paper[data-template='pelagic'] .p-fact h2 {
+  font-size: 10.7px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--indigo-2);
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+.paper[data-template='pelagic'] .p-fact dl {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.paper[data-template='pelagic'] .p-fact dt {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.paper[data-template='pelagic'] .p-fact dd {
+  margin: 0;
+  font-weight: 600;
+}
+.paper[data-template='pelagic'] .p-strong {
+  font-weight: 700;
+}
+.paper[data-template='pelagic'] .p-big {
+  font-size: 15px;
+  font-weight: 700;
+}
+.paper[data-template='pelagic'] .p-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.paper[data-template='pelagic'] .p-main {
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.paper[data-template='pelagic'] .p-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 34px;
+  position: relative;
+  padding-top: 14px;
+}
+.paper[data-template='pelagic'] .p-head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 4px;
+  background: #c86dd7;
+}
+.paper[data-template='pelagic'] .p-head h1 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--indigo);
+  margin: 0;
+}
+.paper[data-template='pelagic'] .p-no {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--indigo-2);
+  margin-top: 8px;
+}
+.paper[data-template='pelagic'] .p-run {
+  margin-bottom: 20px;
+}
+.paper[data-template='pelagic'] .p-run h1 {
+  font-size: 22px;
+}
+.paper[data-template='pelagic'] .p-run .p-no {
+  margin-top: 0;
+  font-size: 15px;
+}
+.paper[data-template='pelagic'] .p-chip {
+  border: 2px solid var(--indigo);
+  color: var(--indigo);
+  border-radius: 999px;
+  padding: 3px 14px;
+  font-weight: 700;
+  font-size: 12.67px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+.paper[data-template='pelagic'] .p-letter {
+  margin-bottom: 22px;
+}
+.paper[data-template='pelagic'] .p-letter p {
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+.paper[data-template='pelagic'] .p-aging {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin: 0 0 22px;
+  border-top: 2px solid var(--indigo);
+}
+.paper[data-template='pelagic'] .p-aging div {
+  padding: 8px 8px 0 0;
+}
+.paper[data-template='pelagic'] .p-aging dt {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.paper[data-template='pelagic'] .p-aging dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+.paper[data-template='pelagic'] .p-tbl {
+  width: 100%;
+  table-layout: auto;
+}
+.paper[data-template='pelagic'] .p-tbl th {
+  font-size: 10.7px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--indigo-2);
+  padding: 0 0 8px;
+  border-bottom: 2px solid var(--indigo);
+  vertical-align: bottom;
+}
+.paper[data-template='pelagic'] .p-tbl td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+}
+.paper[data-template='pelagic'] .p-tbl .num {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 10px;
+}
+.paper[data-template='pelagic'] .p-tbl .nm {
+  display: block;
+  font-weight: 700;
+}
+.paper[data-template='pelagic'] .p-tbl .ds {
+  display: block;
+  color: var(--muted);
+}
+.paper[data-template='pelagic'] .p-tbl .k-qty {
+  width: 46px;
+}
+.paper[data-template='pelagic'] .p-tbl .carry td {
+  font-weight: 700;
+  font-style: italic;
+  color: var(--indigo);
+  background: #f4f3fc;
+}
+.paper[data-template='pelagic'] .p-sums {
+  margin: 18px 0 0 auto;
+  width: 310px;
+  display: grid;
+  gap: 0;
+}
+.paper[data-template='pelagic'] .p-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.paper[data-template='pelagic'] .p-sums dt small {
+  display: block;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.paper[data-template='pelagic'] .p-sums dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+.paper[data-template='pelagic'] .p-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  background: var(--indigo);
+  color: #fff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 12px;
+}
+.paper[data-template='pelagic'] .p-total dt {
+  font-weight: 600;
+}
+.paper[data-template='pelagic'] .p-total dt small {
+  color: #d6d2f8;
+}
+.paper[data-template='pelagic'] .p-total dd {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.paper[data-template='pelagic'] .p-balance {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border: 2px solid var(--indigo);
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-top: 10px;
+  color: var(--indigo);
+}
+.paper[data-template='pelagic'] .p-balance dt {
+  font-weight: 700;
+}
+.paper[data-template='pelagic'] .p-balance dd {
+  font-size: 19px;
+  font-weight: 800;
+}
+.paper[data-template='pelagic'] .p-sign {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  margin-top: 36px;
+}
+.paper[data-template='pelagic'] .p-sign div {
+  height: 62px;
+  border-bottom: 1.5px solid var(--indigo);
+}
+.paper[data-template='pelagic'] .p-sign span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.paper[data-template='pelagic'] .p-note {
+  margin-top: 24px;
+  color: #15123d;
+  max-width: 400px;
+}
+.paper[data-template='pelagic'] .p-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--muted);
+}

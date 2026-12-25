@@ -95,20 +95,20 @@
   body {
     background: #fff !important;
   }
-  .print-area,
-  .print-area *,
-  .print-area *::before,
-  .print-area *::after {
+  .print-area *:not(.design-sheets *),
+  .print-area *:not(.design-sheets *)::before,
+  .print-area *:not(.design-sheets *)::after {
     text-shadow: none !important;
     box-shadow: none !important;
   }
-  /* A long document grows past one sheet, and each sheet repeats the padding
+  /* The designs (preview/designs) break into sheets themselves. A long document
+     in Minimal or Business grows past one sheet, and each sheet repeats the padding
      of the template as its margins. The totals print once, at the end. */
-  .paper {
+  .paper:not([data-template]) {
     display: block;
     height: auto;
   }
-  .paper > * {
+  .paper:not([data-template]) > * {
     min-height: inherit;
     box-decoration-break: clone;
   }

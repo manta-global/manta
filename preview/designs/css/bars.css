@@ -1,0 +1,331 @@
+/* Bars: Public Sans, black ink, bars in one mid blue. One scale, one start line, the percentage as text beside each bar. */
+
+.paper[data-template='bars'] {
+  --bar: #2f74b8;
+  font-family: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+}
+.paper[data-template='bars'] .br-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 30px 34px 26px;
+}
+.paper[data-template='bars'] :is(p, dl, dd, h2) {
+  margin: 0;
+}
+
+.paper[data-template='bars'] .br-head {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 5px solid #111;
+}
+.paper[data-template='bars'] .br-title {
+  flex: none;
+  white-space: nowrap;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 800;
+}
+.paper[data-template='bars'] .br-seller {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.paper[data-template='bars'] .br-logo {
+  display: block;
+  --logo: 30px;
+  width: var(--logo);
+}
+.paper[data-template='bars'] .br-run {
+  margin-bottom: 14px;
+}
+.paper[data-template='bars'] .br-run .br-title {
+  font-size: 20px;
+  line-height: 26px;
+}
+.paper[data-template='bars'] .br-run .br-seller {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* parties on the left, the answer on the right */
+.paper[data-template='bars'] .br-top {
+  display: grid;
+  grid-template-columns: 1fr 268px;
+  gap: 24px;
+  padding: 14px 0 16px;
+}
+.paper[data-template='bars'] .br-who {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 16px;
+  align-content: start;
+  font-size: 12px;
+}
+.paper[data-template='bars'] .br-who h2,
+.paper[data-template='bars'] .br-pay h2 {
+  margin-bottom: 1px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: #333;
+}
+.paper[data-template='bars'] .br-answer {
+  padding: 8px 14px 10px;
+  border: 2px solid #111;
+}
+.paper[data-template='bars'] .br-lab {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: #333;
+}
+.paper[data-template='bars'] .br-amount {
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 800;
+}
+.paper[data-template='bars'] .br-date {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 800;
+}
+.paper[data-template='bars'] .br-sub {
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 16px;
+}
+.paper[data-template='bars'] .br-when {
+  margin-top: 6px;
+}
+.paper[data-template='bars'] .br-answer dl {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #111;
+}
+.paper[data-template='bars'] .br-answer dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.paper[data-template='bars'] .br-answer dd {
+  font-weight: 700;
+}
+.paper[data-template='bars'] .br-letter {
+  max-width: 620px;
+  margin-bottom: 12px;
+}
+.paper[data-template='bars'] .br-letter p {
+  margin-bottom: 4px;
+}
+
+/* the table: lines, then sums, one grid of columns */
+.paper[data-template='bars'] .br-tbl {
+  width: 100%;
+  table-layout: fixed;
+  --c2: 17%;
+  --c3: 29%;
+  --c4: 17%;
+}
+.paper[data-template='bars'] .br-tbl .c1 {
+  width: calc(100% - var(--c2) - var(--c3) - var(--c4));
+}
+.paper[data-template='bars'] .br-tbl .c2 {
+  width: var(--c2);
+}
+.paper[data-template='bars'] .br-tbl .c3 {
+  width: var(--c3);
+}
+.paper[data-template='bars'] .br-tbl .c4 {
+  width: var(--c4);
+}
+.paper[data-template='bars'] .br-tbl th {
+  padding: 3px 12px 4px 0;
+  border-bottom: 2px solid #111;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+.paper[data-template='bars'] .br-tbl .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.paper[data-template='bars'] .br-row td {
+  padding: 5px 0;
+  border-bottom: 1px solid #b8b8b8;
+  vertical-align: middle;
+}
+.paper[data-template='bars'] .br-name b {
+  display: block;
+  font-weight: 700;
+}
+.paper[data-template='bars'] .br-name :is(b, span) {
+  overflow-wrap: anywhere;
+}
+.paper[data-template='bars'] .br-name span {
+  display: block;
+  color: #444;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+.paper[data-template='bars'] .br-row td.br-mid {
+  padding-right: 12px;
+}
+.paper[data-template='bars'] .br-row td.br-bars,
+.paper[data-template='bars'] .br-sum td.br-bars {
+  padding: 0;
+}
+.paper[data-template='bars'] .br-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.paper[data-template='bars'] .br-nil {
+  width: 0 !important;
+  display: none !important;
+}
+.paper[data-template='bars'] .br-bar {
+  display: block;
+  flex: none;
+  height: 14px;
+  width: max(2px, calc((100% - 50px) * var(--w)));
+  background: var(--bar);
+}
+.paper[data-template='bars'] .br-cell {
+  width: 100%;
+}
+.paper[data-template='bars'] .br-pct {
+  flex: none;
+  min-width: 40px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.paper[data-template='bars'] .br-tbl .br-amt {
+  padding-left: 10px;
+  font-weight: 600;
+}
+.paper[data-template='bars'] .br-carry td {
+  padding: 5px 0;
+  border-bottom: 1px solid #b8b8b8;
+  font-weight: 600;
+  color: #333;
+}
+
+.paper[data-template='bars'] .br-gap td,
+.paper[data-template='bars'] .br-gap th {
+  height: 12px;
+  padding: 12px 0 3px;
+  border-bottom: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+.paper[data-template='bars'] .br-sum td {
+  padding: 4px 0;
+  border-bottom: 1px solid #b8b8b8;
+  vertical-align: middle;
+}
+.paper[data-template='bars'] .br-sum .br-name small {
+  display: block;
+  color: #444;
+  font-size: 11.5px;
+  line-height: 15px;
+}
+.paper[data-template='bars'] .br-sum .br-name b {
+  font-weight: 600;
+}
+.paper[data-template='bars'] .br-sum .br-amt {
+  font-weight: 600;
+}
+.paper[data-template='bars'] .br-neg {
+  background: #fff;
+  border: 1.5px dashed var(--bar);
+}
+.paper[data-template='bars'] .br-tax {
+  background: #fff;
+  border: 1.5px solid var(--bar);
+}
+.paper[data-template='bars'] .br-total {
+  background: #111;
+}
+.paper[data-template='bars']
+  .br-sum:is([data-k='total'], [data-k='balance'])
+  td {
+  padding: 6px 0;
+  border-top: 2px solid #111;
+  border-bottom: 2px solid #111;
+}
+.paper[data-template='bars']
+  .br-sum:is([data-k='total'], [data-k='balance'])
+  .br-name
+  b {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 800;
+}
+.paper[data-template='bars']
+  .br-sum:is([data-k='total'], [data-k='balance'])
+  .br-amt {
+  font-size: 18px;
+  font-weight: 800;
+}
+.paper[data-template='bars'] .br-sum[data-k='total'] + .br-sum[data-k='paid'] {
+}
+
+/* where to pay, note, signature */
+.paper[data-template='bars'] .br-end {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 28px;
+  margin-top: 14px;
+  align-items: start;
+}
+.paper[data-template='bars'] .br-pay {
+  grid-column: 1 / -1;
+  padding: 8px 0 0;
+  border-top: 5px solid #111;
+}
+.paper[data-template='bars'] .br-iban {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.paper[data-template='bars'] .br-note {
+  grid-column: 1 / -1;
+}
+.paper[data-template='bars'] .br-sign {
+  grid-column: 1 / -1;
+}
+.paper[data-template='bars'] .br-sign > div {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+}
+.paper[data-template='bars'] .br-sign i {
+  display: block;
+  height: 44px;
+  border-bottom: 1.5px solid #111;
+  margin-bottom: 4px;
+}
+.paper[data-template='bars'] .br-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+  font-weight: 600;
+}
+.paper[data-template='bars'] .br-tbl th:last-child {
+  padding-right: 0;
+}
