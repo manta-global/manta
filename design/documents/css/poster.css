@@ -1,0 +1,58 @@
+/* Poster: the amount in Big Shoulders as wide as the sheet (30px sides), Libre Franklin for the facts. Black ink only. */
+@font-face { font-family: 'Big Shoulders'; src: url('/shared/fonts/big-shoulders.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Libre Franklin'; src: url('/shared/fonts/libre-franklin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.paper[data-template='poster'] { font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; line-height: 18px; color: #000; font-variant-numeric: tabular-nums; }
+.paper[data-template='poster'] .x-sheet { display: flex; flex-direction: column; width: 100%; padding: 28px 30px 28px; }
+.paper[data-template='poster'] :is(p, dl, dd, h2) { margin: 0; }
+
+/* top line and headline */
+.paper[data-template='poster'] .x-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.paper[data-template='poster'] .x-title { font-family: 'Big Shoulders', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 40px; line-height: 40px; }
+.paper[data-template='poster'] .x-logo { display: block; width: 32px; margin-top: 4px; }
+.paper[data-template='poster'] .x-run { padding-bottom: 14px; border-bottom: 4px solid #000; margin-bottom: 12px; }
+.paper[data-template='poster'] .x-hero { margin-top: 22px; padding-bottom: 18px; border-bottom: 4px solid #000; }
+.paper[data-template='poster'] .x-cap { display: flex; justify-content: space-between; font-family: 'Big Shoulders', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 30px; line-height: 32px; }
+.paper[data-template='poster'] .x-amount { margin-top: 0; font-family: 'Big Shoulders', 'Arial Narrow', sans-serif; font-weight: 900; line-height: 0.86; white-space: nowrap; letter-spacing: 0; padding: 0.13em 0 0.17em; }
+.paper[data-template='poster'] .x-sub { margin-top: 8px; font-weight: 500; }
+
+/* two columns of facts */
+.paper[data-template='poster'] .x-facts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0 30px; padding-top: 14px; }
+.paper[data-template='poster'] .x-fact { margin-bottom: 14px; }
+.paper[data-template='poster'] .x-fact h2 { font-family: 'Big Shoulders', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 22px; line-height: 24px; margin-bottom: 2px; }
+.paper[data-template='poster'] .x-fact dl > div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #8a8a8a; padding: 1px 0; }
+.paper[data-template='poster'] .x-fact dd { font-weight: 700; text-align: right; }
+.paper[data-template='poster'] .x-iban { white-space: nowrap; }
+.paper[data-template='poster'] .x-letter { padding: 0 0 10px; max-width: 690px; }
+.paper[data-template='poster'] .x-letter p { margin-bottom: 4px; }
+.paper[data-template='poster'] .x-aging { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 6px 0; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+.paper[data-template='poster'] .x-aging dt { color: #3a3a3a; }
+.paper[data-template='poster'] .x-aging dd { font-weight: 700; }
+
+/* compact table */
+.paper[data-template='poster'] .x-tbl { width: 100%; }
+.paper[data-template='poster'] .x-tbl th { padding: 3px 0; border-bottom: 3px solid #000; font-family: 'Big Shoulders', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 17px; line-height: 20px; vertical-align: bottom; }
+.paper[data-template='poster'] .x-tbl td { padding: 3px 0 3px; border-bottom: 1px solid #8a8a8a; vertical-align: top; }
+.paper[data-template='poster'] .x-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.paper[data-template='poster'] .x-tbl .nm { font-weight: 700; }
+.paper[data-template='poster'] .x-tbl .ds { color: #3a3a3a; margin-left: 6px; }
+.paper[data-template='poster'] .x-tbl .carry td { font-weight: 500; color: #3a3a3a; }
+.paper[data-template='poster'] .x-tbl :is(th, td).k-n { width: 24%; }
+.paper[data-template='poster'] .x-tbl :is(th, td).k-issued,
+.paper[data-template='poster'] .x-tbl :is(th, td).k-due { width: 15%; }
+
+/* sums, the total stays bold */
+.paper[data-template='poster'] .x-end { display: flex; justify-content: space-between; gap: 30px; margin-top: 10px; }
+.paper[data-template='poster'] .x-sums { flex: none; width: 340px; margin: 0 0 0 auto; }
+.paper[data-template='poster'] .x-sum { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border-bottom: 1px solid #8a8a8a; }
+.paper[data-template='poster'] .x-sum dt small { display: block; color: #3a3a3a; font-size: 11.5px; line-height: 15px; }
+.paper[data-template='poster'] .x-sum dd { text-align: right; white-space: nowrap; }
+.paper[data-template='poster'] .x-sum[data-k='total'],
+.paper[data-template='poster'] .x-sum[data-k='balance'] { font-family: 'Big Shoulders', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 34px; border-bottom: 4px solid #000; border-top: 4px solid #000; }
+.paper[data-template='poster'] .x-sum[data-k='total'] { margin-top: 4px; }
+.paper[data-template='poster'] .x-sum[data-k='balance'] { border-top: 0; }
+
+.paper[data-template='poster'] .x-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 10px; }
+.paper[data-template='poster'] .x-sign i { display: block; height: 52px; border-bottom: 1px solid #000; margin-bottom: 4px; }
+.paper[data-template='poster'] .x-note { padding-top: 3px; }
+.paper[data-template='poster'] .x-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 14px; font-weight: 500; }

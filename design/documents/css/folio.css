@@ -1,0 +1,80 @@
+/* Folio: a book page. Text block 125 mm (472 px) with the inner margin wider than the outer one. */
+@font-face { font-family: 'EB Garamond'; src: url('/shared/fonts/eb-garamond.woff2') format('woff2'); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'EB Garamond'; src: url('/shared/fonts/eb-garamond-italic.woff2') format('woff2'); font-weight: 400 800; font-style: italic; font-display: swap; }
+
+.paper[data-template='folio'] { --ink: #17120f; --soft: #4a433d; --red: #8a1c1c; font-family: 'EB Garamond', Garamond, serif; font-size: 15px; line-height: 1.42; color: var(--ink); font-variant-numeric: oldstyle-nums proportional-nums; font-feature-settings: 'kern', 'liga', 'onum'; }
+.paper[data-template='folio'] p { margin: 0; }
+.paper[data-template='folio'] .f-sheet { width: 472px; margin: 0 0 0 158px; padding: 62px 0 64px; display: flex; flex-direction: column; }
+.paper[data-template='folio'][data-size='letter'] .f-sheet { margin-left: 168px; padding-top: 52px; padding-bottom: 50px; }
+.paper[data-template='folio'] .f-body { display: block; }
+
+.paper[data-template='folio'] .f-run { display: flex; justify-content: space-between; font-style: italic; font-size: 12.5px; color: var(--soft); margin-bottom: 44px; }
+.paper[data-template='folio'] .f-run span:nth-child(2) { flex: 1; text-align: center; }
+.paper[data-template='folio'] .f-run span:first-child, .paper[data-template='folio'] .f-run span:last-child { flex: 0 0 120px; }
+.paper[data-template='folio'] .f-run span:last-child { text-align: right; }
+
+.paper[data-template='folio'] .f-open { text-align: center; margin-bottom: 28px; }
+.paper[data-template='folio'] .f-open h1 + .f-by { margin-top: 16px; }
+.paper[data-template='folio'] .f-open h1 { margin: 0; font-size: 36px; font-weight: 400; line-height: 1.1; letter-spacing: 0.01em; font-variant-caps: normal; }
+.paper[data-template='folio'] .f-no { font-style: italic; font-size: 18px; margin: 4px 0 18px; font-variant-numeric: oldstyle-nums; }
+.paper[data-template='folio'] .f-by { font-size: 13px; line-height: 1.4; color: var(--soft); }
+.paper[data-template='folio'] .f-by b { font-weight: 500; color: var(--ink); font-size: 14.5px; }
+.paper[data-template='folio'] .f-fn { font-size: 0.62em; line-height: 0; vertical-align: 0.62em; color: var(--red); font-weight: 600; margin-left: 1px; font-variant-numeric: lining-nums; }
+
+.paper[data-template='folio'] .f-to { margin: 0 0 18px 36px; }
+.paper[data-template='folio'] .f-lab { font-style: italic; color: var(--soft); font-size: 13px; }
+.paper[data-template='folio'] .f-to b { font-weight: 500; }
+.paper[data-template='folio'] .f-ref { font-size: 13px; color: var(--soft); }
+.paper[data-template='folio'] .f-dates { margin: 0 0 22px; text-align: center; font-style: italic; }
+.paper[data-template='folio'] .f-dates .f-d { font-style: normal; }
+.paper[data-template='folio'] .f-prose { margin: 0 0 20px; text-align: justify; hyphens: auto; }
+.paper[data-template='folio'] .f-prose p + p { text-indent: 1.4em; }
+.paper[data-template='folio'] .f-prose .f-bye { text-indent: 0; margin-top: 10px; }
+.paper[data-template='folio'] .f-text { margin-top: 20px; text-align: justify; hyphens: auto; }
+
+.paper[data-template='folio'] .f-aging { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 0 0 22px; padding: 6px 0; border-top: 0.75px solid var(--ink); border-bottom: 0.75px solid var(--ink); }
+.paper[data-template='folio'] .f-aging div { padding: 0 6px; }
+.paper[data-template='folio'] .f-aging div:first-child { padding-left: 0; }
+.paper[data-template='folio'] .f-aging dt { font-style: italic; font-size: 12.5px; color: var(--soft); }
+.paper[data-template='folio'] .f-aging dd { margin: 0; font-size: 13px; font-variant-numeric: lining-nums tabular-nums; }
+
+.paper[data-template='folio'] .f-tbl { width: 100%; table-layout: fixed; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: 'kern', 'lnum', 'tnum'; font-size: 13.5px; }
+.paper[data-template='folio'] .f-tbl :is(th, td) { padding: 6px 0 6px 10px; vertical-align: top; line-height: 1.3; }
+.paper[data-template='folio'] .f-tbl :is(th, td):first-child { padding-left: 0; }
+.paper[data-template='folio'] .f-tbl th { font-weight: 400; font-style: italic; font-size: 13px; color: var(--soft); border-top: 0.75px solid var(--ink); border-bottom: 0.75px solid var(--ink); padding-top: 4px; padding-bottom: 4px; vertical-align: bottom; }
+.paper[data-template='folio'] .f-tbl td { border-bottom: 0.5px solid #c9c1b6; }
+.paper[data-template='folio'] .f-tbl tbody tr:last-child td { border-bottom: 0.75px solid var(--ink); }
+.paper[data-template='folio'] .f-tbl .num { text-align: right; white-space: nowrap; }
+.paper[data-template='folio'] .f-tbl .k-qty { width: 46px; }
+.paper[data-template='folio'] .f-tbl .k-price { width: 84px; }
+.paper[data-template='folio'] .f-tbl .k-net, .paper[data-template='folio'] .f-tbl .k-amt { width: 92px; }
+.paper[data-template='folio'] .f-tbl .k-n { width: 76px; }
+.paper[data-template='folio'] .f-tbl .k-issued, .paper[data-template='folio'] .f-tbl .k-due { width: 76px; }
+.paper[data-template='folio'] .f-tbl .k-days { width: 54px; }
+.paper[data-template='folio'] .f-tbl .nm { display: block; font-size: 14px; font-weight: 500; font-variant-numeric: oldstyle-nums proportional-nums; font-feature-settings: 'kern', 'onum'; }
+.paper[data-template='folio'] .f-tbl .ds { display: block; font-style: italic; font-size: 13px; color: var(--soft); font-variant-numeric: oldstyle-nums; font-feature-settings: 'kern', 'onum'; }
+.paper[data-template='folio'] .f-tbl .carry td { font-style: italic; color: var(--soft); border-bottom: 0.5px solid #c9c1b6; }
+.paper[data-template='folio'] .f-tbl .carry td.num { font-style: normal; color: var(--ink); }
+.paper[data-template='folio'] .f-tbl .carry td:first-child { text-align: right; padding-right: 0; }
+
+.paper[data-template='folio'] .f-sums { margin: 12px 0 0 150px; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: 'kern', 'lnum', 'tnum'; }
+.paper[data-template='folio'] .f-sum { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 3px 0; font-size: 14px; }
+.paper[data-template='folio'] .f-sum dt { font-style: italic; }
+.paper[data-template='folio'] .f-sum dt small { display: block; font-size: 12px; color: var(--soft); }
+.paper[data-template='folio'] .f-sum dd { margin: 0; white-space: nowrap; }
+.paper[data-template='folio'] .f-sum.f-total { padding-top: 6px; border-top: 0.75px solid var(--ink); }
+.paper[data-template='folio'] .f-sum.f-final { font-size: 18px; font-weight: 500; padding-top: 7px; padding-bottom: 5px; border-top: 0.75px solid var(--ink); border-bottom: 3px double var(--ink); margin-top: 5px; }
+.paper[data-template='folio'] .f-sum.f-final.f-total { margin-top: 0; }
+.paper[data-template='folio'] .f-sum.f-final dt { font-style: normal; font-variant-numeric: oldstyle-nums; font-feature-settings: 'onum'; }
+
+.paper[data-template='folio'] .f-sign { margin-top: 28px; }
+.paper[data-template='folio'] .f-sign > p { font-style: italic; color: var(--soft); font-size: 13px; }
+.paper[data-template='folio'] .f-sign div { display: flex; gap: 28px; margin-top: 34px; }
+.paper[data-template='folio'] .f-sign span { flex: 1; border-top: 0.75px solid var(--ink); padding-top: 3px; font-style: italic; font-size: 13px; color: var(--soft); }
+.paper[data-template='folio'] .f-sign span:first-child { flex: 2; }
+
+.paper[data-template='folio'] .f-notes { margin-top: auto; padding-top: 12px; position: relative; font-size: 12px; line-height: 1.38; color: var(--soft); }
+.paper[data-template='folio'] .f-notes::before { content: ''; display: block; width: 76px; border-top: 0.75px solid var(--ink); margin-bottom: 7px; }
+.paper[data-template='folio'] .f-notes p { padding-left: 14px; text-indent: -14px; margin-bottom: 2px; }
+.paper[data-template='folio'] .f-notes sup { color: var(--red); font-weight: 600; font-size: 0.7em; line-height: 0; vertical-align: 0.5em; display: inline-block; width: 14px; text-indent: 0; font-variant-numeric: lining-nums; }
+.paper[data-template='folio'] .f-nb { white-space: nowrap; font-variant-numeric: lining-nums; font-feature-settings: 'lnum'; }

@@ -1,0 +1,62 @@
+/* Spine: the title turned up the left edge in Archivo, widest cut for short titles. Vermilion title, black text. */
+@font-face { font-family: 'Archivo'; src: url('/shared/fonts/archivo.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+.paper[data-template='spine'] { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-size: 12.5px; line-height: 18px; color: #111; font-variant-numeric: tabular-nums; }
+.paper[data-template='spine'] .sp-sheet { display: flex; width: 100%; }
+.paper[data-template='spine'] :is(p, dl, dd, h2) { margin: 0; }
+
+/* the spine */
+.paper[data-template='spine'] .sp-spine { flex: none; width: 150px; padding: 28px 0 28px 14px; display: flex; align-items: flex-end; gap: 6px; border-right: 1px solid #111; }
+.paper[data-template='spine'] .sp-title { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 900; line-height: 0.9; color: #c0300f; white-space: nowrap; letter-spacing: -0.01em; }
+.paper[data-template='spine'] .sp-no { writing-mode: vertical-rl; transform: rotate(180deg); font-stretch: 62%; font-weight: 700; font-size: 24px; line-height: 1; color: #111; white-space: nowrap; }
+
+/* the sheet to the right */
+.paper[data-template='spine'] .sp-main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 30px 38px 30px 28px; }
+.paper[data-template='spine'] .sp-top { display: flex; align-items: center; gap: 10px; font-stretch: 100%; font-size: 15px; line-height: 20px; }
+.paper[data-template='spine'] .sp-logo { display: block; width: 26px; }
+.paper[data-template='spine'] .sp-run { justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #111; margin-bottom: 14px; font-size: 13px; }
+
+.paper[data-template='spine'] .sp-hero { margin-top: 26px; padding: 14px 0 16px; border-top: 4px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='spine'] .sp-label { font-stretch: 75%; font-weight: 600; font-size: 17px; line-height: 20px; }
+.paper[data-template='spine'] .sp-amount { font-stretch: 112%; font-weight: 800; font-size: 44px; line-height: 54px; white-space: nowrap; letter-spacing: -0.01em; }
+.paper[data-template='spine'] .sp-by { margin-top: 2px; font-stretch: 100%; font-size: 17px; line-height: 24px; }
+.paper[data-template='spine'] .sp-by b { font-weight: 800; font-size: 20px; }
+.paper[data-template='spine'] .sp-sub { margin-top: 4px; font-weight: 500; }
+
+.paper[data-template='spine'] .sp-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding-top: 14px; }
+.paper[data-template='spine'] h2 { font-stretch: 75%; font-weight: 700; font-size: 14px; line-height: 18px; margin-bottom: 2px; }
+.paper[data-template='spine'] .sp-dates { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 12px 0 0; padding: 7px 0; border-top: 1px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='spine'] .sp-dates dt { font-stretch: 75%; color: #333; }
+.paper[data-template='spine'] .sp-dates dd { font-weight: 700; }
+.paper[data-template='spine'] .sp-credit { padding-top: 6px; }
+.paper[data-template='spine'] .sp-letter { padding: 12px 0 0; }
+.paper[data-template='spine'] .sp-letter p { margin-bottom: 4px; }
+.paper[data-template='spine'] .sp-aging { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 0; padding: 6px 0; border-top: 1px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='spine'] .sp-aging dt { font-stretch: 75%; color: #333; }
+.paper[data-template='spine'] .sp-aging dd { font-weight: 700; }
+
+.paper[data-template='spine'] .sp-lines { margin-top: 14px; }
+.paper[data-template='spine'] .sp-tbl { width: 100%; }
+.paper[data-template='spine'] .sp-tbl th { padding: 3px 0; border-bottom: 2px solid #111; font-stretch: 75%; font-weight: 700; font-size: 13px; vertical-align: bottom; }
+.paper[data-template='spine'] .sp-tbl td { padding: 4px 0; border-bottom: 1px solid #b4b4b4; vertical-align: top; }
+.paper[data-template='spine'] .sp-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.paper[data-template='spine'] .sp-tbl .nm { font-weight: 700; }
+.paper[data-template='spine'] .sp-tbl .ds { display: block; color: #444; font-stretch: 85%; }
+.paper[data-template='spine'] .sp-tbl .carry td { font-weight: 500; color: #333; }
+.paper[data-template='spine'] .sp-tbl :is(th, td).k-n { width: 22%; }
+.paper[data-template='spine'] .sp-tbl :is(th, td).k-issued,
+.paper[data-template='spine'] .sp-tbl :is(th, td).k-due { width: 17%; }
+
+.paper[data-template='spine'] .sp-end { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+.paper[data-template='spine'] .sp-sums { width: 100%; }
+.paper[data-template='spine'] .sp-sum { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; border-bottom: 1px solid #b4b4b4; }
+.paper[data-template='spine'] .sp-sum dt small { display: block; color: #444; font-size: 11px; line-height: 14px; }
+.paper[data-template='spine'] .sp-sum dd { text-align: right; white-space: nowrap; }
+.paper[data-template='spine'] .sp-sum[data-k='total'],
+.paper[data-template='spine'] .sp-sum[data-k='balance'] { font-stretch: 112%; font-weight: 800; font-size: 18px; line-height: 28px; border-bottom: 3px solid #111; }
+.paper[data-template='spine'] .sp-sum[data-k='total'] { border-top: 3px solid #111; margin-top: 3px; }
+.paper[data-template='spine'] .sp-bank { margin-bottom: 8px; }
+.paper[data-template='spine'] .sp-iban { font-stretch: 100%; font-weight: 800; font-size: 17px; line-height: 24px; white-space: nowrap; }
+.paper[data-template='spine'] .sp-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 12px; }
+.paper[data-template='spine'] .sp-sign i { display: block; height: 46px; border-bottom: 1px solid #111; margin-bottom: 4px; }
+.paper[data-template='spine'] .sp-foot { margin-top: auto; padding-top: 12px; text-align: right; color: #333; }

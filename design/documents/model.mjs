@@ -21,6 +21,14 @@ const FORM = {
   de: json('i18n/de/form.json').fields,
 };
 
+const ITEMS = {
+  en: json('i18n/en/items.json').units,
+  de: json('i18n/de/items.json').units,
+};
+/** The sample data has the English name of a unit; the paper shows it in its own language. */
+const unitName = (name, lang) =>
+  ITEMS[lang][Object.keys(ITEMS.en).find(k => ITEMS.en[k] === name)] ?? name;
+
 /** Texts that the product does not have yet (reminder, statement, receipt, pages, signature). Plain and short. */
 const MORE = {
   en: {
@@ -194,8 +202,12 @@ export const model = (doc, options = {}) => {
   };
   const P = PREVIEW[lang];
   const F = FORM[lang];
-  const M = MORE[lang];
   const kind = doc.kind ?? 'invoice';
+  // A paid invoice does not ask for money again.
+  const isPaid = kind === 'invoice' && doc.balance === 0;
+  const M = isPaid
+    ? { ...MORE[lang], payTo: MORE[lang].bankDetails }
+    : MORE[lang];
   const seller = options.seller ?? BUSINESS;
   const client =
     typeof doc.client === 'string' ? clientOf(doc.client) : doc.client;
@@ -261,7 +273,7 @@ export const model = (doc, options = {}) => {
     name: esc(l.name),
     desc: esc(l.description),
     qty: String(l.qty),
-    unit: l.unit,
+    unit: unitName(l.unit, lang),
     price: money(l.price),
     net: money(l.total),
     raw: l.total,
@@ -279,7 +291,7 @@ export const model = (doc, options = {}) => {
     ];
     rows = lines.map(r => ({
       ...r,
-      lead: `${r.n}. ${nm(r)} (${r.qty})`,
+      lead: `${r.n}. ${nm(r)} <bdi>(${r.qty} × ${r.price})</bdi>`,
       amt: r.net,
       cells: [`${r.n}.`, nm(r), r.price, r.qty, r.net],
     }));
@@ -376,6 +388,7 @@ export const model = (doc, options = {}) => {
   }
 
   /* ----- the parties ----- */
+  const paysHere = /^(invoice|reminder|statement)$/.test(kind);
   const bank = seller.iban
     ? { iban: seller.iban, bic: seller.bic, account: seller.name }
     : null;
@@ -386,7 +399,9 @@ export const model = (doc, options = {}) => {
     email: esc(seller.email),
     phone: esc(seller.phone),
     website: esc(seller.website),
+    // As in the product, only a document that asks for money shows the bank line.
     bank:
+      paysHere &&
       bank &&
       labelled(
         t('preview:einvoice:bank'),
@@ -397,8 +412,8 @@ export const model = (doc, options = {}) => {
     vatId: seller.vatId && labelled(t('preview:tax:vatId'), seller.vatId),
     ibanOnly: bank?.iban,
     bicOnly: bank?.bic,
-    zipCity: `${seller.zip} ${seller.city}`,
-    street: seller.street,
+    zipCity: esc(`${seller.zip} ${seller.city}`),
+    street: esc(seller.street),
   };
   const B = {
     company: esc(client.company),
@@ -406,12 +421,15 @@ export const model = (doc, options = {}) => {
     address: addressOf(client).map(esc),
     email: esc(client.email),
     phone: esc(client.phone),
-    zipCity: `${client.zip} ${client.city}`,
-    street: client.street,
+    zipCity: esc(`${client.zip} ${client.city}`),
+    street: esc(client.street),
     buyerRef:
       client.buyerReference &&
-      labelled(t('preview:einvoice:buyerReference'), client.buyerReference),
-    buyerRefValue: client.buyerReference,
+      labelled(
+        t('preview:einvoice:buyerReference'),
+        `<span class="nb">${esc(client.buyerReference)}</span>`
+      ),
+    buyerRefValue: client.buyerReference && esc(client.buyerReference),
     vatId:
       client.vatId && labelled(t('preview:tax:recipientTaxId'), client.vatId),
     vatIdValue: client.vatId,
@@ -458,6 +476,12 @@ export const model = (doc, options = {}) => {
       logo: options.logo,
       size: options.size === 'letter' ? 'letter' : 'a4',
     },
+    // The product prints a note only for its own payment terms, not for a custom due date.
+    termNote:
+      kind === 'invoice'
+        ? (F.dueDate.paymentTerms[`net${doc.term}`]?.description ?? '')
+        : '',
+    creditedOn: date(doc.credits && invoiceOf(doc.credits)?.issued),
     termText: doc.term ? fill(M.termText, { n: doc.term }) : '',
     total: doc.total == null ? '' : money(doc.total),
     totalRaw: doc.total,

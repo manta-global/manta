@@ -36,6 +36,7 @@
     "format:check": "oxfmt --check \"**/*.{js,jsx,mjs}\"",
     "design": "node design/lab/serve.mjs",
     "design:check": "node design/lab/check.mjs",
+    "design:lengths": "node design/lab/lengths.mjs",
     "design:thumbs": "node design/lab/thumbs.mjs",
     "design:product": "node design/lab/product.mjs",
     "prepare": "husky"

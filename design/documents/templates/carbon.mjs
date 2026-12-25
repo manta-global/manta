@@ -1,5 +1,5 @@
 // Carbon: a printed form pad. Ruled boxes, a tinted copy line, the number in red like the serial of a form.
-import { grid, isDoc, lineOf, pageOf } from './common.mjs';
+import { grid, hasBank, isDoc, lineOf, pageOf } from './common.mjs';
 
 const WIDTH = {
   n: '44px',
@@ -75,10 +75,9 @@ const bottom = (m, pg) => {
         `<div class="c-sum" data-k="${x.k}"><span>${x.label}${x.note ? `<small>${x.note}</small>` : ''}</span><b class="c-mono">${x.neg ? '−' : ''}${x.value}</b></div>`
     )
     .join('');
-  const pay =
-    m.kind === 'estimate'
-      ? ''
-      : `<span class="c-lab">${m.M.payTo}</span><p class="c-mono">${s.ibanOnly}<br>${s.bicOnly}</p>${m.number || m.invoice ? `<p>${m.M.reference}: ${m.number || m.invoice.number}</p>` : ''}`;
+  const pay = !hasBank(m)
+    ? ''
+    : `<span class="c-lab">${m.M.payTo}</span><p class="c-mono">${s.ibanOnly}<br>${s.bicOnly}</p>${m.number || m.invoice ? `<p>${m.M.reference}: ${m.number || m.invoice.number}</p>` : ''}`;
   const notes = `<div class="c-box c-notes">${m.note ? `<span class="c-lab">${m.t('preview:common:notice')}</span><p>${m.note}</p>` : ''}${pay}</div>`;
   const sign =
     m.kind === 'estimate'
@@ -95,7 +94,8 @@ const foot = m =>
   `<div class="c-foot"><span>${[m.seller.company, m.seller.taxId, m.seller.vatId].filter(Boolean).join(' · ')}</span></div>`;
 
 export default {
-  caps: { solo: 10, first: 12, mid: 22, last: 14 },
+  caps: { solo: 10, first: 12, mid: 19, last: 14 },
+  capsLetter: { solo: 9, first: 12, mid: 17, last: 14 },
   sheet: (m, pg) => {
     const keys = isDoc(m) ? KEYS.invoice : KEYS[m.kind];
     const { cols, html } = grid(m, pg, { keys, cls: 'c-tbl' });

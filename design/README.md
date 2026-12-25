@@ -9,7 +9,7 @@ npm run design        # http://127.0.0.1:8097/lab/
 | Folder | What is in it |
 |---|---|
 | `looks/` | The whole product in 4 looks: Current, Carbon, Pelagic and Counter. Each look has the same 133 pages: app, planned features, website, email, social images, brand sheets, installers and stores |
-| `documents/` | The printed documents in 6 templates: Minimal and Business (built), and 4 new ones. Each template has the same 11 documents |
+| `documents/` | The invoices in 50 templates: Minimal and Business (built), and 48 new ones in five families (`doc-clear`, `doc-figures`, `doc-bold`, `doc-classic`, `doc-form`). Each template has the same 11 documents: invoices, estimate, credit note, reminder, statement and receipt |
 | `shared/` | The sample data, the parts (buttons, fields, tables, menus) and the fonts that every design uses |
 | `lab/` | The tool only |
 | `archive/` | Saved versions of designs. `lab/version.mjs` makes this folder when you save the first one |
@@ -23,7 +23,7 @@ Read next:
 
 ## Use the lab
 
-The start page shows all designs. Open one to see all its pages on a board, then click a page. The dropdowns at the top change the page, the screen width (390 to 1920 px), light or dark, and the window (macOS, Windows, Linux). Links in a page work, so you can click through the app. **Compare** puts designs side by side.
+The start page has one tab for the looks of the product and one tab for the invoices, and a tab for your shortlist (the stars). Open a design to see all its pages on a board, then click a page. The dropdowns at the top change the page, the screen width (390 to 1920 px), light or dark, and the window (macOS, Windows, Linux). Links in a page work, so you can click through the app. **Compare** puts looks or invoices side by side.
 
 Restart the lab after you change an `.mjs` file. A change in a CSS file only needs a reload.
 
@@ -50,14 +50,15 @@ This saves every page as plain HTML in `archive/<collection>/<design>/v1`, then 
 - **A page:** add it to a group in `looks/pages/<group>.mjs`. It appears in all looks. Styles that only this group needs go in `looks/css/`.
 - **A group of pages:** add a file in `looks/pages/`. The lab finds it when it starts.
 - **A look:** add a row in `looks/looks.mjs`, a stylesheet in `looks/skins/`, and its idea in `looks/directions/`.
-- **A document template:** add a row in `documents/collection.mjs` and a file in `documents/templates/`.
+- **An invoice template:** add a file in `documents/templates/`, a stylesheet with the same name in `documents/css/`, and a row in `documents/items.mjs`. The `caps` in the file say how many lines fit on a sheet: `solo` (one sheet with the totals), `first`, `mid` and `last` (the sheet with the totals). `capsLetter` is the same for US Letter. The paper cuts off what does not fit, so measure them with `npm run design:lengths -- <template>`. Parts that several templates share are in `templates/common.mjs`; `headline(m)` there says what amount and date the reader needs first.
 - **A new kind of design:** make a folder with a `collection.mjs`. `documents/collection.mjs` is a short example of the fields.
 
 ## Check and take pictures
 
 | Command | What it does |
 |---|---|
-| `npm run design:check` | Opens every page at several widths, light and dark. Reports failed requests, script errors, outside requests, sideways scroll and text under the WCAG AA contrast. Add names to check less: `npm run design:check -- carbon:mail` |
+| `npm run design:check` | Opens every page at several widths, light and dark. Reports failed requests, script errors, outside requests, sideways scroll and text under the WCAG AA contrast. On an invoice it also reports text that the paper cuts off or that covers other text. Add names to check less: `npm run design:check -- carbon:mail` |
+| `npm run design:lengths` | Prints invoices of 1 to 45 lines (A4 and US Letter, English and German, with and without a discount and a part payment). Reports text that the paper cuts off or that covers other text, and the largest safe `caps`. Add names to check less: `npm run design:lengths -- grid,slip` |
 | `npm run design:thumbs` | Makes the pictures on the start page again. Needs `cwebp` |
 | `npm run design:product` | Takes a picture of each screen of the real app with the sample data, in `/tmp/manta-product`. Run `npm run build` first. It uses a temporary profile, never your own data |
 | `node design/lab/shot.mjs pelagic dashboard,invoices@dark 1440,390` | Takes pictures of design pages, in `/tmp/lab-shots` |

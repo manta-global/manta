@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-12-25T02:16:05.379Z",
         "reason": "Claude: shipped invoice template font, in the template before this change; the user chose to keep the current look"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "files": [
+          "design/documents/css/slip.css"
+        ],
+        "createdAt": "2026-12-25T02:47:26.896Z",
+        "reason": "Claude: chosen on purpose, a plain face for a payment form; each of the 20 invoice templates has its own face"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "design/documents/css/route.css"
+        ],
+        "createdAt": "2026-12-25T02:47:26.919Z",
+        "reason": "Claude: false positive, the borders draw a CSS triangle (arrow) with border-radius 0"
       }
     ]
   }

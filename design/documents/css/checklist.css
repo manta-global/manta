@@ -1,0 +1,76 @@
+/* Checklist: Lexend, black ink, leaf green squares. A square in front of every line, never ticked. */
+@font-face { font-family: 'Lexend'; src: url('/shared/fonts/lexend.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.paper[data-template='checklist'] { font-family: 'Lexend', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; line-height: 18px; color: #111; font-variant-numeric: tabular-nums; --k-leaf: #2c7a31; }
+.paper[data-template='checklist'] .k-sheet { display: flex; flex-direction: column; width: 100%; padding: 34px 36px 30px; }
+.paper[data-template='checklist'] :is(p, dl, dd, h1, h2) { margin: 0; }
+
+.paper[data-template='checklist'] .k-top { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 12px; border-bottom: 4px solid #111; }
+.paper[data-template='checklist'] .k-top h1 { font-size: 30px; line-height: 38px; font-weight: 700; letter-spacing: -0.01em; }
+.paper[data-template='checklist'] .k-top h1 span { font-weight: 400; }
+.paper[data-template='checklist'] .k-top p { max-width: 240px; text-align: right; font-weight: 500; color: var(--k-leaf); }
+.paper[data-template='checklist'] .k-run { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 4px solid #111; margin-bottom: 6px; }
+.paper[data-template='checklist'] .k-run h1 { font-size: 22px; line-height: 30px; font-weight: 700; }
+.paper[data-template='checklist'] .k-run p { font-weight: 500; }
+
+.paper[data-template='checklist'] .k-body { display: grid; grid-template-columns: 218px 1fr; gap: 0 28px; margin-top: 18px; }
+.paper[data-template='checklist'] .k-side { min-width: 0; }
+.paper[data-template='checklist'] .k-side section { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #111; }
+.paper[data-template='checklist'] .k-side section:last-child { border-bottom: 0; }
+.paper[data-template='checklist'] .k-side h2 { margin: 0 0 3px; font-size: 12.5px; line-height: 18px; font-weight: 700; color: var(--k-leaf); }
+.paper[data-template='checklist'] .k-name { display: flex; align-items: center; gap: 8px; font-size: 13.5px; line-height: 20px; font-weight: 600; }
+.paper[data-template='checklist'] .k-logo { display: block; flex: none; width: 20px; }
+.paper[data-template='checklist'] .k-side p { overflow-wrap: anywhere; }
+.paper[data-template='checklist'] .k-side dl > div { display: flex; justify-content: space-between; gap: 10px; }
+.paper[data-template='checklist'] .k-side dt { color: #333; }
+.paper[data-template='checklist'] .k-side dd { font-weight: 600; text-align: right; }
+.paper[data-template='checklist'] .k-iban { font-size: 12.5px; line-height: 20px; font-weight: 700; white-space: nowrap; overflow-wrap: normal; }
+
+/* the amount */
+.paper[data-template='checklist'] .k-main { min-width: 0; }
+.paper[data-template='checklist'] .k-band { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #111; }
+.paper[data-template='checklist'] .k-lab { font-size: 12.5px; line-height: 18px; font-weight: 600; }
+.paper[data-template='checklist'] .k-amount { font-weight: 700; line-height: 42px; white-space: nowrap; letter-spacing: -0.015em; }
+.paper[data-template='checklist'] .k-sub { font-size: 11.5px; line-height: 16px; color: #333; }
+.paper[data-template='checklist'] .k-by { text-align: right; }
+.paper[data-template='checklist'] .k-date { font-size: 18px; line-height: 42px; font-weight: 700; white-space: nowrap; }
+.paper[data-template='checklist'] .k-letter { margin-top: 12px; }
+.paper[data-template='checklist'] .k-letter p { margin-bottom: 4px; }
+.paper[data-template='checklist'] .k-aging { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-top: 12px; padding: 6px 0; border-top: 1px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='checklist'] .k-aging dt { color: #333; font-size: 11px; line-height: 15px; }
+.paper[data-template='checklist'] .k-aging dd { font-weight: 700; }
+
+/* the list: one square in front of the first cell of each line */
+.paper[data-template='checklist'] .k-lines { margin-top: 14px; }
+.paper[data-template='checklist'] .k-tbl { width: 100%; }
+.paper[data-template='checklist'] .k-tbl th { padding: 4px 0; border-bottom: 3px solid #111; font-weight: 600; vertical-align: bottom; }
+.paper[data-template='checklist'] .k-tbl td { padding: 9px 0; border-bottom: 1px solid #b4b4b4; vertical-align: middle; }
+.paper[data-template='checklist'] .k-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.paper[data-template='checklist'] .k-tbl :is(th, td):first-child { padding-left: 36px; position: relative; }
+.paper[data-template='checklist'] .k-tbl tbody tr:not(.carry) td:first-child::before { content: ''; position: absolute; left: 0; top: 50%; width: 22px; height: 22px; margin-top: -11px; border: 2.5px solid var(--k-leaf); background: #fff; }
+.paper[data-template='checklist'] .k-tbl td.k-qty { font-size: 19px; line-height: 24px; font-weight: 700; }
+.paper[data-template='checklist'] .k-tbl :is(th, td).k-qty { width: 92px; padding-right: 16px; }
+.paper[data-template='checklist'] .k-tbl :is(th, td).k-price { width: 82px; }
+.paper[data-template='checklist'] .k-tbl :is(th, td).k-net { width: 92px; }
+.paper[data-template='checklist'] .k-tbl .nm { display: block; font-weight: 600; }
+.paper[data-template='checklist'] .k-tbl .ds { display: block; color: #333; }
+.paper[data-template='checklist'] .k-tbl .carry td { padding-left: 0; font-weight: 500; color: #333; }
+.paper[data-template='checklist'] .k-tbl .carry td:first-child { padding-left: 0; }
+.paper[data-template='checklist'] .k-tbl td.k-n { font-weight: 600; white-space: nowrap; }
+
+/* sums and the check line */
+.paper[data-template='checklist'] .k-sums { margin: 12px 0 0 auto; width: 100%; }
+.paper[data-template='checklist'] .k-sum { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; border-bottom: 1px solid #b4b4b4; }
+.paper[data-template='checklist'] .k-sum dt small { display: block; color: #333; font-size: 11px; line-height: 15px; }
+.paper[data-template='checklist'] .k-sum dd { text-align: right; white-space: nowrap; font-weight: 500; }
+.paper[data-template='checklist'] .k-sum:is([data-k='total'], [data-k='balance']) { font-size: 16px; line-height: 26px; font-weight: 700; border-bottom: 4px solid #111; }
+.paper[data-template='checklist'] .k-sum:is([data-k='total'], [data-k='balance']) dd { font-weight: 700; }
+.paper[data-template='checklist'] .k-sum[data-k='total'] { border-top: 4px solid #111; margin-top: 4px; }
+.paper[data-template='checklist'] .k-sum[data-k='balance'] { border-top: 0; }
+.paper[data-template='checklist'] .k-note { margin-top: 12px; }
+.paper[data-template='checklist'] .k-check { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-top: 14px; }
+.paper[data-template='checklist'] .k-check i { display: block; height: 40px; border-bottom: 1px solid #111; margin-bottom: 4px; }
+.paper[data-template='checklist'] .k-check span { font-weight: 500; }
+
+.paper[data-template='checklist'][data-kind='receipt'] .k-tbl tbody td:first-child::before { display: none; }
+.paper[data-template='checklist'][data-kind='receipt'] .k-tbl :is(th, td):first-child { padding-left: 0; }

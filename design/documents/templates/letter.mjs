@@ -1,7 +1,7 @@
 // Letter: a quiet business letter. The address sits in the window of a DIN 5008 (form B) envelope. Black on white, no colour.
 // Positions are in mm from the top left of the sheet: address field 45 mm from the top and 20 mm from the left (85 x 45 mm),
 // information block at 125 mm, subject at 98.5 mm, fold marks at 105 and 210 mm, hole mark at 148.5 mm.
-import { grid, isDoc, lineOf, pageOf } from './common.mjs';
+import { grid, hasBank, isDoc, lineOf, pageOf, settled } from './common.mjs';
 
 const KEYS = ['n', 'item', 'qty', 'price', 'net'];
 const TEXT = {
@@ -9,11 +9,13 @@ const TEXT = {
     hello: n => `Dear ${n},`,
     bye: 'Kind regards,',
     invoice: m =>
-      `Thank you for your order. Our invoice for the work follows. Please pay by ${m.date(m.doc.due)}, with the invoice number as the payment reference.`,
+      `Thank you for your order. Our invoice for the work follows. Please pay by ${m.date(m.doc.due)} (${m.termText}), with the invoice number as the payment reference.`,
+    paid: m =>
+      `Thank you for your order. Our invoice for the work follows. The payment term was ${m.termText}. We received your payment on ${m.date(m.doc.payments.at(-1).date)}, so nothing is left to pay.`,
     estimate: m =>
       `Thank you for your request. Our estimate follows. It is valid until ${m.date(m.doc.due)}. To accept it, sign below and send it back.`,
     creditNote: m =>
-      `We have credited the items below. The credit note belongs to invoice ${m.doc.credits}.`,
+      `We have credited the items below. The credit note belongs to invoice ${m.doc.credits} of ${m.creditedOn}.`,
     receipt: m =>
       `We confirm that we received ${m.money(m.payment.amount)} on ${m.date(m.payment.date)} for invoice ${m.invoice.number}.`,
     accepted: 'Accepted. Place, date and signature',
@@ -22,11 +24,13 @@ const TEXT = {
     hello: n => `Guten Tag ${n},`,
     bye: 'Mit freundlichen Grüßen',
     invoice: m =>
-      `vielen Dank für Ihren Auftrag. Unsere Rechnung für die Arbeiten folgt. Bitte zahlen Sie bis zum ${m.date(m.doc.due)} und geben Sie die Rechnungsnummer als Verwendungszweck an.`,
+      `vielen Dank für Ihren Auftrag. Unsere Rechnung für die Arbeiten folgt. Bitte zahlen Sie bis zum ${m.date(m.doc.due)} (${m.termText}) und geben Sie die Rechnungsnummer als Verwendungszweck an.`,
+    paid: m =>
+      `vielen Dank für Ihren Auftrag. Unsere Rechnung für die Arbeiten folgt. Das Zahlungsziel war ${m.termText}. Ihre Zahlung ist am ${m.date(m.doc.payments.at(-1).date)} eingegangen, es ist nichts mehr offen.`,
     estimate: m =>
       `vielen Dank für Ihre Anfrage. Unser Angebot folgt. Es gilt bis zum ${m.date(m.doc.due)}. Zur Annahme unterschreiben Sie bitte unten und senden es zurück.`,
     creditNote: m =>
-      `wir haben die folgenden Positionen gutgeschrieben. Die Gutschrift gehört zur Rechnung ${m.doc.credits}.`,
+      `wir haben die folgenden Positionen gutgeschrieben. Die Gutschrift gehört zur Rechnung ${m.doc.credits} vom ${m.creditedOn}.`,
     receipt: m =>
       `wir bestätigen den Eingang von ${m.money(m.payment.amount)} am ${m.date(m.payment.date)} zur Rechnung ${m.invoice.number}.`,
     accepted: 'Angenommen. Ort, Datum und Unterschrift',
@@ -40,6 +44,8 @@ const info = (m, pg) => {
     ...(isDoc(m) ? [[m.title, m.number]] : []),
     ...m.meta.filter(x => !x.text).map(x => [x.label, x.value]),
   ];
+  if (b.vatIdValue)
+    pairs.push([m.t('preview:tax:recipientTaxId'), b.vatIdValue]);
   if (m.opt.showBuyerReference && b.buyerRefValue)
     pairs.push([m.t('preview:einvoice:buyerReference'), b.buyerRefValue]);
   return `<dl class="l-info">${pairs
@@ -65,7 +71,7 @@ const intro = m => {
       .join('');
   const name = m.buyer.person;
   const body = {
-    invoice: T.invoice,
+    invoice: settled(m) ? T.paid : T.invoice,
     estimate: T.estimate,
     creditNote: T.creditNote,
     receipt: T.receipt,
@@ -103,12 +109,12 @@ const close = (m, pg) => {
 
 const footer = m => {
   const s = m.seller;
-  return `<footer class="l-foot"><div><b>${s.company}</b><br>${s.street}<br>${s.zipCity}<br>${s.website}</div><div>${m.M.bankDetails}<br>IBAN ${s.ibanOnly}<br>BIC ${s.bicOnly}</div><div>${s.taxId ?? ''}<br>${s.vatId ?? ''}<br>${s.email}<br>${s.phone}</div></footer>`;
+  return `<footer class="l-foot"><div><b>${s.company}</b><br>${s.street}<br>${s.zipCity}<br>${s.website}</div><div>${hasBank(m) ? `${m.M.bankDetails}<br>IBAN ${s.ibanOnly}<br>BIC ${s.bicOnly}` : ''}</div><div>${s.taxId ?? ''}<br>${s.vatId ?? ''}<br>${s.email}<br>${s.phone}</div></footer>`;
 };
 
 export default {
-  caps: { solo: 6, first: 9, mid: 20, last: 14 },
-  capsLetter: { solo: 5, first: 8, mid: 18, last: 12 },
+  caps: { solo: 6, first: 9, mid: 18, last: 13 },
+  capsLetter: { solo: 4, first: 8, mid: 17, last: 12 },
   sheet: (m, pg) => {
     const { html } = grid(m, pg, {
       keys: isDoc(m) ? KEYS : undefined,

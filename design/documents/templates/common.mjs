@@ -42,3 +42,89 @@ export const metaList = m =>
       ? `<p>${x.text}</p>`
       : `<div><dt>${x.label}</dt><dd>${x.value}</dd></div>`
   );
+
+/** One of the sums by its key: subtotal, discount, tax, total, paid, balance. */
+export const S = (m, k) => m.sums.find(s => s.k === k);
+/** An invoice that is paid in full. */
+export const settled = m =>
+  m.kind === 'invoice' && Boolean(S(m, 'paid')) && m.doc.balance === 0;
+/** Only these kinds ask the client to pay, so only these show the bank details. */
+export const hasBank = m => /^(invoice|reminder|statement)$/.test(m.kind);
+/** The text of an escaped field without its entities, for measuring. */
+export const plain = html =>
+  String(html)
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+
+/** The reference a payer writes on the transfer. */
+export const refOf = m => m.number || m.invoice?.number || '';
+export const buyerRefs = m =>
+  [m.opt.showBuyerReference && m.buyer.buyerRef, m.buyer.vatId].filter(Boolean);
+
+/**
+ * What the document is about, for the first look.
+ * state: open | part | paid | estimate | credit | reminder | statement | receipt
+ */
+export const headline = m => {
+  const d = m.doc,
+    M = m.M;
+  const total = S(m, 'total'),
+    paid = S(m, 'paid'),
+    balance = S(m, 'balance');
+  const out = (state, label, amount, byLabel, by, sub = '') => ({
+    state,
+    label,
+    amount,
+    byLabel,
+    by,
+    sub,
+  });
+  if (m.kind === 'invoice') {
+    if (settled(m))
+      return out(
+        'paid',
+        total.label,
+        total.value,
+        M.paid,
+        m.date(d.payments.at(-1).date)
+      );
+    return out(
+      paid ? 'part' : 'open',
+      M.amountDue,
+      (balance ?? total).value,
+      M.payBy,
+      m.date(d.due),
+      paid ? `${total.label} ${total.value} · ${paid.label} ${paid.value}` : ''
+    );
+  }
+  if (m.kind === 'estimate')
+    return out(
+      'estimate',
+      M.estimateTotal,
+      total.value,
+      M.validFor,
+      m.date(d.due)
+    );
+  if (m.kind === 'creditNote')
+    return out('credit', total.label, total.value, M.forInvoice, d.credits);
+  if (m.kind === 'reminder')
+    return out(
+      'reminder',
+      M.openAmount,
+      total.value,
+      M.payBy,
+      m.payBy,
+      `${M.daysOver}: ${m.over}`
+    );
+  if (m.kind === 'statement')
+    return out('statement', total.label, total.value, M.asOf, m.date(d.issued));
+  return out(
+    'receipt',
+    M.received,
+    total.value,
+    M.date,
+    m.date(m.payment.date),
+    m.payment.method
+  );
+};

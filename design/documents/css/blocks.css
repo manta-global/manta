@@ -1,0 +1,62 @@
+/* Blocks: Jost, three plain colours as shapes only (red #d52b1e, blue #1c4f9c, yellow #f6c500). Text is black on white or on yellow. */
+@font-face { font-family: 'Jost'; src: url('/shared/fonts/jost.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.paper[data-template='blocks'] { font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif; font-size: 13.5px; line-height: 19px; color: #000; font-variant-numeric: tabular-nums; }
+.paper[data-template='blocks'] .b-sheet { display: flex; flex-direction: column; width: 100%; padding: 36px 40px 30px; }
+.paper[data-template='blocks'] :is(p, dl, dd, h1, h2) { margin: 0; }
+.paper[data-template='blocks'] svg { display: block; }
+
+/* the band of shapes: one above each column */
+.paper[data-template='blocks'] .b-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.paper[data-template='blocks'] .b-title { margin-top: 18px; font-size: 46px; line-height: 50px; font-weight: 600; letter-spacing: -0.01em; }
+.paper[data-template='blocks'] .b-title span { font-weight: 400; }
+.paper[data-template='blocks'] .b-run { display: flex; align-items: center; gap: 24px; padding-bottom: 14px; border-bottom: 2px solid #000; margin-bottom: 8px; }
+.paper[data-template='blocks'] .b-run .b-band { gap: 8px; display: flex; }
+.paper[data-template='blocks'] .b-run p { font-size: 22px; font-weight: 600; }
+
+/* blocks of facts */
+.paper[data-template='blocks'] .b-blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 14px; }
+.paper[data-template='blocks'] .b-block h2 { margin-bottom: 4px; font-size: 18px; line-height: 22px; font-weight: 600; }
+.paper[data-template='blocks'] .b-block b { font-weight: 600; }
+.paper[data-template='blocks'] .b-logo { display: block; width: 24px; margin: 2px 0 4px; }
+.paper[data-template='blocks'] .b-block dl > div { display: flex; justify-content: space-between; gap: 10px; padding: 1px 0; }
+.paper[data-template='blocks'] .b-block dt { color: #333; }
+.paper[data-template='blocks'] .b-block dd { font-weight: 600; text-align: right; }
+.paper[data-template='blocks'] .b-letter { margin-top: 14px; max-width: 560px; }
+.paper[data-template='blocks'] .b-letter p { margin-bottom: 5px; }
+.paper[data-template='blocks'] .b-aging { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 12px; border-top: 2px solid #000; }
+.paper[data-template='blocks'] .b-aging div { padding-top: 5px; }
+.paper[data-template='blocks'] .b-aging dt { color: #333; }
+.paper[data-template='blocks'] .b-aging dd { font-weight: 600; }
+
+/* table */
+.paper[data-template='blocks'] .b-lines { margin-top: 20px; }
+.paper[data-template='blocks'] .b-tbl { width: 100%; }
+.paper[data-template='blocks'] .b-tbl th { padding: 3px 0 5px; border-bottom: 2px solid #000; font-size: 13px; font-weight: 600; vertical-align: bottom; }
+.paper[data-template='blocks'] .b-tbl td { padding: 4px 0; border-bottom: 1px solid #b5b5b5; vertical-align: top; }
+.paper[data-template='blocks'] .b-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.paper[data-template='blocks'] .b-tbl :is(th, td).k-n { width: 1%; white-space: nowrap; color: #333; }
+.paper[data-template='blocks'] .b-tbl :is(th, td):not(.num) { padding-right: 12px; }
+.paper[data-template='blocks'] .b-tbl .nm { font-weight: 600; }
+.paper[data-template='blocks'] .b-tbl .ds { color: #333; margin-left: 6px; }
+.paper[data-template='blocks'] .b-tbl .carry td { color: #333; }
+.paper[data-template='blocks'] .b-tbl :is(th, td).k-issued,
+.paper[data-template='blocks'] .b-tbl :is(th, td).k-due { width: 16%; }
+
+/* the end: bank, sums, and the amount in a yellow square */
+.paper[data-template='blocks'] .b-end { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 22px; align-items: start; }
+.paper[data-template='blocks'] .b-pay h2 { margin: 6px 0 4px; font-size: 18px; line-height: 22px; font-weight: 600; }
+.paper[data-template='blocks'] .b-iban { white-space: nowrap; }
+.paper[data-template='blocks'] .b-sums { padding-top: 0; }
+.paper[data-template='blocks'] .b-sum { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid #b5b5b5; }
+.paper[data-template='blocks'] .b-sum dt small { display: block; color: #333; font-size: 11.5px; line-height: 15px; }
+.paper[data-template='blocks'] .b-sum dd { text-align: right; white-space: nowrap; }
+.paper[data-template='blocks'] .b-due { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; background: #f6c500; width: 190px; justify-self: end; }
+.paper[data-template='blocks'] .b-due p { font-size: 15px; line-height: 20px; font-weight: 500; }
+.paper[data-template='blocks'] .b-due .b-amount { font-size: 31px; line-height: 36px; font-weight: 700; white-space: nowrap; }
+.paper[data-template='blocks'] .b-due .b-amount[data-len='long'] { font-size: 26px; }
+.paper[data-template='blocks'] .b-sign { display: grid; gap: 4px; }
+.paper[data-template='blocks'] .b-sign i { display: block; height: 44px; border-bottom: 1px solid #000; }
+.paper[data-template='blocks'] .b-sign span { margin-bottom: 8px; }
+.paper[data-template='blocks'] .b-note { margin-top: 16px; max-width: 480px; }
+.paper[data-template='blocks'] .b-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 14px; color: #333; }

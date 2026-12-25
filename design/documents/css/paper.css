@@ -15,6 +15,7 @@
 @font-face { font-family: 'Onest'; src: url('/shared/fonts/onest.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 /* ---------- 1. The sheet (the product's paper.css, in px) ---------- */
+.paper .nb { white-space: nowrap; }
 .paper {
   --mark-1: #3023ae; --mark-2: #c86dd7;
   position: relative; display: flex; width: 794px; min-width: 794px; height: 1123px; min-height: 1123px;
@@ -224,7 +225,8 @@
 .paper[data-template='pelagic'] .p-tbl .carry td { font-weight: 700; font-style: italic; color: var(--indigo); background: #f4f3fc; }
 .paper[data-template='pelagic'] .p-sums { margin: 18px 0 0 auto; width: 310px; display: grid; gap: 0; }
 .paper[data-template='pelagic'] .p-sum { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--hair); }
-.paper[data-template='pelagic'] .p-sums dt small { display: block; color: var(--muted); font-size: 11.5px; }
+.paper[data-template='pelagic'] .p-sums dt small { display: block; gap: 24px; color: var(--muted); font-size: 11.5px; }
+.paper[data-template='counter'] .k-foot span:last-child { white-space: nowrap; }
 .paper[data-template='pelagic'] .p-sums dd { margin: 0; font-weight: 600; text-align: right; white-space: nowrap; }
 .paper[data-template='pelagic'] .p-total { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; background: var(--indigo); color: #fff; border-radius: 10px; padding: 14px 18px; margin-top: 12px; }
 .paper[data-template='pelagic'] .p-total dt { font-weight: 600; }
@@ -286,13 +288,15 @@
 .paper[data-template='counter'] .k-sign .k-short { width: 50%; }
 .paper[data-template='counter'] .k-sums { margin: 0; }
 .paper[data-template='counter'] .k-sum { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.paper[data-template='counter'] .k-sum dt small { display: block; color: var(--muted); font-size: 11.5px; }
+.paper[data-template='counter'] .k-sum dt small { display: block; gap: 24px; color: var(--muted); font-size: 11.5px; }
+.paper[data-template='counter'] .k-foot span:last-child { white-space: nowrap; }
 .paper[data-template='counter'] .k-sum dd { margin: 0; font-weight: 700; white-space: nowrap; }
 .paper[data-template='counter'] .k-sum[data-k='total'] { border-bottom: 2px solid var(--pine); font-family: 'Gabarito', sans-serif; font-size: 19px; font-weight: 800; color: var(--pine); padding: 10px 0 8px; }
 .paper[data-template='counter'] .k-sum[data-k='total'] dd { font-weight: 800; }
 .paper[data-template='counter'] .k-sum[data-k='balance'] { font-weight: 800; font-size: 14px; }
 .paper[data-template='counter'] .k-note { margin-top: 20px; max-width: 420px; }
-.paper[data-template='counter'] .k-foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; color: var(--muted); font-size: 11.5px; }
+.paper[data-template='counter'] .k-foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 11.5px; }
+.paper[data-template='counter'] .k-foot span:last-child { white-space: nowrap; }
 
 /* ---------- 7. Letter (new): DIN 5008 form B, black on white ---------- */
 .paper[data-template='letter'] { --ink: #111; --grey: #4a4a4a; --hair: #b9b9b9; font-family: 'Onest', ui-sans-serif, system-ui, sans-serif; font-size: 12.67px; line-height: 1.45; color: var(--ink); }

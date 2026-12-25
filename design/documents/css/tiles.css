@@ -1,0 +1,65 @@
+/* Tiles: Alegreya. Black text; the tiles are thin lines in one cobalt blue. */
+@font-face { font-family: 'Alegreya'; src: url('/shared/fonts/alegreya.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Alegreya'; src: url('/shared/fonts/alegreya-italic.woff2') format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
+
+.paper[data-template='tiles'] { --tl: #1d4f9c; font-family: 'Alegreya', Georgia, serif; font-size: 14.5px; line-height: 19px; color: #111; font-variant-numeric: lining-nums; }
+.paper[data-template='tiles'] .t-sheet { display: flex; flex-direction: column; width: 100%; padding: 28px 30px 26px; }
+.paper[data-template='tiles'] :is(p, dl, dd, h1, h2) { margin: 0; }
+.paper[data-template='tiles'] .t-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* the band */
+.paper[data-template='tiles'] .t-band { display: grid; grid-template-columns: repeat(7, 1fr); }
+.paper[data-template='tiles'] .t-tile { display: block; width: 100%; aspect-ratio: 1; }
+.paper[data-template='tiles'] .t-seller { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin: 3px; padding: 6px; border: 1.4px solid var(--tl); text-align: center; font-size: 17px; line-height: 19px; }
+.paper[data-template='tiles'] .t-seller b { font-weight: 800; }
+.paper[data-template='tiles'] .t-logo { display: block; width: 24px; }
+.paper[data-template='tiles'] .t-row { display: block; width: 100%; height: auto; }
+.paper[data-template='tiles'] .t-mini { margin-bottom: 14px; }
+
+/* title and amount */
+.paper[data-template='tiles'] .t-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 20px 0 16px; padding-bottom: 14px; border-bottom: 1.4px solid var(--tl); }
+.paper[data-template='tiles'] .t-head h1 { font-size: 36px; line-height: 40px; font-weight: 800; margin: 0; }
+.paper[data-template='tiles'] .t-run h1 { font-size: 24px; line-height: 28px; font-weight: 800; margin: 0 0 12px; }
+.paper[data-template='tiles'] .t-due { text-align: right; }
+.paper[data-template='tiles'] .t-k { font-style: italic; font-size: 15px; color: #333; }
+.paper[data-template='tiles'] .t-amount { font-size: 40px; line-height: 42px; font-weight: 800; white-space: nowrap; font-variant-numeric: lining-nums; }
+.paper[data-template='tiles'] .t-by { font-size: 17px; line-height: 22px; }
+.paper[data-template='tiles'] .t-by b { font-weight: 800; }
+
+/* two columns */
+.paper[data-template='tiles'] .t-cols { display: grid; grid-template-columns: 214px 1fr; gap: 0 26px; }
+.paper[data-template='tiles'] .t-fact { margin-bottom: 14px; }
+.paper[data-template='tiles'] .t-fact h2 { margin: 0 0 2px; font-size: 16px; line-height: 20px; font-weight: 700; font-style: italic; color: var(--tl); }
+.paper[data-template='tiles'] .t-fact dl > div { display: flex; justify-content: space-between; gap: 10px; }
+.paper[data-template='tiles'] .t-fact dd { font-weight: 700; text-align: right; }
+.paper[data-template='tiles'] .t-iban { white-space: nowrap; }
+.paper[data-template='tiles'] .t-letter p { margin-bottom: 4px; }
+.paper[data-template='tiles'] .t-letter { margin-bottom: 10px; }
+.paper[data-template='tiles'] .t-aging { display: grid; grid-template-columns: repeat(5, auto); gap: 4px 10px; margin-bottom: 12px; padding: 5px 0; border-top: 1px solid var(--tl); border-bottom: 1px solid var(--tl); }
+.paper[data-template='tiles'] .t-aging dd { font-weight: 700; }
+
+.paper[data-template='tiles'] .t-tbl { width: 100%; font-variant-numeric: lining-nums tabular-nums; }
+.paper[data-template='tiles'] .t-tbl th { padding: 3px 0; border-bottom: 1.4px solid var(--tl); font-size: 14px; font-weight: 700; font-style: italic; vertical-align: bottom; }
+.paper[data-template='tiles'] .t-tbl td { padding: 4px 0; border-bottom: 1px solid #b4b4b4; vertical-align: top; }
+.paper[data-template='tiles'] .t-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 10px; }
+.paper[data-template='tiles'] .t-tbl .nm { font-weight: 700; display: block; }
+.paper[data-template='tiles'] .t-tbl .ds { color: #333; font-size: 13.5px; line-height: 16px; display: block; }
+.paper[data-template='tiles'] .t-tbl .carry td { color: #333; font-style: italic; }
+.paper[data-template='tiles'] .t-tbl :is(th, td).k-n { width: 22%; }
+.paper[data-template='tiles'] .t-tbl :is(th, td).k-issued,
+.paper[data-template='tiles'] .t-tbl :is(th, td).k-due { width: 17%; }
+
+.paper[data-template='tiles'] .t-sums { width: 290px; margin: 10px 0 0 auto; font-variant-numeric: lining-nums tabular-nums; }
+.paper[data-template='tiles'] .t-sums .sum { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; border-bottom: 1px solid #b4b4b4; }
+.paper[data-template='tiles'] .t-sums dt small { display: block; color: #333; font-size: 13px; line-height: 15px; }
+.paper[data-template='tiles'] .t-sums dd { text-align: right; white-space: nowrap; }
+.paper[data-template='tiles'] .t-sums .sum:is([data-k='total'], [data-k='balance']) { font-size: 20px; line-height: 26px; font-weight: 800; border-bottom: 1.4px solid var(--tl); border-top: 1.4px solid var(--tl); }
+.paper[data-template='tiles'] .t-sums .sum[data-k='balance'] { border-top: 0; }
+.paper[data-template='tiles'] .t-note { margin-top: 12px; }
+.paper[data-template='tiles'] .t-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 8px; }
+.paper[data-template='tiles'] .t-sign i { display: block; height: 48px; border-bottom: 1px solid #111; margin-bottom: 3px; }
+.paper[data-template='tiles'] .t-sign span { font-size: 13.5px; color: #333; }
+.paper[data-template='tiles'] .t-foot { display: flex; justify-content: space-between; padding-top: 6px; font-size: 13.5px; color: #333; }
+.paper[data-template='tiles'] .t-row + .t-foot { }
+.paper[data-template='tiles'] .t-cols { margin-bottom: 18px; }
+.paper[data-template='tiles'] .t-sheet > .t-row:not(.t-mini) { margin-top: auto; }

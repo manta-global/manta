@@ -1,5 +1,6 @@
 // The design lab. The address holds the whole state, so a copied link opens the same view:
-//   /lab/                                   overview        every design (?show=documents: a collection, a set or star; &q=)
+//   /lab/                                   overview        one tab for each collection, and the shortlist. The first collection
+//                                                           opens first (?show=documents: a collection, a set or star; &q=)
 //   /lab/?d=carbon                          board           every page of one design
 //   /lab/?d=carbon&p=dashboard&w=390          viewer          one page at a real width (&v=1 for a saved version)
 //   /lab/?c=carbon,pelagic,carbon@1&w=390  compare       any designs and versions side by side. Short forms: a family
@@ -196,10 +197,16 @@ const bySection = (list, fn) =>
     .map(([s, own]) => fn(s, own))
     .join('');
 const inShow = (d, key) =>
-  !key ||
-  (key === 'star'
+  key === 'star'
     ? stars.includes(d.id)
-    : [d.collection, d.section].includes(key));
+    : [d.collection, d.section].includes(key);
+/** The open tab: a collection, or undefined for the shortlist. */
+const tabNow = () =>
+  state.show === 'star'
+    ? undefined
+    : (collections.find(c =>
+        [c, ...c.sections].some(x => x.key === state.show)
+      ) ?? collections[0]);
 /** The same brand in each set, or every design of the set. */
 const familyOf = d =>
   items.filter(i =>
@@ -253,8 +260,18 @@ const more = (...own) =>
 const compareMenu = (d, p) => {
   const at = { p: p?.key, w: state.w || (innerWidth < 820 ? '390' : '1440') };
   const to = c => hrefOf({ c, at: d?.id, ...at });
-  const sections = d ? [sectionOf(d)] : collections.flatMap(c => c.sections);
+  const tab = tabNow();
+  const sections = d ? [sectionOf(d)] : (tab?.sections ?? []);
   const sets = [
+    ...(tab && !d
+      ? [
+          menuLink(
+            to(tab.key),
+            `All ${tab.title.toLowerCase()}`,
+            String(tab.items.length)
+          ),
+        ]
+      : []),
     ...(d?.peer && isBrand(d)
       ? [
           menuLink(
@@ -310,8 +327,15 @@ const pickerList = q => {
     `<a href="${adding ? hrefOf({ ...state, at: '', c: [...refs, v ? `${i.id}@${v}` : i.id].join(',') }) : swapHref(i)}" data-swap${here(i.id === state.d)}><img src="${thumb(i, homeOf(i).thumbs[0])}" alt="" loading="lazy"><span class="cut">${esc(i.name)}${v ? ` <small>${esc([setOf(i), `v${v}`].filter(Boolean).join(', '))}</small>` : ''}</span>${note ? `<small class="cut">${esc(note)}</small>` : ''}</a>`;
   const block = (title, list) =>
     `<section><h3>${esc(title)}</h3><div class="grid">${list.join('')}</div></section>`;
+  // Only the same kind of design: an invoice next to an invoice, a look next to a look.
+  const homes = (adding ? refs.map(ref => ref.split('@')[0]) : [state.d]).map(
+    id => itemOf(id).collection
+  );
   const found = items.filter(
-    i => hasWords(i, q) && !(adding && refs.includes(i.id))
+    i =>
+      hasWords(i, q) &&
+      (!homes.length || homes.includes(i.collection)) &&
+      !(adding && refs.includes(i.id))
   );
   const saved = adding
     ? [...new Set(refs.map(ref => itemOf(ref.split('@')[0])))].flatMap(i =>
@@ -410,37 +434,30 @@ const card = d =>
     )}</span></a><footer><div><h3>${esc(d.name)}${cardTag(d)}</h3><p title="${esc(d.summary)}">${esc(d.summary)}</p></div>${star(d)}</footer></li>`;
 const listNow = () => {
   const shown = items.filter(
-    i => inShow(i, state.show) && hasWords(i, state.q)
+    i => inShow(i, state.show || collections[0].key) && hasWords(i, state.q)
   );
   if (shown.length)
     return bySection(
       shown,
       (s, own) =>
-        `<section class="set"><div class="set-head"><h2>${esc(s.title)} <small class="num">${own.length}</small></h2>${s.overview ? `<a class="btn" target="_blank" rel="noreferrer" href="${esc(s.overview)}">${icon('open')}Overview</a>` : ''}</div><ul class="cards">${own.map(card).join('')}</ul></section>`
+        `<section class="set"><div class="set-head"><h2>${esc(s.title)} <small class="num">${own.length}</small></h2>${s.overview ? `<a class="btn" target="_blank" rel="noreferrer" href="${esc(s.overview)}">${icon('open')}Overview</a>` : ''}</div><ul class="cards${homeOf(own[0]).thumbs.length === 1 ? ' sheets' : ''}">${own.map(card).join('')}</ul></section>`
     );
   return state.show === 'star' && !stars.length
     ? '<p class="empty"><b>Your shortlist is empty</b>Press the star on a design.</p>'
-    : '<p class="empty"><b>No design matches</b>Change the search or the dropdown.</p>';
+    : '<p class="empty"><b>No design matches</b>Change the search or open the other tab.</p>';
 };
-/** One dropdown for everything: each collection, and the sets inside it. */
-const showPick = () => {
-  const n = key => items.filter(i => inShow(i, key)).length;
-  const options = collections.map(c => {
-    const parts = c.sections.map(s => [s.key, s.title]);
-    return parts.length > 1
-      ? `<optgroup label="${esc(c.title)}">${[[c.key, `All ${c.title.toLowerCase()}`], ...parts].map(([k, l]) => option(k, `${l} (${n(k)})`, k === state.show)).join('')}</optgroup>`
-      : option(c.key, `${c.title} (${c.items.length})`, c.key === state.show);
-  });
-  return select(
-    'show',
-    'Show',
-    `${option('', `Everything (${items.length})`, !state.show)}${option('star', `Shortlist (${stars.length})`, state.show === 'star')}${options.join('')}`
-  );
+/** One tab for each collection, so invoices and looks do not stand in one list. */
+const tabs = () => {
+  const tab = (key, title, n, on) =>
+    `<a href="${hrefOf({ show: key === collections[0].key ? '' : key })}" data-tab="${key}"${here(on)}>${esc(title)} <small class="num">${n}</small></a>`;
+  return `<nav class="tabs" aria-label="Kind of design">${collections.map(c => tab(c.key, c.title, c.items.length, c === tabNow())).join('')}${tab('star', 'Shortlist', stars.length, !tabNow())}</nav>`;
 };
-let lastList = {};
+let lastList;
+/** Back to the tab you came from, or to the tab of this design when you opened its link. */
+const backTo = d => hrefOf(lastList ?? { show: d?.collection });
 const overview = () => {
   lastList = state;
-  bar.innerHTML = `<a class="home" href="/lab/">${icon('grid')}Design lab</a><div class="tools">${showPick()}<label class="field">${icon('search')}<input type="search" id="q" placeholder="Search" aria-label="Search designs" value="${esc(state.q)}"></label></div><div class="acts">${compareMenu()}${more()}</div>`;
+  bar.innerHTML = `<a class="home" href="/lab/">${icon('grid')}Design lab</a><div class="tools">${tabs()}<label class="field">${icon('search')}<input type="search" id="q" placeholder="Search" aria-label="Search designs" value="${esc(state.q)}"></label></div><div class="acts">${compareMenu()}${more()}</div>`;
   view.innerHTML = `<div class="over" id="list">${listNow()}</div>`;
 };
 
@@ -469,7 +486,7 @@ const designBar = (d, p) => {
         `${option('', 'Latest', !state.v)}${d.versions.map(v => option(v.version, `v${v.version}: ${v.note}`, String(v.version) === state.v)).join('')}`
       )
     : '';
-  bar.innerHTML = `<a class="home" href="${hrefOf(lastList)}" aria-label="All designs" title="All designs">${icon('grid')}</a><div class="group">${step(-1, 'Previous design', 'left')}${picker(d.name)}${step(1, 'Next design', 'right')}</div><div class="tools">${set}${d.pages.length > 1 ? pagePick(groupsOf(d), p?.key, true) : ''}${p?.frame === 'page' ? widthPick(w) : ''}${modePicks(groupsOf(d).filter(g => !p || g.key === p.group))}${version}</div><div class="acts">${compareMenu(d, p)}${star(d)}${more(menuDo('star', stars.includes(d.id) ? 'Remove from shortlist' : 'Add to shortlist'), menuDo('notes', notesOpen ? 'Hide notes' : 'Show notes'), p ? `<a target="_blank" rel="noreferrer" id="full" href="${srcOf(d, p, state.v)}">Open the page alone</a>` : '', menuDo('save', 'Copy the command that saves a version'))}</div>`;
+  bar.innerHTML = `<a class="home" href="${backTo(d)}" aria-label="All designs" title="All designs">${icon('grid')}</a><div class="group">${step(-1, 'Previous design', 'left')}${picker(d.name)}${step(1, 'Next design', 'right')}</div><div class="tools">${set}${d.pages.length > 1 ? pagePick(groupsOf(d), p?.key, true) : ''}${p?.frame === 'page' ? widthPick(w) : ''}${modePicks(groupsOf(d).filter(g => !p || g.key === p.group))}${version}</div><div class="acts">${compareMenu(d, p)}${star(d)}${more(menuDo('star', stars.includes(d.id) ? 'Remove from shortlist' : 'Add to shortlist'), menuDo('notes', notesOpen ? 'Hide notes' : 'Show notes'), p ? `<a target="_blank" rel="noreferrer" id="full" href="${srcOf(d, p, state.v)}">Open the page alone</a>` : '', menuDo('save', 'Copy the command that saves a version'))}</div>`;
   return w;
 };
 
@@ -610,7 +627,7 @@ const compare = () => {
   const p = shown.length ? pageIn(shown[0].d, state.p) : null;
   const w = state.w || '390';
   const picked = shown.map(t => t.d);
-  bar.innerHTML = `<a class="home" href="${hrefOf(lastList)}" aria-label="All designs" title="All designs">${icon('grid')}</a>${compareSteps(state.c).length > 1 ? `<div class="group">${stepBtn(-1, 'Previous comparison', 'left')}<span class="btn now" title="${esc(compareTitle(state.c))}"><span class="cut">${esc(compareTitle(state.c))}</span> <small class="num">${shown.length}</small></span>${stepBtn(1, 'Next comparison', 'right')}</div>` : `<h1>Compare <small class="num">${shown.length}</small></h1>`}<div class="tools">${picker('Add')}${groups.flatMap(g => g.pages).length > 1 ? pagePick(groups, p.key) : ''}${!p || p.frame === 'page' ? widthPick(w) : ''}${modePicks(groups.filter(g => g.pages.some(x => x.key === p?.key)))}</div><div class="acts">${more()}</div>`;
+  bar.innerHTML = `<a class="home" href="${backTo(shown[0]?.d)}" aria-label="All designs" title="All designs">${icon('grid')}</a>${compareSteps(state.c).length > 1 ? `<div class="group">${stepBtn(-1, 'Previous comparison', 'left')}<span class="btn now" title="${esc(compareTitle(state.c))}"><span class="cut">${esc(compareTitle(state.c))}</span> <small class="num">${shown.length}</small></span>${stepBtn(1, 'Next comparison', 'right')}</div>` : `<h1>Compare <small class="num">${shown.length}</small></h1>`}<div class="tools">${picker('Add')}${groups.flatMap(g => g.pages).length > 1 ? pagePick(groups, p.key) : ''}${!p || p.frame === 'page' ? widthPick(w) : ''}${modePicks(groups.filter(g => g.pages.some(x => x.key === p?.key)))}</div><div class="acts">${more()}</div>`;
   // Versions of a whole set: one row for each design.
   const rows = state.c.startsWith('versions:')
     ? [...new Set(picked)].map(d => shown.filter(t => t.d === d))
@@ -656,7 +673,7 @@ if (/iPhone|iPad/.test(navigator.userAgent))
 let drawn = {},
   byKeyboard = false;
 const focusKey = el =>
-  ['data-pick', 'data-step', 'popovertarget']
+  ['data-pick', 'data-step', 'data-tab', 'popovertarget']
     .filter(a => el?.hasAttribute?.(a))
     .map(a => `[${a}="${el.getAttribute(a)}"]`)[0];
 function draw() {
@@ -667,7 +684,7 @@ function draw() {
   const p = d && pagesOf(d).find(x => x.key === state.p);
   const same = p && drawn.p === state.p && drawn.w === state.w && drawn.d;
   const scrolled = same ? $('#shelf iframe')?.contentWindow?.scrollY : 0;
-  document.title = `${d ? `${fullName(d)}${p ? `, ${p.label}` : ''} · ` : state.c ? 'Compare · ' : ''}Manta design lab`;
+  document.title = `${d ? `${fullName(d)}${p ? `, ${p.label}` : ''} · ` : state.c ? 'Compare · ' : `${tabNow()?.title ?? 'Shortlist'} · `}Manta design lab`;
   document.body.classList.toggle('one', Boolean(d && !state.c));
   if (state.c) compare();
   else if (p) viewer(d, p, scrolled);
@@ -816,11 +833,7 @@ document.addEventListener('change', e => {
     value = e.target.value;
   if (key === 'd') moveTo(itemOf(value));
   else if (key) {
-    go(
-      { ...state, at: '', [key]: value },
-      { replace: !['show', 'p'].includes(key) }
-    );
-    if (key === 'show') scrollTo(0, 0);
+    go({ ...state, at: '', [key]: value }, { replace: key !== 'p' });
   }
 });
 document.addEventListener('input', e => {

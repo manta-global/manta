@@ -1,0 +1,61 @@
+/* Horizon: Sora. One navy band (white text) holds the amount, the date and the IBAN. Black ink for the rest. */
+@font-face { font-family: 'Sora'; src: url('/shared/fonts/sora.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
+.paper[data-template='horizon'] { font-family: 'Sora', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; line-height: 18px; color: #111; font-variant-numeric: tabular-nums; }
+.paper[data-template='horizon'] .hz-sheet { display: flex; flex-direction: column; width: 100%; }
+.paper[data-template='horizon'] :is(p, dl, dd, h2) { margin: 0; }
+
+.paper[data-template='horizon'] .hz-top { display: flex; justify-content: space-between; align-items: baseline; padding: 34px 34px 0; }
+.paper[data-template='horizon'] .hz-title { font-weight: 700; font-size: 34px; line-height: 40px; letter-spacing: -0.01em; }
+.paper[data-template='horizon'] .hz-title span { font-weight: 300; }
+.paper[data-template='horizon'] .hz-run { padding-bottom: 12px; border-bottom: 2px solid #14264a; margin: 0 34px; padding-left: 0; padding-right: 0; }
+.paper[data-template='horizon'] .hz-run .hz-title { font-size: 20px; line-height: 26px; }
+
+.paper[data-template='horizon'] .hz-parties { display: grid; grid-template-columns: 1.15fr 1.15fr 0.9fr; gap: 0 26px; padding: 24px 34px 34px; }
+.paper[data-template='horizon'] .hz-col h2 { margin-bottom: 4px; font-size: 12px; line-height: 18px; font-weight: 400; color: #4a4f57; }
+.paper[data-template='horizon'] .hz-name { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.paper[data-template='horizon'] .hz-logo { display: block; width: 22px; flex: none; }
+.paper[data-template='horizon'] .hz-col dl > div { display: flex; justify-content: space-between; gap: 10px; }
+.paper[data-template='horizon'] .hz-col dt { color: #4a4f57; }
+.paper[data-template='horizon'] .hz-col dd { font-weight: 600; text-align: right; }
+
+/* the band: edge to edge, three columns, white text on navy, printed with its colour */
+.paper[data-template='horizon'] .hz-band { display: grid; grid-template-columns: 1.1fr 0.9fr 1.35fr; background: #14264a; color: #fff; padding: 14px 34px 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.paper[data-template='horizon'] .hz-cell { padding: 0 20px; border-left: 1px solid rgba(255, 255, 255, 0.5); min-width: 0; }
+.paper[data-template='horizon'] .hz-cell:first-child { padding-left: 0; border-left: 0; }
+.paper[data-template='horizon'] .hz-lab { font-size: 12px; line-height: 18px; font-weight: 400; }
+.paper[data-template='horizon'] .hz-val { font-size: 25px; line-height: 34px; font-weight: 700; white-space: nowrap; }
+.paper[data-template='horizon'] .hz-text .hz-val { font-size: 18px; }
+.paper[data-template='horizon'] .hz-iban .hz-val { font-size: 15.5px; line-height: 34px; letter-spacing: 0; }
+.paper[data-template='horizon'] .hz-sub { font-size: 11.5px; line-height: 16px; }
+
+.paper[data-template='horizon'] .hz-main { padding: 30px 34px 0; }
+.paper[data-template='horizon'] .hz-letter { padding-bottom: 12px; max-width: 640px; }
+.paper[data-template='horizon'] .hz-letter p { margin-bottom: 6px; }
+.paper[data-template='horizon'] .hz-aging { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 6px 0; border-top: 1px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='horizon'] .hz-aging dt { color: #4a4f57; }
+.paper[data-template='horizon'] .hz-aging dd { font-weight: 700; }
+
+.paper[data-template='horizon'] .hz-tbl { width: 100%; }
+.paper[data-template='horizon'] .hz-tbl th { padding: 4px 0 5px; border-bottom: 2px solid #111; font-weight: 600; vertical-align: bottom; }
+.paper[data-template='horizon'] .hz-tbl td { padding: 9px 0; border-bottom: 1px solid #c4c7cc; vertical-align: top; }
+.paper[data-template='horizon'] .hz-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 14px; }
+.paper[data-template='horizon'] .hz-tbl .nm { font-weight: 600; }
+.paper[data-template='horizon'] .hz-tbl .ds { display: block; color: #4a4f57; font-size: 11.5px; line-height: 16px; }
+.paper[data-template='horizon'] .hz-tbl .carry td { color: #4a4f57; font-weight: 500; }
+.paper[data-template='horizon'] .hz-tbl :is(th, td).k-n { width: 22%; }
+.paper[data-template='horizon'] .hz-tbl :is(th, td).k-issued,
+.paper[data-template='horizon'] .hz-tbl :is(th, td).k-due { width: 15%; }
+
+.paper[data-template='horizon'] .hz-end { display: flex; justify-content: space-between; gap: 30px; margin-top: 12px; }
+.paper[data-template='horizon'] .hz-note { flex: 1; max-width: 270px; padding-top: 5px; }
+.paper[data-template='horizon'] .hz-sums { flex: none; width: 300px; margin-left: auto; }
+.paper[data-template='horizon'] .hz-sum { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-bottom: 1px solid #c4c7cc; }
+.paper[data-template='horizon'] .hz-sum dt small { display: block; color: #4a4f57; font-size: 11.5px; line-height: 15px; }
+.paper[data-template='horizon'] .hz-sum dd { text-align: right; white-space: nowrap; }
+.paper[data-template='horizon'] .hz-sum[data-k='total'],
+.paper[data-template='horizon'] .hz-sum[data-k='balance'] { font-weight: 700; font-size: 16px; line-height: 26px; border-bottom: 0; border-top: 2px solid #111; }
+.paper[data-template='horizon'] .hz-sum[data-k='balance'] { border-top: 1px solid #c4c7cc; }
+.paper[data-template='horizon'] .hz-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 8px; }
+.paper[data-template='horizon'] .hz-sign i { display: block; height: 52px; border-bottom: 1px solid #111; margin-bottom: 4px; }
+.paper[data-template='horizon'] .hz-foot { display: flex; justify-content: space-between; margin-top: auto; padding: 14px 34px 28px; color: #4a4f57; }

@@ -1,5 +1,5 @@
 // Pelagic: deep indigo from the logo. A wide margin column holds the facts, the main column holds the lines and the total.
-import { grid, isDoc, lineOf, pageOf } from './common.mjs';
+import { grid, hasBank, isDoc, lineOf, pageOf } from './common.mjs';
 
 const KEYS = ['item', 'qty', 'price', 'net'];
 const section = (label, html) =>
@@ -21,7 +21,7 @@ const margin = (m, pg) => {
     .map(lineOf)
     .join('');
   const bankHtml =
-    s.ibanOnly && m.kind !== 'estimate'
+    s.ibanOnly && hasBank(m)
       ? `<p class="p-mono">${s.ibanOnly}</p><p class="p-mono">${s.bicOnly}</p>`
       : '';
   return `<aside class="p-margin">${logo}
@@ -29,7 +29,7 @@ ${section(m.M.from, `<p class="p-strong">${s.company}</p>${lineOf(s.person)}${s.
 ${section(m.M.dates ?? (m.lang === 'de' ? 'Daten' : 'Dates'), `<dl>${dates}${terms}${pair(m.M.currencyLabel, m.currency)}</dl>`)}
 ${m.opt.showRecipient ? section(m.t('preview:common:billedTo'), `<p class="p-strong">${b.company || b.person}</p>${b.company ? lineOf(b.person) : ''}${b.address.map(lineOf).join('')}${lineOf(b.email)}${lineOf(b.phone)}`) : ''}
 ${section(m.M.customer, refs)}
-${section(m.M.bankDetails, bankHtml + lineOf(s.taxId) + lineOf(s.vatId))}
+${section(bankHtml ? m.M.bankDetails : m.M.taxDetails, bankHtml + lineOf(s.taxId) + lineOf(s.vatId))}
 </aside>`;
 };
 
@@ -63,7 +63,8 @@ const totals = (m, pg) => {
 };
 
 export default {
-  caps: { solo: 9, first: 13, mid: 18, last: 10 },
+  caps: { solo: 9, first: 13, mid: 14, last: 10 },
+  capsLetter: { solo: 8, first: 13, mid: 13, last: 9 },
   sheet: (m, pg) => {
     const { html } = grid(m, pg, {
       keys: isDoc(m) ? KEYS : undefined,

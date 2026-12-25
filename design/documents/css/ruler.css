@@ -1,0 +1,82 @@
+/* Ruler: Afacad, black with orange pointers. The rule is drawn from real dates; the blocks below start at its marks (--a1, --a2). */
+@font-face { font-family: 'Afacad'; src: url('/shared/fonts/afacad.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+.paper[data-template='ruler'] { font-family: 'Afacad', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; line-height: 19px; color: #000; font-variant-numeric: tabular-nums; }
+.paper[data-template='ruler'] :is(p, dl, dd, h1, h2) { margin: 0; }
+.paper[data-template='ruler'] .rl-sheet { display: flex; flex-direction: column; width: 100%; padding: 28px 30px; }
+.paper[data-template='ruler'] .rl-top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.paper[data-template='ruler'] .rl-seller { display: flex; align-items: center; gap: 8px; }
+.paper[data-template='ruler'] .rl-seller b { font-weight: 600; font-size: 17px; }
+.paper[data-template='ruler'] .rl-logo { display: block; width: 24px; }
+
+/* the rule */
+.paper[data-template='ruler'] .rl-scale { position: relative; margin-top: 22px; }
+.paper[data-template='ruler'] .rl-flags { display: flex; justify-content: space-between; align-items: flex-end; height: 46px; }
+.paper[data-template='ruler'] .rl-flag { display: flex; flex-direction: column; line-height: 20px; padding-bottom: 6px; }
+.paper[data-template='ruler'] .rl-flag span { font-size: 14px; font-weight: 500; }
+.paper[data-template='ruler'] .rl-flag b { font-size: 24px; line-height: 26px; font-weight: 700; }
+.paper[data-template='ruler'] .rl-fr { align-items: flex-end; text-align: right; }
+.paper[data-template='ruler'] .rl-svg { display: block; overflow: visible; }
+.paper[data-template='ruler'] .rl-edge { stroke: #000; stroke-width: 2; }
+.paper[data-template='ruler'] .rl-t { stroke: #000; stroke-width: 1; }
+.paper[data-template='ruler'] .rl-t5 { stroke-width: 1.6; }
+.paper[data-template='ruler'] .rl-n { font-family: 'Afacad', sans-serif; font-size: 11px; font-weight: 500; fill: #000; }
+.paper[data-template='ruler'] .rl-unit { position: absolute; left: 0; bottom: 12px; font-size: 11.5px; line-height: 14px; font-weight: 500; color: #3a3a3a; }
+
+/* title and amount */
+.paper[data-template='ruler'] .rl-hero { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; padding-bottom: 20px; border-bottom: 1px solid #000; }
+.paper[data-template='ruler'] .rl-hero h1 { font-size: 46px; line-height: 44px; font-weight: 600; margin: 0; }
+.paper[data-template='ruler'] .rl-hero h1 small { display: block; margin-top: 6px; font-size: 20px; line-height: 22px; font-weight: 500; }
+.paper[data-template='ruler'] .rl-amt { text-align: right; }
+.paper[data-template='ruler'] .rl-cap { font-size: 16px; line-height: 20px; font-weight: 600; }
+.paper[data-template='ruler'] .rl-big { font-size: 56px; line-height: 56px; font-weight: 700; white-space: nowrap; }
+.paper[data-template='ruler'] .rl-sub { margin-top: 4px; font-weight: 500; }
+
+/* blocks that start at marks */
+.paper[data-template='ruler'] :is(.rl-parties, .rl-end) { display: grid; grid-template-columns: var(--a1, 50%) calc(var(--a2, 70%) - var(--a1, 50%)) 1fr; padding-top: 16px; }
+.paper[data-template='ruler'] :is(.rl-parties, .rl-end) > .rl-c0,
+.paper[data-template='ruler'] :is(.rl-parties, .rl-end) > .rl-c1 { padding-right: 18px; min-width: 0; }
+.paper[data-template='ruler'] .rl-sheet h2 { font-size: 14px; line-height: 18px; font-weight: 600; margin-bottom: 3px; padding-bottom: 3px; border-bottom: 1px solid #000; }
+.paper[data-template='ruler'] .rl-parties .rl-c1 p { white-space: nowrap; }
+.paper[data-template='ruler'] .rl-mail { letter-spacing: -0.01em; font-size: 0.94em; }
+.paper[data-template='ruler'] .rl-parties b { font-weight: 700; font-size: 15px; }
+.paper[data-template='ruler'] .rl-c2 dl > div { display: flex; justify-content: space-between; gap: 10px; }
+.paper[data-template='ruler'] .rl-c2 dd { font-weight: 600; text-align: right; }
+.paper[data-template='ruler'] .rl-letter { padding-top: 14px; max-width: 620px; }
+.paper[data-template='ruler'] .rl-letter p { margin-bottom: 5px; }
+.paper[data-template='ruler'] .rl-buckets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 14px; border-top: 2px solid #000; border-bottom: 1px solid #000; }
+.paper[data-template='ruler'] .rl-buckets > div { padding: 5px 8px 5px 0; }
+.paper[data-template='ruler'] .rl-buckets dd { font-weight: 700; font-size: 16px; }
+
+/* the lines */
+.paper[data-template='ruler'] .rl-lines { margin-top: 22px; }
+.paper[data-template='ruler'] .rl-tbl { width: 100%; }
+.paper[data-template='ruler'] .rl-tbl th { padding: 0 0 5px; font-size: 13px; line-height: 16px; font-weight: 600; border-bottom: 2px solid #000; vertical-align: bottom; }
+.paper[data-template='ruler'] .rl-tbl td { padding: 7px 0; border-bottom: 1px solid #9a9a9a; vertical-align: top; }
+.paper[data-template='ruler'] .rl-tbl :is(th, td).num { text-align: right; white-space: nowrap; }
+.paper[data-template='ruler'] .rl-tbl .nm { font-weight: 700; }
+.paper[data-template='ruler'] .rl-tbl .ds { display: block; color: #3a3a3a; font-size: 13px; line-height: 16px; }
+.paper[data-template='ruler'] .rl-tbl .carry td { color: #3a3a3a; font-weight: 500; }
+.paper[data-template='ruler'] .rl-tbl:has(th.k-item) { table-layout: fixed; }
+.paper[data-template='ruler'] .rl-tbl th.k-item { width: var(--a1); }
+.paper[data-template='ruler'] .rl-tbl th.k-qty { width: calc((var(--a2) - var(--a1)) / 2); }
+.paper[data-template='ruler'] .rl-tbl th.k-price { width: calc((var(--a2) - var(--a1)) / 2); }
+.paper[data-template='ruler'] .rl-tbl th.k-net { width: calc(var(--w) - var(--a2)); }
+.paper[data-template='ruler'] .rl-tbl td.k-net { font-weight: 700; }
+
+/* the end */
+.paper[data-template='ruler'] .rl-bottom { margin-top: auto; }
+.paper[data-template='ruler'] .rl-end { padding-top: 14px; border-top: 1px solid #000; }
+.paper[data-template='ruler'] .rl-lines { margin-bottom: 24px; }
+.paper[data-template='ruler'] .rl-iban { white-space: nowrap; font-size: 15px; }
+.paper[data-template='ruler'] .rl-sum { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.paper[data-template='ruler'] .rl-sum dt small { display: block; font-size: 12px; line-height: 15px; color: #3a3a3a; }
+.paper[data-template='ruler'] .rl-sum dd { text-align: right; white-space: nowrap; }
+.paper[data-template='ruler'] .rl-sum[data-k='total'],
+.paper[data-template='ruler'] .rl-sum[data-k='balance'] { margin-top: 5px; padding-top: 5px; border-top: 2px solid #000; font-size: 20px; line-height: 28px; font-weight: 700; white-space: nowrap; }
+.paper[data-template='ruler'] .rl-sum[data-k='total']:has(~ .rl-sum[data-k='balance']) { font-size: 15px; line-height: 20px; font-weight: 600; border-top: 1px solid #000; }
+.paper[data-template='ruler'] .rl-sum[data-k='balance'] { margin-top: 0; border-top: 0; }
+.paper[data-template='ruler'] .rl-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-bottom: 26px; }
+.paper[data-template='ruler'] .rl-sign i { display: block; height: 46px; border-bottom: 1px solid #000; margin-bottom: 4px; }
+.paper[data-template='ruler'] .rl-run { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid #000; font-size: 17px; }
+.paper[data-template='ruler'] .rl-run + .rl-lines { margin-top: 14px; }

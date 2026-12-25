@@ -35,7 +35,7 @@ const panel = m => {
     sub = `${m.title} ${d.number} · ${m.date(d.issued)}`;
   } else if (m.kind === 'creditNote') {
     left = [total.label, total.value];
-    right = [M.creditTo, d.credits];
+    right = [M.forInvoice, d.credits];
     sub = m.meta.find(x => x.text)?.text ?? '';
   } else if (m.kind === 'reminder') {
     left = [M.openAmount, total.value];
@@ -111,12 +111,13 @@ const sums = (m, pg) => {
 
 export default {
   caps: { solo: 7, first: 10, mid: 16, last: 12 },
+  capsLetter: { solo: 6, first: 9, mid: 15, last: 12 },
   sheet: (m, pg) => {
     const { html } = grid(m, pg, {
       keys: isDoc(m) ? KEYS : undefined,
       cls: 'k-tbl',
     });
     const first = pg.i === 0;
-    return `<div class="k-sheet">${top(m, pg)}${first ? panel(m) + info(m) + letter(m) + aging(m) : ''}${first && m.rows.length && isDoc(m) ? `<h2 class="k-h">${m.lang === 'de' ? 'Positionen' : 'Items'}</h2>` : ''}${html}${sums(m, pg)}<footer class="k-foot"><span>${[m.seller.company, m.seller.email, m.seller.vatId].filter(Boolean).join(' · ')}</span><span>${pageOf(m, pg)}</span></footer></div>`;
+    return `<div class="k-sheet">${top(m, pg)}${first ? panel(m) + info(m) + letter(m) + aging(m) : ''}${first && m.rows.length && isDoc(m) ? `<h2 class="k-h">${m.lang === 'de' ? 'Positionen' : 'Items'}</h2>` : ''}${html}${sums(m, pg)}<footer class="k-foot"><span>${[m.seller.company, ...m.seller.address, m.seller.email, m.seller.taxId, m.seller.vatId].filter(Boolean).join(' · ')}</span><span>${pageOf(m, pg)}</span></footer></div>`;
   },
 };

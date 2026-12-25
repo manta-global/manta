@@ -11,4 +11,4 @@ These ideas wait for a decision. When an idea is done, change its status here.
 | 5 | All nine languages on the app pages | The app pages are in English. Only one document is in German | Long words and right-to-left pages are visible | Medium | Medium | Open |
 | 6 | Desktop and phone together | You must change the width to see the other size | Both sizes in one view | Low | Small | Open |
 
-Do not add more categories, tabs or folder levels to the lab.
+The lab has two tabs, Looks and Invoices, and the shortlist. Do not add more categories, tabs or folder levels.

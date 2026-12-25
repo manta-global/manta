@@ -1,0 +1,64 @@
+/* Desktop: black and white. Square windows with striped title bars on a fine dot ground. Pixelify Sans for title bars and amounts, Work Sans for text. */
+@font-face { font-family: 'Pixelify Sans'; src: url('/shared/fonts/pixelify-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Work Sans'; src: url('/shared/fonts/work-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.paper[data-template='desktop'] { font-family: 'Work Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; line-height: 18px; color: #000; }
+.paper[data-template='desktop'] .d-sheet { display: flex; flex-direction: column; width: 100%; padding: 28px 32px 22px 30px; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='1' height='1' fill='%23000'/%3E%3C/svg%3E"); }
+.paper[data-template='desktop'] :is(p, dl, dd, h2) { margin: 0; }
+
+.paper[data-template='desktop'] .d-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.paper[data-template='desktop'] .d-top { grid-template-columns: 1.55fr 1fr; }
+.paper[data-template='desktop'] .d-win { margin: 0 3px 17px 0; background: #fff; border: 2px solid #000; box-shadow: 3px 3px 0 #000; }
+.paper[data-template='desktop'] .d-bar { position: relative; display: flex; justify-content: center; align-items: center; height: 22px; border-bottom: 2px solid #000; background: repeating-linear-gradient(#000 0 2px, #fff 2px 4px); }
+.paper[data-template='desktop'] .d-bar h2 { margin: 0; padding: 0 10px; background: #fff; font-family: 'Pixelify Sans', monospace; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; }
+.paper[data-template='desktop'] .d-close { position: absolute; left: 5px; top: 4px; width: 12px; height: 12px; background: #fff; border: 2px solid #000; }
+.paper[data-template='desktop'] .d-in { padding: 9px 12px 10px; }
+.paper[data-template='desktop'] .d-in b { font-weight: 700; }
+
+/* the amount */
+.paper[data-template='desktop'] .d-k { font-weight: 500; }
+.paper[data-template='desktop'] .d-amount { font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; margin: 2px 0 4px; }
+.paper[data-template='desktop'] .d-by { font-size: 15px; line-height: 20px; }
+.paper[data-template='desktop'] .d-by b { font-size: 22px; font-weight: 800; margin-left: 4px; }
+.paper[data-template='desktop'] .d-n { font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 700; }
+.paper[data-template='desktop'] .d-sub { margin-top: 4px; font-size: 12.5px; }
+
+.paper[data-template='desktop'] dl > div { display: flex; justify-content: space-between; gap: 10px; padding: 1px 0; }
+.paper[data-template='desktop'] dd { font-weight: 600; text-align: right; }
+.paper[data-template='desktop'] .d-who { display: flex; gap: 10px; align-items: center; margin-bottom: 2px; }
+.paper[data-template='desktop'] .d-logo { display: block; width: 24px; flex: none; }
+.paper[data-template='desktop'] .d-iban { white-space: nowrap; }
+.paper[data-template='desktop'] .d-letter p { margin-bottom: 4px; max-width: 640px; }
+.paper[data-template='desktop'] .d-aging { display: flex; justify-content: space-between; gap: 12px; }
+.paper[data-template='desktop'] .d-aging > div { display: block; }
+
+/* the lines */
+.paper[data-template='desktop'] .d-tbl { width: 100%; font-variant-numeric: tabular-nums; }
+.paper[data-template='desktop'] .d-tbl th { padding: 2px 0 4px; border-bottom: 2px solid #000; font-weight: 700; font-size: 12.5px; vertical-align: bottom; }
+.paper[data-template='desktop'] .d-tbl td { padding: 4px 0; border-bottom: 1px dotted #000; vertical-align: top; }
+.paper[data-template='desktop'] .d-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.paper[data-template='desktop'] .d-tbl .nm { font-weight: 600; }
+.paper[data-template='desktop'] .d-tbl .ds { color: #2a2a2a; margin-left: 6px; }
+.paper[data-template='desktop'] .d-tbl .carry td { font-weight: 500; color: #2a2a2a; }
+.paper[data-template='desktop'] .d-tbl :is(th, td).k-n { width: 22%; }
+.paper[data-template='desktop'] .d-tbl :is(th, td).k-issued,
+.paper[data-template='desktop'] .d-tbl :is(th, td).k-due { width: 15%; }
+
+.paper[data-template='desktop'] .d-sums { width: 310px; margin: 10px 0 0 auto; font-variant-numeric: tabular-nums; }
+.paper[data-template='desktop'] .d-sums .sum { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; border-bottom: 1px dotted #000; }
+.paper[data-template='desktop'] .d-sums dt small { display: block; font-size: 11.5px; line-height: 15px; color: #2a2a2a; }
+.paper[data-template='desktop'] .d-sums dd { text-align: right; white-space: nowrap; font-weight: 500; }
+.paper[data-template='desktop'] .d-sums .sum:is([data-k='total'], [data-k='balance']) { font-weight: 700; }
+.paper[data-template='desktop'] .d-sums .sum:is([data-k='balance'], [data-k='total']:last-child, [data-kind='receipt'] [data-k='total']) { margin-top: 6px; padding: 4px 8px; border: 0; background: #000; color: #fff; font-size: 22px; line-height: 28px; }
+.paper[data-template='desktop'] .d-sums .sum:is([data-k='balance'], [data-k='total']:last-child, [data-kind='receipt'] [data-k='total']) dt { font-family: 'Pixelify Sans', monospace; font-weight: 600; }
+.paper[data-template='desktop'] .d-sums .sum:is([data-k='balance'], [data-k='total']:last-child, [data-kind='receipt'] [data-k='total']) dd { font-weight: 700; }
+
+.paper[data-template='desktop'] .d-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.paper[data-template='desktop'] .d-sign i { display: block; height: 40px; border-bottom: 1px solid #000; margin-bottom: 3px; }
+.paper[data-template='desktop'] .d-sign span { font-size: 12px; }
+.paper[data-template='desktop'] .d-foot { display: flex; justify-content: space-between; margin-top: auto; padding: 4px 8px; align-self: flex-start; width: 100%; background: #fff; border: 2px solid #000; font-size: 12px; font-weight: 500; }
+/* a receipt ends with what was received; the open balance stays a plain row */
+.paper[data-template='desktop'][data-kind='receipt'] .d-sums .sum[data-k='balance'] { margin-top: 0; padding: 3px 0; background: none; color: #000; border-bottom: 1px dotted #000; font-family: inherit; font-size: 13px; line-height: 18px; }
+.paper[data-template='desktop'][data-kind='receipt'] .d-sums .sum[data-k='balance'] dt { font-family: inherit; font-weight: 700; }
+.paper[data-template='desktop'] .d-sums .sum:is([data-k='balance'], [data-k='total']:last-child, [data-kind='receipt'] [data-k='total']) dt small { color: #fff; font-family: 'Work Sans', sans-serif; font-weight: 500; }
+.paper[data-template='desktop'][data-kind='receipt'] .d-sums .sum[data-k='balance'] dt small { color: #2a2a2a; }

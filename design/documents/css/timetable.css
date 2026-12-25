@@ -1,0 +1,84 @@
+/* Timetable: Sofia Sans Semi Condensed, black on white with pale grey bands and one signal red mark at the total. */
+@font-face { font-family: 'Sofia Sans Semi Condensed'; src: url('/shared/fonts/sofia-sans-semi-condensed.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
+
+.paper[data-template='timetable'] { font-family: 'Sofia Sans Semi Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 13px; line-height: 17px; color: #111; font-variant-numeric: tabular-nums; }
+.paper[data-template='timetable'] .tt-sheet { display: flex; flex-direction: column; width: 100%; padding: 30px 32px 26px; }
+.paper[data-template='timetable'] :is(p, dl, dd, ol, li, h2) { margin: 0; padding: 0; }
+.paper[data-template='timetable'] b { font-weight: 700; }
+
+/* the head: title, amount and date in one line, then every fact in one table row */
+.paper[data-template='timetable'] .tt-top { display: flex; align-items: flex-end; gap: 26px; padding-bottom: 10px; }
+.paper[data-template='timetable'] .tt-title { flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 30px; line-height: 34px; }
+.paper[data-template='timetable'] .tt-logo { display: block; width: 28px; }
+.paper[data-template='timetable'] .tt-ask { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; }
+.paper[data-template='timetable'] .tt-ask span { font-size: 13px; line-height: 16px; color: #333; }
+.paper[data-template='timetable'] .tt-ask b { font-weight: 800; font-size: 30px; line-height: 34px; white-space: nowrap; }
+.paper[data-template='timetable'] .tt-when b { font-size: 24px; line-height: 34px; }
+.paper[data-template='timetable'] .tt-run { border-bottom: 2px solid #111; margin-bottom: 10px; align-items: center; }
+.paper[data-template='timetable'] .tt-run .tt-title { font-size: 20px; line-height: 26px; }
+
+.paper[data-template='timetable'] .tt-facts { width: 100%; table-layout: auto; border-top: 3px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='timetable'] .tt-facts td { padding: 6px 12px 7px 0; vertical-align: top; font-size: 12.5px; line-height: 16px; }
+.paper[data-template='timetable'] .tt-facts td + td { padding-left: 12px; border-left: 1px solid #999; }
+.paper[data-template='timetable'] .tt-facts p { margin: 0; }
+.paper[data-template='timetable'] .tt-k { display: block; font-size: 11px; line-height: 14px; font-weight: 500; color: #444; }
+.paper[data-template='timetable'] .tt-facts td.tt-date { white-space: nowrap; }
+.paper[data-template='timetable'] .tt-facts td.tt-party { width: 30%; }
+.paper[data-template='timetable'] .tt-letter { padding: 10px 0 0; }
+.paper[data-template='timetable'] .tt-letter p { margin-bottom: 3px; }
+.paper[data-template='timetable'] .tt-aging { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0 0; padding: 5px 0; border-top: 1px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='timetable'] .tt-aging dt { font-size: 11.5px; color: #333; }
+.paper[data-template='timetable'] .tt-aging dd { font-weight: 700; }
+
+/* the lines */
+.paper[data-template='timetable'] .tt-lines { margin-top: 12px; }
+.paper[data-template='timetable'] .tt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+.paper[data-template='timetable'] .tt-lines[data-cols='1'] .tt-cols { grid-template-columns: 1fr; }
+.paper[data-template='timetable'] .tt-col { min-width: 0; }
+.paper[data-template='timetable'] .tt-col ol { list-style: none; }
+.paper[data-template='timetable'] :is(.tt-h, .tt-col li) { display: grid; grid-template-columns: 22px minmax(0, 1fr) 34px 62px 70px; align-items: baseline; gap: 0 6px; }
+.paper[data-template='timetable'] .tt-lines[data-cols='1'] :is(.tt-h, .tt-col li) { grid-template-columns: 34px minmax(0, 1fr) 56px 90px 100px; }
+.paper[data-template='timetable'] .tt-h { padding: 2px 6px 2px 4px; border-bottom: 2px solid #111; font-size: 11.5px; line-height: 16px; font-weight: 700; }
+.paper[data-template='timetable'] .tt-col li { padding: 0 6px 0 4px; height: var(--rh, 20px); line-height: var(--rh, 20px); font-size: 13px; }
+.paper[data-template='timetable'] .tt-col li:nth-child(even) { background: #ececec; }
+.paper[data-template='timetable'] .tt-lines[data-cols='1'] .tt-col li { font-size: 14px; padding: 0 8px 0 6px; }
+.paper[data-template='timetable'] .tt-lines[data-cols='1'] .tt-h { font-size: 12px; padding: 3px 8px 3px 6px; }
+.paper[data-template='timetable'] .tt-n { color: #444; }
+.paper[data-template='timetable'] .tt-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.paper[data-template='timetable'] .tt-name i { font-style: normal; color: #444; margin-left: 4px; }
+.paper[data-template='timetable'] :is(.tt-q, .tt-p, .tt-net) { text-align: right; white-space: nowrap; }
+.paper[data-template='timetable'] .tt-net { font-weight: 700; }
+.paper[data-template='timetable'] .tt-carry { display: flex; justify-content: space-between; padding: 3px 4px; margin: 2px 0; border-bottom: 1px solid #111; font-weight: 500; }
+.paper[data-template='timetable'] .tt-carry:first-child { border-top: 0; }
+.paper[data-template='timetable'] .tt-tbl { width: 100%; }
+.paper[data-template='timetable'] .tt-tbl th { padding: 3px 4px; border-bottom: 2px solid #111; font-size: 11.5px; font-weight: 700; vertical-align: bottom; }
+.paper[data-template='timetable'] .tt-tbl td { padding: 10px 4px; vertical-align: top; font-size: 14px; }
+.paper[data-template='timetable'] .tt-tbl tbody tr:nth-child(even) { background: #ececec; }
+.paper[data-template='timetable'] .tt-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.paper[data-template='timetable'] .tt-tbl .carry td { font-weight: 500; }
+
+/* all sums in one row at the foot */
+.paper[data-template='timetable'] .tt-sums { display: flex; align-items: stretch; margin-top: 12px; border-top: 1px solid #111; border-bottom: 1px solid #111; }
+.paper[data-template='timetable'] .tt-sum { flex: 1; min-width: 0; padding: 6px 10px 7px; border-left: 1px solid #999; }
+.paper[data-template='timetable'] .tt-sum:first-child { padding-left: 0; border-left: 0; }
+.paper[data-template='timetable'] .tt-sum dt { font-size: 12px; line-height: 15px; color: #333; }
+.paper[data-template='timetable'] .tt-sum dt small { display: block; font-size: 11px; line-height: 14px; color: #444; }
+.paper[data-template='timetable'] .tt-sum dd { font-weight: 700; font-size: 17px; line-height: 24px; white-space: nowrap; }
+.paper[data-template='timetable'] .tt-sum[data-k='total'],
+.paper[data-template='timetable'] .tt-sum[data-k='balance'] { flex: 1.5; }
+.paper[data-template='timetable'] .tt-sum[data-k='total'] dt::before,
+.paper[data-template='timetable'] .tt-sum[data-k='balance'] dt::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; background: #c4161c; }
+.paper[data-template='timetable'] .tt-sum[data-k='total'] dt,
+.paper[data-template='timetable'] .tt-sum[data-k='balance'] dt { font-weight: 700; color: #111; }
+.paper[data-template='timetable'] .tt-sum[data-k='total'] dd,
+.paper[data-template='timetable'] .tt-sum[data-k='balance'] dd { font-weight: 800; font-size: 26px; line-height: 32px; }
+.paper[data-template='timetable'] .tt-bank { margin-top: 10px; display: flex; gap: 10px; align-items: baseline; }
+.paper[data-template='timetable'] .tt-bank h2 { font-size: 12.5px; font-weight: 700; }
+.paper[data-template='timetable'] .tt-iban { white-space: nowrap; font-size: 15px; }
+.paper[data-template='timetable'] .tt-note { margin-top: 6px; }
+.paper[data-template='timetable'] .tt-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 10px; }
+.paper[data-template='timetable'] .tt-sign i { display: block; height: 44px; border-bottom: 1px solid #111; margin-bottom: 4px; }
+.paper[data-template='timetable'] .tt-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 10px; color: #333; font-size: 12px; }
+
+.paper[data-template='timetable'] .tt-col li { align-items: center; }
+.paper[data-template='timetable'] .tt-facts .tt-party p { white-space: nowrap; }

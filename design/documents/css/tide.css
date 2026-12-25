@@ -1,0 +1,69 @@
+/* Tide: Commissioner, black text, deep sea green lines. The sea chart at the foot is an SVG of thin lines with a clear window for the bank details. */
+@font-face { font-family: 'Commissioner'; src: url('/shared/fonts/commissioner.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.paper[data-template='tide'] { font-family: 'Commissioner', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; line-height: 19px; color: #10211d; font-variant-numeric: tabular-nums; --t-sea: #0b5a4d; }
+.paper[data-template='tide'] .t-sheet { display: flex; flex-direction: column; width: 100%; padding: 36px 36px 26px; }
+.paper[data-template='tide'] :is(p, dl, dd, h1, h2) { margin: 0; }
+
+/* head: the title and dates left, amount and date right */
+.paper[data-template='tide'] .t-head { display: grid; grid-template-columns: 1fr 300px; gap: 0 40px; align-items: start; }
+.paper[data-template='tide'] .t-id h1 { font-size: 38px; line-height: 42px; font-weight: 800; letter-spacing: -0.015em; }
+.paper[data-template='tide'] .t-no { font-size: 20px; line-height: 26px; font-weight: 500; }
+.paper[data-template='tide'] .t-id dl { margin-top: 12px; }
+.paper[data-template='tide'] .t-id dl > div { display: flex; gap: 12px; }
+.paper[data-template='tide'] .t-id dt { min-width: 76px; color: #36514b; }
+.paper[data-template='tide'] .t-id dd { font-weight: 700; }
+.paper[data-template='tide'] .t-id > p:not(.t-no) { font-weight: 600; }
+.paper[data-template='tide'] .t-hero { padding-top: 8px; border-top: 3px solid var(--t-sea); }
+.paper[data-template='tide'] .t-cap { font-weight: 600; font-size: 14px; line-height: 20px; }
+.paper[data-template='tide'] .t-amount { font-weight: 800; line-height: 42px; white-space: nowrap; letter-spacing: -0.01em; }
+.paper[data-template='tide'] .t-by { font-size: 15px; line-height: 22px; }
+.paper[data-template='tide'] .t-by b { font-weight: 800; }
+.paper[data-template='tide'] .t-sub { font-size: 12px; line-height: 17px; margin-top: 2px; color: #36514b; }
+
+.paper[data-template='tide'] .t-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--t-sea); }
+.paper[data-template='tide'] .t-parties h2 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 800; color: var(--t-sea); }
+.paper[data-template='tide'] .t-name { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 21px; font-weight: 800; }
+.paper[data-template='tide'] .t-logo { display: block; flex: none; width: 22px; }
+.paper[data-template='tide'] .t-letter { margin-top: 14px; max-width: 620px; }
+.paper[data-template='tide'] .t-letter p { margin-bottom: 4px; }
+.paper[data-template='tide'] .t-aging { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 6px 0; border-top: 1px solid var(--t-sea); border-bottom: 1px solid var(--t-sea); }
+.paper[data-template='tide'] .t-aging dt { color: #36514b; }
+.paper[data-template='tide'] .t-aging dd { font-weight: 800; }
+
+.paper[data-template='tide'] .t-run { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 3px solid var(--t-sea); margin-bottom: 8px; }
+.paper[data-template='tide'] .t-run h1 { font-size: 20px; line-height: 26px; font-weight: 800; }
+.paper[data-template='tide'] .t-run p { font-weight: 600; }
+
+/* table */
+.paper[data-template='tide'] .t-lines { margin-top: 24px; }
+.paper[data-template='tide'] .t-tbl { width: 100%; }
+.paper[data-template='tide'] .t-tbl th { padding: 3px 0; border-bottom: 2px solid var(--t-sea); font-weight: 700; color: var(--t-sea); vertical-align: bottom; }
+.paper[data-template='tide'] .t-tbl td { padding: 8px 0; border-bottom: 1px solid #c2d0cc; vertical-align: top; }
+.paper[data-template='tide'] .t-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 14px; }
+.paper[data-template='tide'] .t-tbl .nm { font-weight: 700; }
+.paper[data-template='tide'] .t-tbl .ds { color: #36514b; margin-left: 6px; }
+.paper[data-template='tide'] .t-tbl .carry td { font-weight: 600; color: #36514b; }
+
+/* sums */
+.paper[data-template='tide'] .t-end { display: flex; justify-content: space-between; gap: 32px; margin-top: 12px; }
+.paper[data-template='tide'] .t-note { max-width: 300px; }
+.paper[data-template='tide'] .t-sums { flex: none; width: 320px; margin-left: auto; }
+.paper[data-template='tide'] .t-sum { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border-bottom: 1px solid #c2d0cc; }
+.paper[data-template='tide'] .t-sum dt small { display: block; color: #36514b; font-size: 11.5px; line-height: 15px; }
+.paper[data-template='tide'] .t-sum dd { text-align: right; white-space: nowrap; font-weight: 600; }
+.paper[data-template='tide'] .t-sum:is([data-k='total'], [data-k='balance']) { font-size: 16px; line-height: 24px; font-weight: 800; border-bottom: 3px solid var(--t-sea); }
+.paper[data-template='tide'] .t-sum:is([data-k='total'], [data-k='balance']) dd { font-weight: 800; }
+.paper[data-template='tide'] .t-sum[data-k='total'] { border-top: 3px solid var(--t-sea); margin-top: 4px; }
+.paper[data-template='tide'] .t-sum[data-k='balance'] { border-top: 0; }
+
+/* the sea */
+.paper[data-template='tide'] .t-sea { position: relative; flex: none; height: 258px; margin-top: auto; overflow: hidden; }
+.paper[data-template='tide'] .t-sea svg { position: absolute; inset: 0; display: block; }
+.paper[data-template='tide'] .t-sea path { fill: none; stroke: var(--t-sea); stroke-width: 0.9; stroke-linejoin: round; }
+.paper[data-template='tide'] .t-window { position: absolute; left: 0; right: 0; padding-top: 10px; }
+.paper[data-template='tide'] .t-wname { display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; line-height: 20px; }
+.paper[data-template='tide'] .t-wname span { font-weight: 400; font-size: 13px; }
+.paper[data-template='tide'] .t-iban { font-weight: 800; font-size: 17px; line-height: 26px; white-space: nowrap; }
+.paper[data-template='tide'] .t-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; padding-top: 4px; }
+.paper[data-template='tide'] .t-sign i { display: block; height: 34px; border-bottom: 1px solid #10211d; margin-bottom: 4px; }

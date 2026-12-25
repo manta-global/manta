@@ -10,12 +10,13 @@ const header = (m, pg) => {
       x.text ? `<p>${x.text}</p>` : `<p>${m.labelled(x.label, x.value)}</p>`
     )
     .join('');
+  const term = m.termNote ? `<p>( ${m.termNote} )</p>` : '';
   const logo = m.opt.showLogo
     ? `<div class="m-logo" style="width:${m.opt.logoSize}%">${m.opt.logo ?? mark()}</div>`
     : '';
   if (pg.i > 0)
     return `<div class="m-head m-run"><div><h4 class="label"># ${m.number}</h4><p>${m.fill(m.M.page, { n: pg.i + 1, of: pg.of })}</p></div></div>`;
-  return `<div class="m-head"><div><h1 class="m-title">${m.title}</h1>${m.number ? `<h4 class="label"># ${m.number}</h4>` : ''}${meta}</div>${logo}</div>`;
+  return `<div class="m-head"><div><h1 class="m-title">${m.title}</h1>${m.number ? `<h4 class="label"># ${m.number}</h4>` : ''}${meta}${term}</div>${logo}</div>`;
 };
 
 const letter = m =>
@@ -90,7 +91,8 @@ const note = m =>
     : '';
 
 export default {
-  caps: { solo: 9, first: 9, mid: 20, last: 13 },
+  caps: { solo: 6, first: 9, mid: 17, last: 12 },
+  capsLetter: { solo: 5, first: 8, mid: 15, last: 10 },
   sheet: (m, pg) =>
     `<div class="m-root" style="font-size:${m.opt.fontSize};--accent:${m.opt.accent};--align:${m.opt.align}">${header(m, pg)}<div class="m-main">${pg.i === 0 ? letter(m) + aging(m) : ''}${main(m, pg)}</div>${pg.i === 0 ? footer(m) : `<div class="m-foot"><div class="m-col"></div></div>`}${pg.last ? note(m) : ''}</div>`,
 };

@@ -17,10 +17,11 @@ const header = (m, pg) => {
       x.text ? `<p>${x.text}</p>` : `<p>${m.labelled(x.label, x.value)}</p>`
     )
     .join('');
+  const term = m.termNote ? `<p>( ${m.termNote} )</p>` : '';
   const logo = m.opt.showLogo
     ? `<div class="b-logo" style="max-width:${m.opt.logoSize}%">${m.opt.logo ?? mark()}</div>`
     : '';
-  return `${logo}<div class="b-header"><div class="b-left">${company}${to}</div><div class="b-right"><h1 class="b-title">${m.title}</h1>${m.number ? `<h4>#${m.number}</h4>` : ''}${meta}</div></div>`;
+  return `${logo}<div class="b-header"><div class="b-left">${company}${to}</div><div class="b-right"><h1 class="b-title">${m.title}</h1>${m.number ? `<h4>#${m.number}</h4>` : ''}${meta}${term}</div></div>`;
 };
 
 const letter = m =>
@@ -75,6 +76,7 @@ const footer = m =>
 
 export default {
   caps: { solo: 8, first: 9, mid: 20, last: 16 },
+  capsLetter: { solo: 7, first: 9, mid: 20, last: 16 },
   sheet: (m, pg) =>
     `<div class="b-root" style="font-size:${m.opt.fontSize};--accent:${m.opt.accent};--align:${m.opt.align}">${header(m, pg)}<div class="b-content">${pg.i === 0 ? letter(m) + aging(m) : ''}${table(m, pg)}</div>${pg.last ? footer(m) : ''}</div>`,
 };

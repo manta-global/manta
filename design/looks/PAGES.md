@@ -63,4 +63,4 @@ The sizes of social and store images change. Check the current size of a platfor
 
 ## Documents
 
-The collection `documents/` has 6 templates with 11 documents each: invoice, discount and paid, part payment, two sheets, estimate, credit note, US Letter, German, reminder letter, statement and receipt. The last three are planned. A4 is 794 x 1123 px, US Letter 816 x 1056 px.
+The collection `documents/` has 50 templates with 11 documents each: invoice, discount and paid, part payment, a long invoice, estimate, credit note, US Letter, German, reminder letter, statement and receipt. The last three are planned. A4 is 794 x 1123 px, US Letter 816 x 1056 px.

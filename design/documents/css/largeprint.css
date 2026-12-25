@@ -1,0 +1,64 @@
+/* Large print: Atkinson Hyperlegible Next, body 17px, black only, thick rules. Smallest text is 14.5px. */
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/shared/fonts/atkinson-hyperlegible-next.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+
+.paper[data-template='largeprint'] { font-family: 'Atkinson Hyperlegible Next', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 24px; color: #000; font-variant-numeric: tabular-nums; }
+.paper[data-template='largeprint'] .l-sheet { display: flex; flex-direction: column; width: 100%; padding: 30px 32px 28px; }
+.paper[data-template='largeprint'] :is(p, dl, dd, h1, h2) { margin: 0; }
+
+.paper[data-template='largeprint'] .l-top { padding-bottom: 8px; border-bottom: 6px solid #000; }
+.paper[data-template='largeprint'] .l-top h1 { font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -0.01em; }
+.paper[data-template='largeprint'] .l-top h1 span { font-weight: 500; }
+.paper[data-template='largeprint'] .l-run { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 6px solid #000; margin-bottom: 6px; }
+.paper[data-template='largeprint'] .l-run h1 { font-size: 28px; line-height: 36px; font-weight: 800; }
+.paper[data-template='largeprint'] .l-run p { font-weight: 700; }
+
+.paper[data-template='largeprint'] .l-pay { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 10px 0 12px; border-bottom: 3px solid #000; }
+.paper[data-template='largeprint'] .l-lab { font-size: 19px; line-height: 26px; font-weight: 700; }
+.paper[data-template='largeprint'] .l-amount { font-weight: 800; line-height: 58px; white-space: nowrap; letter-spacing: -0.015em; }
+.paper[data-template='largeprint'] .l-date { font-size: 32px; line-height: 58px; font-weight: 800; white-space: nowrap; }
+.paper[data-template='largeprint'] .l-by { text-align: right; }
+.paper[data-template='largeprint'] .l-sub { font-size: 15px; line-height: 20px; font-weight: 600; }
+
+.paper[data-template='largeprint'] .l-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; padding: 10px 0 12px; border-bottom: 3px solid #000; }
+.paper[data-template='largeprint'] .l-parties h2 { margin: 0 0 2px; font-size: 19px; line-height: 26px; font-weight: 800; }
+.paper[data-template='largeprint'] .l-name { display: flex; align-items: center; gap: 8px; font-size: 19px; line-height: 26px; font-weight: 700; }
+.paper[data-template='largeprint'] .l-logo { display: block; flex: none; width: 24px; }
+.paper[data-template='largeprint'] .l-parties p { overflow-wrap: anywhere; }
+.paper[data-template='largeprint'] .l-meta { display: flex; flex-wrap: wrap; gap: 0 36px; padding: 8px 0; border-bottom: 3px solid #000; }
+.paper[data-template='largeprint'] .l-meta > div { display: flex; gap: 10px; }
+.paper[data-template='largeprint'] .l-meta dd { font-weight: 800; }
+.paper[data-template='largeprint'] .l-texts { padding: 6px 0; font-weight: 700; border-bottom: 3px solid #000; }
+.paper[data-template='largeprint'] .l-letter { padding: 7px 0; border-bottom: 3px solid #000; }
+.paper[data-template='largeprint'] .l-letter p { margin-bottom: 6px; }
+.paper[data-template='largeprint'] .l-aging { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 3px solid #000; }
+.paper[data-template='largeprint'] .l-aging dt { font-size: 15px; line-height: 20px; font-weight: 600; }
+.paper[data-template='largeprint'] .l-aging dd { font-weight: 800; }
+
+/* the lines: one row each where the text allows it */
+.paper[data-template='largeprint'] .l-lines { margin-top: 10px; }
+.paper[data-template='largeprint'] .l-tbl { width: 100%; }
+.paper[data-template='largeprint'] .l-tbl th { padding: 2px 0 4px; border-bottom: 4px solid #000; font-size: 15px; line-height: 20px; font-weight: 800; vertical-align: bottom; }
+.paper[data-template='largeprint'] .l-tbl td { padding: 6px 0; border-bottom: 2px solid #000; vertical-align: top; }
+.paper[data-template='largeprint'] .l-tbl :is(th, td).num { text-align: right; white-space: nowrap; padding-left: 12px; }
+.paper[data-template='largeprint'] .l-tbl .nm { font-weight: 800; }
+.paper[data-template='largeprint'] .l-tbl .ds { font-size: 15px; font-weight: 500; margin-left: 4px; }
+.paper[data-template='largeprint'] .l-tbl td.k-net { font-weight: 800; }
+.paper[data-template='largeprint'] .l-tbl .carry td { font-weight: 700; }
+.paper[data-template='largeprint'] .l-tbl :is(th, td).k-n { white-space: nowrap; padding-right: 10px; }
+
+/* sums, bank, note */
+.paper[data-template='largeprint'] .l-sums { width: 430px; margin: 10px 0 0 auto; }
+.paper[data-template='largeprint'] .l-sum { display: flex; justify-content: space-between; gap: 14px; padding: 5px 0; border-bottom: 2px solid #000; }
+.paper[data-template='largeprint'] .l-sum dt small { display: block; font-size: 15px; line-height: 20px; font-weight: 500; }
+.paper[data-template='largeprint'] .l-sum dd { text-align: right; white-space: nowrap; font-weight: 700; }
+.paper[data-template='largeprint'] .l-sum:is([data-k='total'], [data-k='balance']) { font-size: 24px; line-height: 34px; font-weight: 800; border-bottom: 6px solid #000; }
+.paper[data-template='largeprint'] .l-sum:is([data-k='total'], [data-k='balance']) dd { font-weight: 800; }
+.paper[data-template='largeprint'] .l-sum[data-k='total'] { border-top: 6px solid #000; margin-top: 6px; }
+.paper[data-template='largeprint'] .l-sum[data-k='balance'] { border-top: 0; }
+.paper[data-template='largeprint'] .l-bank { margin-top: 8px; padding-top: 8px; border-top: 3px solid #000; }
+.paper[data-template='largeprint'] .l-bank h2 { margin: 0; font-size: 19px; line-height: 26px; font-weight: 800; }
+.paper[data-template='largeprint'] .l-iban { font-size: 26px; line-height: 34px; font-weight: 800; white-space: nowrap; }
+.paper[data-template='largeprint'] .l-note { margin-top: 10px; }
+.paper[data-template='largeprint'] .l-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 12px; }
+.paper[data-template='largeprint'] .l-sign i { display: block; height: 52px; border-bottom: 3px solid #000; margin-bottom: 4px; }
+.paper[data-template='largeprint'] .l-sign span { font-weight: 700; }
