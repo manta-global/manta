@@ -13,6 +13,7 @@
 - **Risk:** LOW
 - **Depends on:** [057](057-consistent-currency-precision.md)
 - **Category:** direction
+- **Mockup:** `item-prices` in the [design lab](../design/README.md) (`npm run design`)
 - **Planned at:** commit `6e3a553`, 2026-11-19
 
 ## Why this matters

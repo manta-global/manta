@@ -1,0 +1,240 @@
+/* Sales pages: dashboard, invoices, credit notes, estimates, recurring. Every rule starts with .win.sales so other app pages keep the shared look. */
+
+.win.sales .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.win.sales .page-head { flex: none; padding-bottom: 20px; }
+.win.sales .page-foot { flex: none; }
+.win.sales .page-head p { margin-top: 0; }
+.win.sales.dash .page-head p { margin-top: 2px; }
+.win.sales .page-body { display: flex; flex-direction: column; }
+.win.sales .page-body > * { flex: none; }
+.win.sales .btn.secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.win.sales .btn.secondary:hover { background: color-mix(in oklch, var(--secondary) 80%, var(--foreground)); }
+.win.sales .btn.link { min-height: 22px; }
+.win.sales .btn.danger { color: color-mix(in oklch, var(--destructive) 75%, var(--foreground)); }
+
+/* ---------- Lists ---------- */
+.win.sales .filters { margin-bottom: 18px; }
+.win.sales th { height: 38px; }
+.win.sales td { height: 49px; padding: 8px 12px; }
+.win.sales td small { line-height: 20px; }
+.win.sales td.pick, .win.sales th.pick { padding-right: 0; }
+@media (min-width: 641px) {
+  .win.sales td.pick, .win.sales th.pick { width: 41px; }
+  .win.sales td.more, .win.sales th.more { width: 74px; padding-left: 12px; }
+.win.sales td.c-number { width: 15%; } .win.sales .table:not(.boxed) td.wide { width: 15.5%; } .win.sales td.c-due { width: 14%; } .win.sales td.c-status { width: 16.5%; }
+  .win.sales td.c-client { width: 17%; } .win.sales td.c-repeat { width: 11%; } .win.sales td.c-next { width: 13.5%; } .win.sales td.c-active { width: 11%; }
+  .win.sales .table.recurring td.wide { width: 23%; }
+  .win.sales .boxed td.wide { width: auto; } .win.sales .boxed td.end { width: 1%; }
+}
+.win.sales td.more .btn { margin-left: -4px; }
+.win.sales tbody tr:has([data-open]) td { background: var(--muted); }
+.win.sales tbody [data-open] { background: var(--accent); }
+.win.sales td .switch { vertical-align: middle; }
+.win.sales .switch { width: 32px; height: 18px; padding: 2px; border: 1px solid transparent; background: var(--input); }
+.win.sales .switch::after { box-shadow: 0 1px 2px oklch(0 0 0 / 20%); }
+.win.sales .switch[aria-checked='true'] { background: var(--primary); }
+.win.sales .switch[aria-checked='true']::after { background: var(--primary-foreground); }
+
+/* Row menu: a popup under the "…" on a desktop, a sheet from the bottom on a phone. */
+.win.sales .pop { position: relative; display: inline-block; }
+.win.sales .menu { min-width: 176px; width: max-content; padding: 4px; border-radius: 10px; box-shadow: 0 0 0 1px oklch(0 0 0 / 8%), 0 8px 24px -6px oklch(0 0 0 / 22%); }
+.win.sales .menu button { min-height: 28px; padding: 0 8px; border-radius: 6px; font-size: 14px; }
+.win.sales .menu svg { color: color-mix(in oklch, var(--popover-foreground) 85%, var(--popover)); }
+.win.sales .menu .danger svg { color: var(--destructive); }
+.win.sales .menu hr { margin: 4px -4px; }
+.win.sales .menu .menu-title { display: none; }
+.win.sales .row-menu { position: absolute; top: calc(100% + 3px); right: -2px; z-index: 30; }
+.win.sales .row-menu button svg:last-child:not(:first-child) { color: var(--muted-foreground); }
+.win.sales .menu-scrim { display: none; }
+@media (max-height: 700px) and (min-width: 641px) { .win.sales .row-menu { top: auto; bottom: calc(100% + 3px); } }
+
+/* Selected rows: the bar floats at the bottom of the panel. */
+.win.sales tr[aria-selected] td { background: color-mix(in oklch, var(--muted) 60%, transparent); }
+.win.sales .selbar { position: sticky; bottom: 24px; z-index: 20; margin-top: auto; align-self: center; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-over); }
+.win.sales .check[aria-checked='mixed'] { color: var(--muted-foreground); }
+.win.sales .selbar > span { color: var(--muted-foreground); margin-right: 2px; }
+.win.sales .selbar .btn.small { min-height: 28px; }
+.win.sales .page-body:has(.selbar) { padding-bottom: 0; }
+.win.sales .selbar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 24px; }
+
+/* Empty states have a dashed edge and fill the page. */
+.win.sales .page-body > .empty { flex: 1; align-content: center; gap: 0; padding: 48px 20px; border: 1px dashed color-mix(in oklch, var(--border) 85%, transparent); border-radius: 16px; }
+.win.sales .empty h2 { font: 500 14px/20px var(--font); }
+.win.sales .empty p { margin-top: 10px; }
+.win.sales .empty .btn { margin-top: 18px; }
+.win.sales .empty-icon { width: 80px; height: 80px; margin-bottom: 17px; border-radius: 50%; }
+.win.sales .empty-icon svg { width: 34px; height: 34px; }
+.win.sales .empty.plain { min-height: 320px; }
+
+.win.sales .toast { left: 16px; bottom: 16px; width: min(383px, calc(100% - 32px)); gap: 12px; padding: 15px 15px 15px 16px; border: 1px solid var(--border); border-radius: 16px; }
+.win.sales .toast > svg:first-child { display: none; }
+.win.sales .toast > span { flex: 1; }
+.win.sales .toast .btn.small { min-height: 28px; }
+
+/* ---------- Sheets ---------- */
+.win.sales .sheet > header { align-items: flex-start; padding: 16px 8px 16px 16px; }
+.win.sales .sheet > header h2 { font: 500 16px/24px var(--font-title); }
+.win.sales .sheet > header p { margin-top: 4px; }
+.win.sales .sheet > header .btn { width: 36px; min-height: 36px; margin-top: -8px; }
+.win.sales .sheet-body { gap: 16px; padding: 16px; }
+.win.sales .figure + .rows { margin-top: 8px; }
+.win.sales .sheet > footer { padding: 16px; }
+.win.sales .sheet > footer .btn.square { margin-right: 0; }
+.win.sales .part { display: grid; gap: 16px; margin-top: 12px; min-width: 0; }
+.win.sales .part > h3, .win.sales .part > .between { margin-bottom: -4px; }
+.win.sales .part h3 { font: 500 14px/20px var(--font); }
+.win.sales .part .sums { margin-top: -3px; }
+.win.sales .figure { padding: 16px; border-radius: 12px; }
+.win.sales .figure strong { margin-top: 4px; font: 600 25px/30px var(--font-num); letter-spacing: -0.025em; }
+.win.sales .figure .figure-sub { display: block; margin-top: 8px; }
+.win.sales .figure-link { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.win.sales .rows { gap: 10px; }
+.win.sales .rows > div { grid-template-columns: 112px minmax(0, 1fr); }
+.win.sales .sums { gap: 6px; width: 256px; max-width: 100%; margin-left: auto; }
+.win.sales .sheet .sums { margin-left: auto; }
+.win.sales .sums .total { padding-top: 6px; font-weight: 500; }
+.win.sales .sums .strong, .win.sales .sums .strong dt { font-weight: 500; color: var(--foreground); }
+.win.sales .table.boxed { border-radius: 10px; }
+.win.sales .boxed th { height: 38px; font-size: 14px; padding: 0 12px; }
+.win.sales .boxed td { padding: 8px 12px; vertical-align: top; }
+.win.sales .boxed td.end { padding-left: 4px; }
+.win.sales .list.boxed { border-radius: 10px; }
+.win.sales .list li { align-items: flex-start; padding: 8px 12px; }
+.win.sales .list.drafts li { align-items: center; }
+.win.sales .list.drafts svg { color: var(--muted-foreground); }
+.win.sales .list li > span:first-child { flex: 1; min-width: 0; }
+.win.sales .list li > .badge { align-self: center; }
+.win.sales .payments li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.win.sales .payments li:last-child { border-bottom: 0; }
+.win.sales .payments li > div { flex: 1; }
+.win.sales .payments .btn.square { width: 24px; min-height: 24px; }
+.win.sales .field { gap: 8px; }
+.win.sales .field > label { line-height: 20px; }
+.win.sales .field .btn.centred { align-self: center; min-height: 20px; }
+.win.sales .field input[data-focus], .win.sales .field textarea[data-focus] { border-color: var(--ring); outline: 3px solid color-mix(in oklch, var(--ring) 50%, transparent); outline-offset: 0; }
+.win.sales .field textarea { height: 64px; min-height: 64px; }
+.win.sales .active-card { padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.win.sales .active-card .hint { font-size: 14px; margin-top: 2px; }
+.win.sales .grid-2 { gap: 16px 12px; }
+
+/* ---------- Dashboard ---------- */
+.win.sales .dash-body { display: grid; gap: 24px; }
+.win.sales.dash .page-head { padding-bottom: 24px; }
+.win.sales .greeting { padding: 14px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: var(--shadow-control); font-size: 15px; line-height: 32px; font-weight: 500; }
+.win.sales .pill { display: inline-flex; align-items: center; gap: 4px; margin: 0 2px; padding: 2px 10px; border-radius: 999px; background: var(--tone-bg); color: var(--tone); font-size: 14px; font-weight: 500; line-height: 20px; vertical-align: baseline; }
+.win.sales .pill svg { width: 14px; height: 14px; }
+.win.sales .card { box-shadow: var(--shadow-control); }
+.win.sales .checklist > header { margin-bottom: 18px; }
+.win.sales .checklist h2 { font: 500 16px/22px var(--font-title); }
+.win.sales .checklist .btn.square { width: 36px; min-height: 36px; margin: -6px -8px 0 0; }
+.win.sales .checklist ol { display: grid; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.win.sales .checklist li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 20px; }
+.win.sales .checklist li > svg { width: 20px; height: 20px; color: var(--muted-foreground); }
+.win.sales .checklist li.done > svg { color: var(--status-paid); }
+.win.sales .checklist li.done > span { color: var(--muted-foreground); }
+.win.sales .checklist small { display: inline; font-size: 12px; }
+.win.sales .currency { max-width: 320px; gap: 4px; }
+.win.sales .currency label { color: var(--muted-foreground); font-weight: 400; }
+.win.sales .currency .control { border-radius: 8px; }
+.win.sales .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.win.sales .kpi { display: grid; align-content: start; gap: 0; padding: 20px; }
+.win.sales .kpi h2 { display: flex; align-items: center; gap: 6px; min-height: 20px; font: 500 14px/20px var(--font); color: var(--muted-foreground); }
+.win.sales .kpi h2.late { color: var(--status-overdue); }
+.win.sales .kpi h2 svg { width: 16px; height: 16px; }
+.win.sales .kpi-value { margin-top: 24px; font: 700 26px/32px var(--font-num); letter-spacing: -0.025em; }
+.win.sales .kpi-sub { color: var(--muted-foreground); line-height: 20px; }
+.win.sales .chart h2, .win.sales .doc-list h2 { font: 500 14px/20px var(--font); margin-bottom: 8px; }
+.win.sales .doc-list h2 { margin-bottom: 12px; }
+.win.sales .chart figure { margin: 0; }
+.win.sales .bars { position: relative; display: flex; height: 224px; padding: 0 5px; }
+.win.sales .bars::after { content: ''; position: absolute; left: 5px; right: 5px; bottom: 30px; height: 1px; background: color-mix(in oklch, var(--foreground) 30%, var(--background)); }
+.win.sales .bar-col { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 30px; }
+.win.sales .bar-col::before { content: ''; position: absolute; left: 50%; bottom: 24px; width: 1px; height: 6px; background: color-mix(in oklch, var(--foreground) 30%, var(--background)); }
+.win.sales .bar { display: block; width: 80%; height: calc(var(--h) * 164px); min-height: 2px; border-radius: 4px 4px 0 0; background: var(--chart-1); }
+.win.sales .bar-value { margin-bottom: 4px; font: 500 12px/16px var(--font-num); font-variant-numeric: tabular-nums; }
+.win.sales .bar-month { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-size: 12px; line-height: 16px; color: var(--muted-foreground); }
+.win.sales .dash-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.win.sales .doc-list ul { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--card); }
+.win.sales .doc-list li { display: flex; align-items: flex-start; }
+.win.sales .doc-list li + li { border-top: 1px solid var(--border); }
+.win.sales .doc-row { flex: 1; min-width: 0; min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 8px 12px; }
+.win.sales .doc-row:hover { background: color-mix(in oklch, var(--muted) 50%, transparent); }
+.win.sales .doc-main { flex: 1; min-width: 0; }
+.win.sales .doc-main b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win.sales .doc-end { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.win.sales .doc-list li > .btn { width: 36px; min-height: 36px; margin: 0 2px 0 0; color: var(--foreground); }
+.win.sales .doc-list > .btn.link { margin-top: 12px; padding: 0; }
+.win.sales .card.hollow { display: grid; justify-items: center; align-content: center; gap: 9px; min-height: 115px; padding: 32px; border-style: dashed; border-color: color-mix(in oklch, var(--border) 85%, transparent); background: none; box-shadow: none; text-align: center; }
+.win.sales .card.hollow h2 { font: 500 14px/20px var(--font); }
+.win.sales .card.hollow p { color: var(--muted-foreground); }
+.win.sales .card.hollow .btn { margin-top: 9px; }
+.win.sales .dash-lists .card.hollow { min-height: 171px; }
+
+@media (max-width: 1279px) { .win.sales .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .win.sales .dash-lists { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  html .win.sales .page-head { padding: 20px var(--pad) 16px; }
+  html .win.sales.dash .page-head { padding-bottom: 20px; }
+  html .win.sales .page-head h1 { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .win.sales .page-head .actions > .btn.primary { flex: 1; }
+  .win.sales td { height: auto; padding: 0; }
+  .win.sales .table:not(.keep) tr { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'f a c e' 'f b d e'; gap: 3px 10px; min-height: 64px; }
+  .win.sales .table.selecting:not(.keep) tr { column-gap: 0; }
+  .win.sales .table:not(.keep) td[data-on='e'] { grid-area: e; display: flex; align-items: center; justify-content: center; }
+  .win.sales .table:not(.keep) td[data-on='f'] { grid-area: f; width: auto; display: flex; align-items: center; padding-right: 12px; }
+  .win.sales .table:not(.selecting) td.pick { display: none; }
+  .win.sales td.more .btn, .win.sales td.c-active .switch { margin: 0; }
+  .win.sales td.more .btn { width: 44px; min-height: 44px; margin-right: -12px; }
+  .win.sales td.c-active { width: auto; }
+  .win.sales tr[aria-selected] { background: color-mix(in oklch, var(--muted) 60%, transparent); margin-inline: -16px; padding-inline: 16px; }
+  .win.sales tr[aria-selected] td { background: none; }
+  .win.sales .switch { width: 48px; height: 28px; padding: 3px; }
+  .win.sales .switch::after { width: 22px; height: 22px; }
+  .win.sales .switch[aria-checked='true']::after { margin-left: 20px; }
+  .win.sales .check { width: 22px; height: 22px; }
+  .win.sales .check svg.lucide { width: 14px; height: 14px; }
+  .win.sales .table.recurring tr { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: 'a c e' 'b d e'; }
+  .win.sales .table.recurring td.pick { display: none; }
+  .win.sales .filters { gap: 8px; margin-bottom: 8px; }
+  .win.sales .selbar { position: sticky; bottom: 12px; align-self: stretch; margin-inline: 0; padding: 12px; }
+  .win.sales .check[aria-checked='mixed'] { color: var(--muted-foreground); }
+.win.sales .selbar > span { flex: 1 0 100%; color: var(--foreground); }
+  .win.sales .selbar .btn.small { min-height: 44px; flex: 1; font-size: 14px; padding: 0 12px; }
+  .win.sales .page-body > .empty { padding: 32px 16px; }
+
+  .win.sales .menu-scrim { display: block; position: absolute; inset: 0; z-index: 35; background: oklch(0 0 0 / 40%); }
+  .win.sales .row-menu { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 40; width: auto; max-height: 85dvh; overflow: auto; padding: 14px 8px calc(8px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+  .win.sales .row-menu::before { content: ''; display: block; width: 36px; height: 4px; margin: -6px auto 8px; border-radius: 4px; background: var(--border); }
+  .win.sales .row-menu .menu-title { display: block; padding: 4px 12px 10px; color: var(--muted-foreground); font-size: 14px; }
+  .win.sales .row-menu button { min-height: 48px; padding: 0 12px; border-radius: 10px; font-size: 16px; gap: 12px; }
+  .win.sales .row-menu button svg { width: 20px; height: 20px; }
+
+  .win.sales .sheet > header { padding: 14px 8px 14px 16px; }
+  .win.sales .sheet > footer { flex-wrap: nowrap; }
+  .win.sales .sheet > footer .btn:not(.square) { min-height: 44px; }
+  .win.sales .sheet > header .btn { width: 44px; min-height: 44px; margin-top: -10px; }
+  .win.sales .sheet-body { padding: 16px; }
+  .win.sales .sums { max-width: none; }
+  .win.sales .rows > div { grid-template-columns: 96px minmax(0, 1fr); }
+  .win.sales .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .win.sales .toast { left: 12px; right: 12px; bottom: 76px; width: auto; padding: 10px 10px 10px 14px; }
+
+  .win.sales .greeting { padding: 12px 16px; font-size: 14px; line-height: 34px; }
+  .win.sales .kpis { gap: 12px; }
+  .win.sales .kpi { padding: 16px; }
+  .win.sales .kpi-value { margin-top: 12px; font-size: 20px; line-height: 28px; }
+  .win.sales .kpi h2 { font-size: 13px; }
+  .win.sales .kpi-sub { font-size: 13px; }
+  .win.sales .bars { height: 208px; padding: 0; }
+  .win.sales .bar { height: calc(var(--h) * 148px); width: 72%; }
+  .win.sales .bar-value { font-size: 11px; }
+  .win.sales .doc-row { min-height: 64px; padding: 10px 12px; }
+  .win.sales .doc-list li > .btn { width: 44px; min-height: 44px; margin: 0; }
+  .win.sales .checklist .btn.square { margin: -6px -10px 0 0; width: 44px; min-height: 44px; }
+  .win.sales .checklist li { min-height: 28px; }
+  .win.sales .checklist li > .btn.link { min-height: 44px; margin: -8px 0; }
+  .win.sales .dash-lists .card.hollow { min-height: 140px; }
+}
+@media (max-width: 380px) { .win.sales .kpi-value { font-size: 18px; } }

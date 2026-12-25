@@ -1,0 +1,5 @@
+@font-face { font-family: 'Libre Franklin'; src: url('/shared/fonts/libre-franklin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Martian Mono'; src: url('/shared/fonts/martian-mono.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Rethink Sans'; src: url('/shared/fonts/rethink-sans.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Gabarito'; src: url('/shared/fonts/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/shared/fonts/atkinson-hyperlegible-next.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }

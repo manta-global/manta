@@ -156,6 +156,8 @@ npm ci
 | `npm run test:e2e`                      | Build, then run the end-to-end tests (Playwright).    |
 | `npm run lint`                          | Run oxlint.                                           |
 | `npm run format` / `npm run format:check`       | Format, or check formatting, with oxfmt.           |
+| `npm run design`                        | Start the [design lab](./design/README.md): every screen, planned feature and brand design. |
+| `npm run design:check`                  | Check the designs for errors, sideways scroll and low contrast. |
 | `npm run build && npx electron-builder --publish never` | Build installers for your platform into `dist/`. |
 
 Development runs use `Manta-dev`. The Electron tests use temporary profiles. To test with a copy of real data, copy the data folder and point Manta at the copy:

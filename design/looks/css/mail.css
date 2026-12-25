@@ -1,0 +1,54 @@
+/* Email. Real emails cannot use variables, so the palette is fixed here; only the button takes --art-accent. */
+:root { --m-canvas: #eceef1; --m-paper: #fff; --m-ink: #1d1d22; --m-dim: #5d5d66; --m-line: #e1e1e6; --m-soft: #f4f4f6; --m-btn: var(--art-accent); --m-btn-ink: var(--art-accent-ink); --m-font: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; --m-late: #b3261e; }
+:root[data-mode='dark'] { --m-canvas: #101114; --m-paper: #1c1d21; --m-ink: #f1f1f4; --m-dim: #a9aab2; --m-line: #34353b; --m-soft: #25262b; --m-btn: color-mix(in oklch, var(--art-accent) 55%, #fff); --m-btn-ink: #111114; --m-late: #ff8a80; }
+html { color-scheme: light; background: var(--m-canvas); } :root[data-mode='dark'] { color-scheme: dark; }
+body { margin: 0; background: var(--m-canvas); color: var(--m-ink); font: 400 15px/1.55 var(--m-font); -webkit-text-size-adjust: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dim { color: var(--m-dim); } .late { color: var(--m-late); }
+small { display: block; font-size: 12px; color: var(--m-dim); } a { color: inherit; }
+.mail-page .mark, .mail-today .mark { height: 1em; }
+
+/* The mail app around an HTML email */
+.client { min-height: 100vh; }
+.msg-head { padding: 14px 20px; background: var(--m-paper); border-bottom: 1px solid var(--m-line); font-size: 13px; }
+.msg-head dl { margin: 0; display: grid; gap: 2px; max-width: 600px; margin-inline: auto; } .msg-head dl > div { display: flex; gap: 12px; } .msg-head dt { width: 52px; flex: none; color: var(--m-dim); } .msg-head dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.canvas { padding: 24px 12px 40px; }
+
+/* The email: one 600 px column of tables */
+.em { width: 100%; max-width: 600px; margin: 0 auto; border-collapse: collapse; background: var(--m-paper); border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; font: 400 15px/1.55 var(--m-font); color: var(--m-ink); }
+.em th, .em td { padding: 0; border: 0; background: none; height: auto; font: inherit; letter-spacing: normal; text-transform: none; color: inherit; text-align: left; vertical-align: top; }
+.em .em-brand { padding: 18px 28px 0; font-size: 17px; font-weight: 700; } .em-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; } .em-logo .mark { height: 22px; } .em-logo b { font-weight: 700; }
+.em .em-hero { padding: 18px 28px 26px; border-bottom: 1px solid var(--m-line); }
+.em-hero h1 { margin: 0; font: 600 18px/1.3 var(--m-font); }
+.em-figure { margin: 6px 0 0; font: 700 38px/1.15 var(--m-font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.em-when { margin: 4px 0 0; font-size: 16px; font-weight: 500; }
+.em-act { margin: 20px 0 0; }
+.em-btn { display: inline-block; min-height: 44px; box-sizing: border-box; padding: 11px 22px; border-radius: 8px; background: var(--m-btn); color: var(--m-btn-ink); font: 600 16px/22px var(--m-font); text-decoration: none; }
+.em .em-body { padding: 22px 28px 26px; } .em .em-body p { margin: 0 0 14px; } .em .em-body h2 { margin: 22px 0 8px; font: 600 15px/1.4 var(--m-font); } .em .em-body > h2:first-child { margin-top: 0; }
+.em-lines { width: 100%; border-collapse: collapse; margin: 6px 0 4px; } .em-lines th { text-align: left; padding: 6px 0; border-bottom: 1px solid var(--m-line); font-size: 13px; font-weight: 600; color: var(--m-dim); } .em-lines td { padding: 8px 0; border-bottom: 1px solid var(--m-line); vertical-align: top; } .em-lines .end { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; } .em-lines th.end { text-align: right; }
+.em-rows { width: 100%; border-collapse: collapse; margin: 0 0 16px; } .em-rows th, .em-rows td { padding: 5px 0; text-align: left; font-weight: 400; vertical-align: top; } .em-rows td { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; padding-left: 12px; } .em-rows th { color: var(--m-dim); } .em-rows .strong th, .em-rows .strong td { color: var(--m-ink); font-weight: 700; border-top: 1px solid var(--m-line); padding-top: 8px; }
+.em-list { margin: 0 0 14px; padding-left: 20px; list-style: disc; } .em-list li { margin-bottom: 6px; }
+.em .em-foot { padding: 18px 28px 22px; background: var(--m-soft); font-size: 13px; line-height: 1.5; color: var(--m-dim); } .em-foot p { margin: 0 0 4px; }
+.em-with { display: flex; align-items: center; gap: 6px; margin-top: 10px !important; font-size: 12px; } .em-with .mark { height: 12px; }
+
+/* Plain text drafts and signatures in a neutral mail window */
+.today, .sig-page { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 20px; }
+.window { background: var(--m-paper); border: 1px solid var(--m-line); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 28px rgb(0 0 0 / 0.08); }
+.w-bar { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; background: var(--m-soft); border-bottom: 1px solid var(--m-line); font-size: 14px; } .w-bar b { font-weight: 600; flex: 1; text-align: center; }
+.dots { display: flex; gap: 7px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+.w-send { display: inline-flex; align-items: center; gap: 6px; color: var(--m-dim); font-size: 13px; } .w-send svg { width: 14px; height: 14px; }
+.w-row { display: flex; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--m-line); font-size: 14px; } .w-row span:first-child { width: 56px; flex: none; color: var(--m-dim); } .w-row span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.w-body { margin: 0; padding: 16px; font: 400 14px/1.6 var(--m-font); white-space: pre-wrap; overflow-wrap: anywhere; } .w-body p { margin: 0 0 12px; }
+.w-attach { padding: 10px 16px 16px; } .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px dashed var(--m-dim); border-radius: 8px; font-size: 13px; } .chip svg { width: 16px; height: 16px; } .chip small { display: inline; }
+.folder { padding: 16px; border: 1px solid var(--m-line); border-radius: 12px; background: var(--m-paper); display: grid; gap: 12px; }
+.f-toast { margin: 0; display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 14px; } .f-toast svg { width: 16px; height: 16px; flex: none; }
+.folder ul { margin: 0; padding: 0; list-style: none; border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; } .folder li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 14px; } .folder li svg { width: 16px; height: 16px; } .folder li small { display: inline; margin-left: auto; } .folder li.on { background: var(--m-btn); color: var(--m-btn-ink); } .folder li.on small { color: inherit; }
+.folder .hint { margin: 0; font-size: 13px; color: var(--m-dim); }
+.sig { display: flex; gap: 14px; align-items: center; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--m-line); } .sig-mark { font-size: 44px; line-height: 1; } .sig b { font-weight: 700; } .sig p { margin: 0; color: var(--m-dim); font-size: 13px; } .sig a { color: var(--m-ink); }
+
+@media (max-width: 480px) {
+  .canvas { padding: 12px 0 28px; } .em { border-radius: 0; border-inline: 0; }
+  .em .em-brand { padding: 14px 16px 0; } .em .em-hero { padding: 12px 16px 20px; } .em .em-body { padding: 18px 16px 22px; } .em .em-foot { padding: 16px; }
+  .em-figure { font-size: 34px; } .em-btn { display: block; text-align: center; }
+  .msg-head { padding: 10px 16px; } .today, .sig-page { padding: 12px 8px 32px; }
+}

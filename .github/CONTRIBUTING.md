@@ -13,7 +13,7 @@ This repository continues the original [hql287/Manta](https://github.com/hql287/
 Before you start a feature or a fix, open an issue so we can discuss it. For a change that is not small, describe:
 
 - Why the change is necessary, and the use case.
-- How the UI will look, if the change alters the UI.
+- How the UI will look, if the change alters the UI. Use a page of the [design lab](../design/README.md) when one exists.
 - What could go wrong, and which tests it needs.
 - How you plan to implement it. If you do not know where to start, ask.
 
@@ -62,6 +62,10 @@ A pre-commit hook runs oxlint and oxfmt on staged files.
 Update the [user guide](../docs/guide.md) when a workflow changes. Keep screenshots in [docs/images](../docs/images) so the README and guide show the same version.
 
 Use a clean development profile and sample records. Capture the main window at 1280 × 800 after notifications disappear. Show the editor and Minimal preview in light mode and Business in dark mode. Check that the images contain no private data. The [preview test](../e2e/preview-drawer.e2e.mjs) shows how to open the drawer with a temporary profile.
+
+### Designs
+
+The mockups of every screen, the planned features and the brand images are code in [`design/`](../design/README.md). Run `npm run design` to look at them. When you change a screen of the app, change its page there too. [PAGES.md](../design/looks/PAGES.md) lists the page for each product file.
 
 ### Commits and commit messages
 

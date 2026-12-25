@@ -1,0 +1,47 @@
+/* Clients and items. Classes start with lib-. */
+.page-body:has(.lib-empty) { display: flex; flex-direction: column; }
+.lib-empty { flex: 1; display: grid; place-items: center; min-height: 320px; border: 1px dashed var(--border); border-radius: 16px; }
+.lib-empty .empty { padding: 32px 20px; gap: 8px; } .lib-empty .empty h2 { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+.lib-empty .empty-icon { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 14px; } .lib-empty .empty-icon svg { width: 36px; height: 36px; stroke-width: 1.6; }
+.lib-empty .empty p { max-width: 30ch; font-size: 14px; } .lib-empty .empty .btn { margin-top: 8px; }
+
+.lib-person { display: flex; align-items: center; gap: 12px; } .lib-person b { display: block; font-weight: 450; } .lib-person small { font-size: 14px; }
+.lib-avatar { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; font: 600 12px/1 var(--font); background: var(--tone-bg); color: var(--tone); }
+.lib-clients td, .lib-items td { font-size: 14px; } .lib-clients td.end .dim { margin-right: 0; }
+.lib-clients td .num, .lib-clients td.end { font-variant-numeric: tabular-nums; }
+.lib-items td.wide b { font-weight: 450; } .lib-items td.wide small { font-size: 14px; }
+
+.lib-note { margin-top: -6px; line-height: 1.45; }
+.lib-invoices li { padding: 8px 12px; min-height: 36px; } .lib-invoices li a { display: flex; align-items: baseline; gap: 8px; flex: 1; }
+.lib-invoices li .badge { margin-left: auto; } .lib-invoices li .num { margin-left: 0; font-weight: 450; }
+.sheet-body h3 { font-weight: 500; }
+.sheet-body .rows { gap: 12px; } .sheet-body .rows > div { grid-template-columns: 120px minmax(0, 1fr); }
+.figure p { margin-top: 6px; } .figure strong { font-size: 24px; margin: 2px 0; }
+.lib-desc { display: grid; gap: 14px; }
+.lib-more { border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
+.lib-address { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; } .lib-address legend { padding: 0; font-weight: 500; margin-bottom: 8px; }
+.lib-address .field label { font-weight: 500; }
+.lib-num { text-align: right; }
+[data-page^='client'] .sheet-body, [data-page^='item'] .sheet-body { gap: 16px; }
+[data-page='client-edit'] .sheet > header p, [data-page='client-new'] .sheet > header p { max-width: 38ch; }
+.sheet .field label { font-weight: 500; }
+@media (max-width: 640px) {
+  .lib-clients td[data-on='b'] { overflow: hidden; text-overflow: ellipsis; }
+  .lib-person { gap: 10px; } .lib-clients td[data-on='d'] { color: var(--muted-foreground); }
+  .lib-empty { min-height: 260px; } .lib-nlab { display: inline; } .lib-clients td[data-on='a'] { min-width: 0; } .lib-person > span:last-child { min-width: 0; }
+}
+
+/* Sheet header and rhythm of the product's sheets. */
+:is([data-page^='client'], [data-page^='item']) .sheet > header { align-items: flex-start; padding: 16px 16px 15px; }
+:is([data-page^='client'], [data-page^='item']) .sheet > header h2 { font-size: 16px; line-height: 24px; font-weight: 500; }
+:is([data-page^='client'], [data-page^='item']) .sheet > header p { margin-top: 6px; line-height: 20px; }
+:is([data-page^='client'], [data-page^='item']) .sheet > header .btn { margin-top: -4px; }
+:is([data-page^='client'], [data-page^='item']) .sheet-body .rows { gap: 10px; }
+:is([data-page^='client'], [data-page^='item']) .sheet-body h3 { margin-top: 10px; }
+.lib-clients td, .lib-items td { padding-block: 10px; }
+@media (min-width: 641px) { .lib-items td.wide { width: 62%; } .lib-clients td.wide { width: 24%; } }
+.lib-nlab { display: none; }
+.lib-invoices li b, .lib-invoices li .dim { white-space: nowrap; } .lib-invoices li a { flex-wrap: wrap; min-width: 0; }
+.lib-empty .empty p { max-width: 27ch; }
+@media (max-width: 640px) { .lib-nlab { display: inline; } }
+@media (min-width: 641px) and (max-width: 1100px) { .lib-clients td.wide { width: 50%; } }

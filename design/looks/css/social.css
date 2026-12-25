@@ -1,0 +1,73 @@
+/* Images for social networks. One fixed frame each, drawn at its real pixel size. Colours: --art-* and --mark-*, so each look changes all of it. */
+body.social { margin: 0; overflow: hidden; background: var(--art-bg); }
+.sf { position: relative; width: var(--w); height: var(--h); overflow: hidden; background: var(--art-bg); color: var(--art-ink); font-family: var(--font); }
+.sf > h1, .sf .tx > h1, .sf .mid > h1 { font: var(--art-weight) var(--fs, 72px) / 1.04 var(--art-font); letter-spacing: var(--art-track); text-wrap: balance; color: var(--art-ink); }
+.sf > h1 em, .sf > h1 .a, .sf .tx > h1 em { font-style: normal; color: var(--art-accent); }
+.sf > p, .sf .tx > p, .sf .mid > p { color: var(--art-dim); font-size: var(--ps, 30px); line-height: 1.3; }
+.sf .lead { --ps: 36px; }
+.sf .brand { display: inline-flex; align-items: center; gap: 0.3em; font: var(--art-weight) 1em / 1 var(--art-font); letter-spacing: -0.02em; color: var(--art-ink); }
+.sf .brand .mark { height: 0.8em; }
+.sf .tx, .sf .mid, .sf > h1, .sf > .brand, .sf > .lead, .sf > .chips, .sf .big-mark, .sf .m, .sf .icon, .sf .files, .sf .sheet-art, .sf .wash, .sf .guide { position: absolute; }
+.sf .tx { display: flex; flex-direction: column; align-items: flex-start; }
+.chips { display: flex; gap: 12px; } .chips li { padding: 10px 22px; border-radius: 999px; font: 600 26px/1 var(--font); border: 2px solid color-mix(in oklch, var(--art-ink) 25%, transparent); color: var(--art-ink); }
+.big-mark .mark, .icon .mark, .m .mark { width: 100%; height: auto; }
+
+/* The product: real app HTML, scaled. */
+.shot { position: absolute; overflow: hidden; border-radius: 22px; background: var(--background); pointer-events: none; box-shadow: 0 0 0 2px color-mix(in oklch, var(--art-ink) 10%, transparent), 0 40px 90px -30px color-mix(in oklch, var(--art-ink) 45%, transparent); }
+.shot-in { transform-origin: 0 0; } .shot .win { height: 100%; min-height: 0; }
+.pv-ground { display: flex; justify-content: center; padding: 24px; background: var(--muted); min-height: 100%; }
+
+/* Open Graph, home */
+.f-og-home .tx { left: 64px; top: 64px; width: 520px; gap: 34px; } .f-og-home h1 { --fs: 76px; } .f-og-home p { --ps: 34px; }
+/* Open Graph, e-invoices */
+.f-og-einvoice .tx { left: 64px; top: 64px; width: 600px; gap: 34px; } .f-og-einvoice h1 { --fs: 92px; } .f-og-einvoice p { --ps: 34px; }
+.f-og-einvoice .files { right: 64px; top: 70px; display: grid; gap: 18px; z-index: 2; }
+.f-og-einvoice .file { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; align-items: center; width: 400px; padding: 22px 28px; border-radius: 22px; background: var(--art-accent); color: var(--art-accent-ink); } .file b { font: var(--art-weight) 40px/1.1 var(--art-font); } .file span { grid-row: 2; font-size: 24px; opacity: 0.9; } .file svg.lucide { grid-column: 2; grid-row: 1 / 3; width: 56px; height: 56px; stroke-width: 1.5; }
+.f-og-einvoice .sheet-art { right: 120px; top: 380px; width: 794px; height: 1123px; transform: scale(0.5); transform-origin: 100% 0; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px -30px color-mix(in oklch, var(--art-ink) 45%, transparent); background: #fff; }
+/* Open Graph, release */
+.f-og-release .tx { left: 64px; top: 64px; bottom: 64px; gap: 22px; } .f-og-release h1 { --fs: 180px; } .f-og-release .tx > .kicker { margin-top: auto; font: 600 38px/1 var(--font); color: var(--art-accent); } .f-og-release .tx > p:last-child { --ps: 38px; }
+.f-og-release .big-mark { right: 56px; top: 40px; width: 360px; }
+/* GitHub: nothing within 40 px of the edge, the part GitHub crops in lists */
+.f-github .icon { left: 100px; top: 150px; width: 340px; height: 340px; display: grid; place-items: center; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 2px color-mix(in oklch, var(--art-ink) 10%, transparent), 0 24px 60px -24px color-mix(in oklch, var(--art-ink) 40%, transparent); } .f-github .icon .mark { width: 62%; }
+.f-github .tx { left: 540px; top: 130px; width: 640px; gap: 22px; } .f-github h1 { --fs: 150px; } .f-github .chips { margin-top: 20px; }
+/* X header and Mastodon / Bluesky header: the profile picture covers x 0-420, y 250-500 */
+.f-x-header .tx { left: 440px; top: 120px; gap: 18px; width: 560px; } .f-x-header h1 { --fs: 68px; } .f-x-header p { --ps: 28px; }
+/* X post */
+.f-x-post > h1 { --fs: 132px; left: 90px; top: 110px; width: 1000px; } .f-x-post > .lead { left: 90px; top: 520px; --ps: 56px; color: var(--art-accent); font-weight: 600; } .f-x-post > .brand { left: 90px; bottom: 80px; }
+.f-x-post .big-mark { right: -150px; bottom: -100px; width: 760px; }
+/* LinkedIn cover: the page logo covers the lower left, so the line starts at x 240 */
+.f-linkedin-cover .tx { left: 250px; top: 0; height: 191px; justify-content: center; width: 700px; } .f-linkedin-cover h1 { --fs: 38px; text-wrap: balance; }
+.f-linkedin-cover .m { right: 56px; top: 36px; width: 120px; }
+/* LinkedIn post */
+.f-linkedin-post .tx { left: 64px; top: 56px; gap: 26px; width: 880px; } .f-linkedin-post h1 { --fs: 70px; }
+/* Instagram post: text stays inside 90 px, the grid crops the sides */
+.f-instagram-post > .brand { left: 90px; top: 90px; }
+.f-instagram-post > h1 { --fs: 176px; left: 90px; top: 300px; width: 900px; line-height: 1; } .f-instagram-post > h1 span { display: block; }
+.f-instagram-post > .chips { left: 90px; bottom: 100px; } .f-instagram-post .chips li { font-size: 34px; padding: 14px 30px; }
+/* Instagram square */
+.f-instagram-square .tx { left: 70px; bottom: 60px; gap: 26px; width: 940px; } .f-instagram-square h1 { --fs: 100px; }
+/* Instagram story: 250 px free at the top and 340 px at the bottom, for the name and the reply bar */
+.f-instagram-story .mid { left: 90px; right: 90px; top: 380px; display: flex; flex-direction: column; gap: 60px; }
+.f-instagram-story h1 { --fs: 170px; } .langs { display: flex; flex-wrap: wrap; gap: 16px; } .langs li { padding: 18px 34px; border-radius: 999px; background: var(--art-accent); color: var(--art-accent-ink); font: 600 44px/1.1 var(--font); } .langs li:nth-child(odd) { background: color-mix(in oklch, var(--art-ink) 8%, transparent); color: var(--art-ink); }
+/* Facebook cover: the sides are cut on a phone, the picture covers the lower left on a desktop */
+.f-facebook-cover .tx { left: 372px; top: 60px; width: 900px; flex-direction: row; align-items: center; gap: 36px; } .f-facebook-cover h1 { --fs: 62px; }
+/* YouTube thumbnail: the length stamp covers the lower right */
+.f-youtube-thumbnail .tx { left: 70px; top: 70px; gap: 20px; width: 560px; } .f-youtube-thumbnail h1 { --fs: 140px; line-height: 0.98; } .f-youtube-thumbnail .lead { --ps: 60px; font-weight: 600; color: var(--art-accent); }
+/* YouTube banner */
+.f-youtube-banner .tx, .f-youtube-banner-safe .tx { left: 507px; top: 507px; width: 1546px; height: 423px; justify-content: center; gap: 40px; } .f-youtube-banner h1, .f-youtube-banner-safe h1 { --fs: 96px; }
+.wash { inset: 0; } .wash .mark { position: absolute; opacity: 0.12; } .wash .a { width: 700px; left: -120px; top: 80px; } .wash .b { width: 520px; right: 110px; top: 60px; } .wash .c { width: 900px; right: -200px; bottom: -120px; }
+.guide { left: 507px; top: 508px; width: 1546px; height: 423px; border: 3px dashed var(--art-accent); border-radius: 8px; z-index: 3; } .guide span { position: absolute; left: 0; bottom: calc(100% + 10px); font: 600 26px/1 var(--font); color: var(--art-accent); }
+/* Product Hunt gallery */
+.f-producthunt-1 .tx, .f-producthunt-2 .tx, .f-producthunt-3 .tx { gap: 14px; } .f-producthunt-1 .tx { left: 59px; top: 56px; } .f-producthunt-1 h1 { --fs: 84px; } .f-producthunt-1 p { --ps: 34px; }
+.f-producthunt-2 .tx { left: 59px; top: 130px; width: 330px; } .f-producthunt-2 h1 { --fs: 64px; } .f-producthunt-2 p { --ps: 28px; }
+.f-producthunt-3 .tx { left: 59px; bottom: 40px; flex-direction: row; align-items: baseline; gap: 30px; } .f-producthunt-3 h1 { --fs: 60px; } .f-producthunt-3 p { --ps: 28px; }
+.f-producthunt-thumbnail .m, .f-profile .m { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64%; }
+.f-profile .m { width: 56%; }
+/* Carousel */
+.f-carousel-1, .f-carousel-2, .f-carousel-3, .f-carousel-4 { padding: 90px; }
+.sf .top { position: absolute; left: 90px; right: 90px; top: 90px; display: flex; justify-content: space-between; align-items: center; } .pg { font: 600 32px/1 var(--font-num); color: var(--art-dim); }
+.f-carousel-1 h1 { --fs: 168px; position: absolute; left: 90px; right: 90px; top: 360px; } .f-carousel-1 .lead { position: absolute; left: 90px; top: 960px; --ps: 44px; }
+.f-carousel-2 h1, .f-carousel-3 h1, .f-carousel-4 h1 { --fs: 112px; position: absolute; left: 90px; right: 90px; top: 200px; }
+.sf .ui { position: absolute; left: 90px; top: 500px; width: 500px; transform: scale(1.8); transform-origin: 0 0; } .ui .card { background: var(--card); color: var(--foreground); } .ui .row { display: flex; gap: 8px; flex-wrap: wrap; } .ui .stack { gap: 14px; } .ui .field input { min-width: 0; } .ui td { white-space: nowrap; }
+.sf .note { position: absolute; left: 90px; right: 210px; bottom: 90px; --ps: 36px; }
+.sf .next { position: absolute; right: 90px; bottom: 90px; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: var(--art-accent); color: var(--art-accent-ink); } .next svg.lucide { width: 40px; height: 40px; } .next.big { width: 140px; height: 140px; } .next.big svg.lucide { width: 70px; height: 70px; }

@@ -1,0 +1,3 @@
+/* The look of today. It has no colours of its own: they come from ui/styles/globals.css. */
+/* The strong grounds of the website go dark with the rest. */
+:root[data-mode='dark'] { --art-bg: #141417; --art-ink: #f3f3f5; --art-dim: #adaeb6; --art-accent: #9a8cff; --art-accent-ink: #14121f; }

@@ -20,6 +20,7 @@
 - **Risk**: LOW
 - **Depends on**: none
 - **Category**: direction
+- **Mockup**: `aging`, `client-statement` in the [design lab](../design/README.md) (`npm run design`)
 - **Planned at**: commit `10f3f0e`, 2026-11-16
 
 ## Why this matters

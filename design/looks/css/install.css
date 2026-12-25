@@ -1,0 +1,48 @@
+/* Installer and store pictures. Fixed frames; the ground and the headline come from --art-*. */
+html, body { margin: 0; background: var(--art-bg); overflow: hidden; } body { font-family: var(--art-font); color: var(--art-ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.art { position: relative; overflow: hidden; background: var(--art-bg); color: var(--art-ink); } .art p, .art ul { margin: 0; padding: 0; list-style: none; }
+.art .head, .art .word, .art .lock, .art .tag { font-family: var(--art-font); font-weight: var(--art-weight); letter-spacing: var(--art-track); text-wrap: balance; }
+.art .small { font: 400 11px/1.45 var(--font); color: var(--art-dim); }
+.art .mark { height: 1em; }
+.lock { display: inline-flex; align-items: center; gap: 0.35em; font-size: 28px; line-height: 1; } .lock .mark { height: 0.9em; }
+.plate { display: grid; place-items: center; background: var(--art-accent); color: var(--art-accent-ink); } .plate .mark { height: 0.5em; }
+.plate.big { width: 72px; height: 72px; border-radius: 18px; font-size: 72px; } .plate.huge { width: 420px; height: 420px; border-radius: 96px; font-size: 420px; }
+
+/* Mac disk image: icons at 130,220 and 410,220 (the electron-builder defaults) */
+.dmg .lock { position: absolute; top: 28px; left: 0; right: 0; justify-content: center; display: flex; font-size: 24px; }
+.dmg .head { position: absolute; top: 76px; left: 0; right: 0; text-align: center; font-size: 28px; line-height: 1.15; }
+.dmg .ring { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 28px; border: 2px dashed color-mix(in oklch, var(--art-ink) 28%, transparent); background: color-mix(in oklch, var(--art-ink) 4%, transparent); }
+.dmg .arrow { position: absolute; left: 210px; top: 208px; width: 120px; height: 24px; color: var(--art-accent); }
+.dmg .small { position: absolute; left: 40px; right: 40px; bottom: 22px; text-align: center; }
+
+/* Windows installer */
+.sidebar { display: flex; flex-direction: column; padding: 28px 20px 22px; gap: 14px; }
+.sidebar .word { font-size: 30px; line-height: 1; } .sidebar .small { margin-top: auto; font-size: 12px; }
+.header { display: grid; place-items: center; } .header .lock { font-size: 22px; }
+
+/* Splash */
+.splash { display: grid; place-items: center; align-content: center; gap: 22px; } .splash .lock { font-size: 56px; }
+.splash .load { width: 180px; height: 4px; border-radius: 2px; background: color-mix(in oklch, var(--art-ink) 14%, transparent); } .splash .load i { display: block; width: 40%; height: 100%; border-radius: 2px; background: var(--art-accent); }
+.splash .small { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font-size: 12px; }
+
+/* The real app inside a picture. It is a picture: no interaction. */
+.shot { pointer-events: none; user-select: none; } .shot .win { width: 1440px; height: 810px; min-height: 0; }
+.shot .win .scrim { position: absolute; }
+.on-linux .os-mac, .on-win .os-mac { display: none; } .on-mac .os-win { display: none; }
+.on-win .os-win { display: flex; } .on-win .titlebar .side-toggle, .on-linux .titlebar .side-toggle { margin-left: 0; }
+.on-linux .os-win { display: flex; gap: 8px; margin-right: 6px; } .on-linux .os-win svg { width: 24px; height: 24px; padding: 6px; border-radius: 50%; background: var(--sidebar-accent); }
+.fallback-form { display: grid; gap: 16px; max-width: 560px; }
+.linux .shot { width: 1440px; height: 810px; }
+
+/* Store screenshots: a caption, and the window cut off at the bottom */
+.store .head { position: absolute; top: 44px; left: 0; right: 0; padding: 0 80px; text-align: center; font-size: 44px; line-height: 1.15; }
+.store .shot { position: absolute; top: 156px; left: 50%; width: 1440px; height: 960px; margin-left: -720px; border-radius: 16px 16px 0 0; overflow: hidden; box-shadow: 0 -4px 60px color-mix(in oklch, var(--art-ink) 22%, transparent), 0 0 0 1px color-mix(in oklch, var(--art-ink) 12%, transparent); }
+.store .shot .win { height: 960px; }
+
+/* Microsoft Store tiles */
+.tile { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.tile.box { padding: 0 110px; gap: 40px; } .tile.box .word { font-size: 150px; line-height: 1; } .tile.box .tag { font-size: 40px; line-height: 1.25; max-width: 18em; color: var(--art-dim); font-weight: 500; letter-spacing: 0; }
+.tile.poster { padding: 0 72px; gap: 32px; } .tile.poster .plate.huge { width: 300px; height: 300px; font-size: 300px; border-radius: 70px; }
+.tile.poster .word { font-size: 120px; line-height: 1; } .tile.poster .tag { font-size: 34px; line-height: 1.25; color: var(--art-dim); font-weight: 500; letter-spacing: 0; }
+.tile.poster ul { display: grid; gap: 10px; font: 500 28px/1.3 var(--font); } .tile.poster li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 14px; border-radius: 50%; background: var(--art-accent); }

@@ -1,0 +1,54 @@
+/* Command palette, shortcuts, collapsed sidebar, alert box, crash page, loading, More. Classes: pal-, sc-, alert-, crash-, sk-, more-. */
+
+/* ---------- Command palette (ui/components/ui/command.jsx) ---------- */
+.scrim.pal-scrim { padding: 0; justify-content: center; align-items: flex-start; }
+.palette { width: min(384px, calc(100% - 32px)); margin-top: 33.333%; margin-top: calc(100dvh / 3); padding: 4px; border-radius: 12px; background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-over); overflow: hidden; }
+.pal-input { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 10px; background: color-mix(in oklch, var(--input) 30%, transparent); border: 1px solid color-mix(in oklch, var(--input) 30%, transparent); }
+.pal-input svg { opacity: 0.5; } .pal-input input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; padding: 0; font-size: 14px; }
+.pal-list { max-height: 288px; overflow: hidden; padding: 4px 0 0; }
+.pal-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0 4px; border-radius: 10px; font-size: 14px; line-height: 20px; }
+.pal-list li[aria-selected='true'] { background: var(--muted); } .pal-list li.dim { color: var(--muted-foreground); } .pal-list li > span { flex: 1; min-width: 0; }
+.pal-list li kbd { padding: 0; background: none; font-size: 12px; letter-spacing: 0.1em; color: var(--muted-foreground); }
+.pal-list li.pal-head { padding: 8px 8px 6px; margin: 0 4px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--muted-foreground); }
+.pal-list li.pal-head:not(:first-child) { margin-top: 8px; }
+.pal-list li svg { width: 16px; height: 16px; }
+
+/* ---------- Shortcuts sheet ---------- */
+[data-page='shortcuts'] .sheet > header { align-items: flex-start; padding: 16px 16px 15px; } [data-page='shortcuts'] .sheet > header h2 { font-size: 16px; line-height: 24px; font-weight: 500; } [data-page='shortcuts'] .sheet > header .btn { margin-top: -4px; }
+[data-page='shortcuts'] .sheet-body { gap: 20px; }
+.sc-group h3 { margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--muted-foreground); } .sc-group ul { display: grid; gap: 8px; } .sc-group li { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sc-group kbd { padding: 4px 6px; font-size: 12px; font-family: var(--font); }
+
+/* ---------- Collapsed sidebar ---------- */
+.win.collapsed { --nav-w: 72px; }
+.collapsed .nav { padding: 0 18px 10px; align-items: flex-start; }
+.collapsed .nav-new { width: 36px; padding: 0; justify-content: center; background: none; box-shadow: none; } .collapsed .nav-new span, .collapsed .nav-new kbd, .collapsed .nav-item span, .collapsed .nav-label, .collapsed .nav-item .count { display: none; }
+.collapsed .nav-list { gap: 2px; } .collapsed .nav-item { width: 36px; padding: 0; justify-content: center; } .collapsed .nav-list + .nav-label + .nav-list { margin-top: 6px; }
+.collapsed .nav-new svg { width: 20px; height: 20px; padding: 3px; }
+.collapsed .nav-label { display: block; height: 6px; padding: 0; font-size: 0; }
+
+/* ---------- Alert box (ui/components/ui/alert-dialog.jsx). The consent dialog in Settings uses it too. ---------- */
+.alert-box { width: min(384px, 100%); padding: 16px; display: grid; gap: 16px; border-radius: 12px; background: var(--popover); color: var(--popover-foreground); box-shadow: var(--shadow-over); }
+.alert-head { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; align-items: start; }
+.alert-icon { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--muted); } .alert-icon svg { width: 24px; height: 24px; }
+.alert-head h2 { font: 500 16px/24px var(--font-title); margin-top: 0; } .alert-head p { color: var(--muted-foreground); text-wrap: pretty; }
+.alert-box > footer { display: flex; justify-content: flex-end; gap: 8px; margin: 0 -16px -16px; padding: 16px; border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; background: color-mix(in oklch, var(--muted) 50%, transparent); }
+
+/* ---------- Crash page (ErrorBoundary.jsx) ---------- */
+body.crash { background: var(--background); }
+.crash-page { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center; background: var(--background); }
+.crash-icon svg { width: 48px; height: 48px; color: var(--destructive); } .crash-page h1 { font: 600 18px/1.4 var(--font-title); letter-spacing: 0; } .crash-page > p { max-width: 28rem; color: var(--muted-foreground); }
+.crash-page details { max-width: 36rem; width: 100%; text-align: left; font-size: 12px; color: var(--muted-foreground); } .crash-page summary { cursor: pointer; width: max-content; margin: 0 auto; font-size: 14px; } .crash-page details[open] summary { margin-left: 0; }
+.crash-page pre { margin: 8px 0 0; max-height: 10rem; overflow: auto; white-space: pre-wrap; }
+
+/* ---------- Loading ---------- */
+.sk { display: block; border-radius: 6px; background: var(--muted); } .sk-gap { margin-top: 10px; }
+.sk-table { border-top: 1px solid var(--border); } .sk-row { display: flex; align-items: center; gap: 32px; height: 53px; padding: 0 12px; border-bottom: 1px solid var(--border); } .sk-row .sk:first-child { border-radius: 5px; margin-right: -8px; }
+@media (prefers-reduced-motion: no-preference) { .sk { animation: sk-pulse 1.6s ease-in-out infinite; } }
+@keyframes sk-pulse { 50% { opacity: 0.5; } }
+
+/* ---------- More ---------- */
+.more-list { display: flex; flex-direction: column; max-width: 480px; border-top: 1px solid var(--border); }
+.more-list a { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 4px; border-bottom: 1px solid var(--border); font-size: 16px; } .more-list a:hover { background: var(--muted); }
+.more-list a svg:first-child { width: 20px; height: 20px; color: var(--muted-foreground); } .more-list a span { flex: 1; } .more-list a svg:last-child { color: var(--muted-foreground); }
+@media (max-width: 640px) { .more-list { max-width: none; } .alert-box > footer .btn { flex: 1; } .palette { margin-top: 64px; } .sk-row .sk:nth-child(n+5) { display: none; } .sk-row { gap: 16px; } .page-head .actions:has(.sk) { width: 100%; } .actions .sk:last-child { display: none; } .actions .sk:first-child { width: 100% !important; } }

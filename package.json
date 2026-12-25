@@ -34,6 +34,10 @@
     "lint": "oxlint .",
     "format": "oxfmt --write \"**/*.{js,jsx,mjs}\"",
     "format:check": "oxfmt --check \"**/*.{js,jsx,mjs}\"",
+    "design": "node design/lab/serve.mjs",
+    "design:check": "node design/lab/check.mjs",
+    "design:thumbs": "node design/lab/thumbs.mjs",
+    "design:product": "node design/lab/product.mjs",
     "prepare": "husky"
   },
   "dependencies": {

@@ -1,0 +1,53 @@
+// Runs inside every page the lab shows: keeps links in the lab and tells the tool which page is open.
+const root = document.documentElement;
+document.addEventListener('click', e => {
+  const href = e.target.closest('a[href]')?.getAttribute('href');
+  // Outside links and empty anchors do nothing in a design.
+  if (
+    href &&
+    (/^(https?:|mailto:|tel:|\/)/.test(href) ||
+      (href.startsWith('#') &&
+        !(href.length > 1 && document.getElementById(href.slice(1)))))
+  )
+    e.preventDefault();
+});
+document.addEventListener('submit', e => {
+  if (!e.target.action.startsWith(location.origin)) e.preventDefault();
+});
+// A saved version is a file, so it takes light, dark and the window from its own address. A followed link keeps them.
+const wanted = new URLSearchParams(location.search);
+if (wanted.get('mode') === 'dark') root.dataset.mode = 'dark';
+if (wanted.get('os')) root.dataset.os = wanted.get('os');
+if (location.search)
+  for (const a of document.querySelectorAll('a[href$=".html"]'))
+    a.href += location.search;
+document.addEventListener('click', e => {
+  const row = e.target.closest('tr[data-href]');
+  if (row && !e.target.closest('a, button, input'))
+    location.href = row.dataset.href + location.search;
+});
+// Colour samples on the brand pages write their own value. A painted pixel gives the hex of an oklch colour too.
+const hex = c => {
+  const x = document.createElement('canvas').getContext('2d');
+  x.fillStyle = c;
+  x.fillRect(0, 0, 1, 1);
+  return `#${[...x.getImageData(0, 0, 1, 1).data]
+    .slice(0, 3)
+    .map(v => v.toString(16).padStart(2, '0'))
+    .join('')}`.toUpperCase();
+};
+for (const s of document.querySelectorAll('[data-hex]'))
+  s.parentElement.querySelector('small').textContent = hex(
+    getComputedStyle(s).backgroundColor
+  );
+if (parent !== window) {
+  parent.postMessage({ lab: 'page', path: location.pathname }, location.origin);
+  addEventListener('keydown', e => {
+    if (
+      /^Arrow(Left|Right|Up|Down)$/.test(e.key) &&
+      !e.defaultPrevented &&
+      !e.target.closest('input, textarea, select, [role="tab"]')
+    )
+      parent.postMessage({ lab: 'key', key: e.key }, location.origin);
+  });
+}

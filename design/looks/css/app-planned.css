@@ -1,0 +1,77 @@
+/* Planned features: aging, statement, review queue, received invoices, exports, item prices. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.planned-note { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; padding: 10px 14px; border: 1px dashed var(--border); border-radius: 12px; background: color-mix(in oklch, var(--muted) 45%, transparent); color: var(--muted-foreground); max-width: 760px; }
+.planned-note > svg { margin-top: 3px; }
+.planned-note b { color: var(--foreground); font-weight: 600; }
+.planned-note .plan { display: inline-block; margin-left: 4px; font: 500 12px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; padding: 3px 6px; border-radius: 6px; color: var(--foreground); background: color-mix(in oklch, var(--foreground) 7%, transparent); }
+.foot-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; color: var(--muted-foreground); max-width: 760px; }
+.foot-note > svg { margin-top: 3px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; } .stack > * { min-width: 0; } .stack.tight { gap: 10px; }
+.spaced { margin-top: 12px; } .muted-p { color: var(--muted-foreground); margin-bottom: 14px; max-width: 70ch; }
+code { font: 13px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; padding: 1px 5px; border-radius: 5px; background: color-mix(in oklch, var(--foreground) 7%, transparent); }
+.cur { display: inline-block; font: 600 12px/1 var(--font-num); letter-spacing: 0.04em; padding: 4px 7px; border-radius: 6px; background: var(--muted); color: var(--muted-foreground); }
+.inline { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+
+/* Aging */
+.aging-stack { display: grid; gap: 28px; }
+.aging-block > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.aging-block > header h2 { font-size: 18px; } .aging-block > header p { color: var(--muted-foreground); } .aging-block > header strong { font: 600 18px/1.3 var(--font-num); font-variant-numeric: tabular-nums; }
+.aging-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.aging th, .aging td { padding: 10px 14px; height: auto; } .aging thead { background: color-mix(in oklch, var(--muted) 45%, transparent); } .aging thead th { height: 38px; }
+.aging tbody th, .aging tfoot th { font-weight: 500; text-align: left; font-size: inherit; color: inherit; white-space: normal; }
+.aging tbody td, .aging tbody th, .aging tfoot td, .aging tfoot th { border-top: 1px solid var(--border); }
+.aging .name { width: 28%; } .aging .name a { text-decoration: underline; text-decoration-color: color-mix(in oklch, currentColor 30%, transparent); text-underline-offset: 3px; }
+.aging .zero { color: var(--muted-foreground); } .aging .total { background: color-mix(in oklch, var(--muted) 35%, transparent); }
+.aging tfoot td, .aging tfoot th { background: color-mix(in oklch, var(--muted) 55%, transparent); font-weight: 600; }
+.aging td.end b { font-weight: 500; } .aging tfoot b { font-weight: 600; }
+
+/* Statement and the paper pages */
+.statement-grid, .review-grid { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.stmt { background: var(--card); color: var(--card-foreground, var(--foreground)); border: 1px solid var(--border); border-radius: 6px; padding: 36px 40px; box-shadow: var(--shadow-over); max-width: 720px; display: grid; gap: 22px; }
+.stmt > header { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; } .stmt h2 { font: 600 20px/1.3 var(--font-title); } .stmt header p { color: var(--muted-foreground); }
+.stmt .from, .stmt .to { display: grid; gap: 1px; } .stmt .from { text-align: right; } .stmt .to b { font-weight: 600; }
+.stmt table { font-size: 13.5px; } .stmt th { height: 34px; padding: 0 8px; } .stmt td { height: auto; padding: 9px 8px; vertical-align: top; } .stmt tfoot th { text-align: left; color: var(--foreground); font-size: 14px; } .stmt tfoot td, .stmt tfoot th { border-top: 2px solid var(--foreground); } .stmt .pay { color: var(--muted-foreground); font-size: 13px; }
+.stmt.small { padding: 24px 26px; box-shadow: none; max-width: none; } .stmt.small h2 { font-size: 17px; }
+.stmt .sums { margin-left: auto; width: min(100%, 260px); }
+
+/* Review queue */
+.review-grid { grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); }
+.queue { display: grid; gap: 12px; margin-top: 12px; }
+.queue li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 24px; align-items: center; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--card); }
+.queue .amt { text-align: right; } .queue .acts { display: flex; gap: 8px; } .queue .hint { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+.list.plain li { padding-inline: 0; } .plain-list { display: grid; gap: 8px; padding-left: 18px; list-style: disc; color: var(--muted-foreground); } .plain-list li::marker { color: var(--border); }
+
+/* Receive an e-invoice */
+.recv-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.drop { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1.5px dashed var(--input); border-radius: 12px; background: color-mix(in oklch, var(--muted) 40%, transparent); }
+.drop > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .drop-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); }
+.check-list { display: grid; gap: 8px; margin-top: 10px; } .check-list li { display: flex; gap: 8px; align-items: flex-start; } .check-list svg { margin-top: 2px; }
+.check-list [data-tone='ok'] svg { color: var(--status-paid); } .check-list [data-tone='warn'] svg { color: var(--status-pending); }
+.sheet > footer .hint { text-align: left; }
+
+/* Exports */
+.wide-stack { max-width: 1040px; }
+.csv { overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: color-mix(in oklch, var(--muted) 30%, transparent); }
+.csv table { font: 12.5px/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; width: max-content; min-width: 100%; } .csv th { height: 32px; color: var(--foreground); font: inherit; font-weight: 600; } .csv td { height: auto; padding: 6px 12px; white-space: nowrap; } .csv .end { text-align: right; }
+.period { margin-bottom: 16px; } .period .grid-2 { max-width: 420px; margin-bottom: 8px; }
+.sumup { margin-top: 8px; } .sumup .neg { color: var(--status-overdue); }
+
+/* Item prices */
+.prices li { align-items: center; } .prices .none { background: color-mix(in oklch, var(--muted) 45%, transparent); border-top-style: dashed; } .prices .none b { font-weight: 500; }
+.sample { padding: 14px; border: 1px dashed var(--border); border-radius: 12px; display: grid; gap: 8px; } .sample p { color: var(--muted-foreground); } .sample-acts { display: flex; gap: 8px; }
+
+@media (max-width: 1100px) { .statement-grid, .review-grid, .recv-grid { grid-template-columns: minmax(0, 1fr); } .stmt { max-width: none; } }
+@media (max-width: 640px) {
+  .stmt { padding: 22px 18px; box-shadow: none; } .stmt .from { text-align: left; }
+  .queue li { grid-template-columns: minmax(0, 1fr); } .queue .amt { text-align: left; } .queue .acts { flex-wrap: wrap; } .queue .acts .btn { flex: 1; }
+  .aging-wrap { border: 0; border-radius: 0; overflow: visible; }
+  .aging, .aging tbody, .aging tfoot { display: block; } .aging thead { display: none; }
+  .aging tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 0; padding: 14px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  .aging tfoot tr { background: color-mix(in oklch, var(--muted) 55%, transparent); }
+  .aging td, .aging th { display: block; border: 0 !important; padding: 0; background: none !important; height: auto; }
+  .aging .name { grid-column: 1 / 4; grid-row: 1; width: auto; } .aging td.total { grid-column: 4 / 6; grid-row: 1; font-size: 15px; text-align: right; }
+  .aging td[data-label]:not(.total) { grid-row: 2; text-align: left; font-size: 13px; } .aging td[data-label]:not(.total)::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted-foreground); font-weight: 400; margin-bottom: 1px; }
+  .aging td.total::before { content: none; }
+  .csv { max-width: 100%; }
+  .drop { flex-wrap: wrap; }
+}

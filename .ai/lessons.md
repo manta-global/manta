@@ -1,7 +1,7 @@
 # Lessons
 
 - Tailwind Preflight is vendored in `ui/styles/preflight-scoped.css` inside `@scope (:root) to (.print-area, .paper)`, so the invoice paper and PDF keep browser defaults. Keep it in its own `preflight` layer before `base`: scoped rules beat later unscoped rules of equal specificity (scope proximity), so in the same layer they override `base` rules.
-- Any change to global CSS must pass `node scripts/pdf-snapshot.mjs <dir>` + `sh scripts/pdf-compare.sh <before> <after>` (expect ALL IDENTICAL). Build the "before" from `git archive HEAD` in /tmp with a symlinked node_modules.
+- Any change to global CSS must pass `node scripts/pdf-snapshot.mjs <dir>` + `sh scripts/pdf-compare.sh <before> <after>` (expect ALL IDENTICAL; run the sets `SNAPSHOT_SET=line`, `estimate` and `long` too: `long` is the only one with several pages). Build the "before" from `git archive HEAD` in /tmp with a symlinked node_modules.
 - Window chrome color (`--sidebar`) must equal `WINDOW_BACKGROUND` in `main/theme.js`; e2e checks it.
 - List pages use `ListPage` + `PageHeader` (`app/components/layout/PageHeader.jsx`) and the shared `FilterBar` / `FacetFilter` / `NoResults` (`app/components/filters/`); do not add per-page header markup or rows of status tabs. Other screens open a list page with `UIActions.openList(page, { status, query, openId })`.
 - The "Previewer" BrowserWindow is hidden and is only the PDF render engine (`runPreviewPdfJob` in `main/preview-pdf-coordinator.js`). All preview UI lives in the main-window drawer (`app/components/preview/`). PDF/email/share/e-invoice IPC accepts only the main window main frame.
@@ -15,3 +15,4 @@
 - Dropdown popups must line up with their box: `Select` opens below with `alignItemWithTrigger={false}` and `min-w-(--anchor-width)`; `ComboboxInput` renders its `InputGroup` through `Combobox.InputGroup` so the popup anchors to the whole box. Do not add `+--spacing(7)` widths.
 - `npm run dev` runs `electron-vite dev --watch`: main-process changes rebuild and restart Electron, preload changes reload the window. Without `--watch` the main process keeps old code while the renderer hot-reloads, which causes errors like "No handler registered for '<channel>'".
 - The UI supports RTL (`ur-PK` sets `<html dir="rtl">`). Use logical utilities (`start-*`/`end-*`, `ms-`/`me-`, `ps-`/`pe-`, `border-s`/`border-e`), not `left-*`/`right-*`, mainly on `fixed`/`absolute` elements: they do not follow the flex order. Exceptions: Base UI `data-side` (physical) and the macOS traffic-light padding.
+- Mockups are code in `design/` (`npm run design`, port 8097). When a screen, token or template of the app changes, update its page there (`design/looks/PAGES.md` maps pages to product files) and run `npm run design:check -- current`.
