@@ -61,6 +61,7 @@
     "alreadyConverted": "此报价单已转换为发票",
     "notFound": "此报价单已不存在",
     "linkFailed": "发票已保存，但无法将报价单标记为已转换",
-    "deleted_other": "已删除 {{count}} 份报价单"
+    "deleted_other": "已删除 {{count}} 份报价单",
+    "restored_other": "已恢复 {{count}} 份报价单"
   }
 }

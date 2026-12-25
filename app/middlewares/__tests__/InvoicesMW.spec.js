@@ -525,6 +525,19 @@ describe('Invoices Middleware', () => {
       });
     });
 
+    it('names an updated estimate an estimate', async () => {
+      await middleware(
+        Actions.updateInvoice({ ...currentInvoice, docType: 'estimate' })
+      );
+      expect(dispatch).toHaveBeenCalledWith({
+        type: ACTION_TYPES.UI_NOTIFICATION_NEW,
+        payload: {
+          type: 'success',
+          message: i18n.t('messages:estimate:updated'),
+        },
+      });
+    });
+
     it('should handle syntax error correctly', async () => {
       await middleware(Actions.updateInvoice(currentInvoice));
       const dbError = new Error('No database found!');
@@ -729,6 +742,28 @@ describe('Invoices Middleware', () => {
         payload: mockData.invoicesRecords,
       });
     });
+
+    it.each([
+      ['invoice', 'Invoice'],
+      ['estimate', 'Estimate'],
+      ['creditNote', 'Credit note'],
+    ])(
+      'names the %s when it is deleted and restored',
+      async (docType, name) => {
+        const removed = [{ _id: 'a', docType }];
+        removeDocs.mockResolvedValueOnce({
+          removed,
+          failed: [],
+          succeeded: [],
+        });
+        await middleware(Actions.deleteInvoice('a'));
+        await middleware(Actions.restoreInvoices(removed));
+        expect(toast.add.mock.calls.map(([{ title }]) => title)).toEqual([
+          `${name} deleted`,
+          `${name} restored`,
+        ]);
+      }
+    );
 
     it('refreshes Redux from persisted docs on partial restore failure', async () => {
       const persisted = [{ _id: 'partial-restore-1' }];

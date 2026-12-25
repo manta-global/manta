@@ -69,6 +69,9 @@
     "linkFailed": "La facture est enregistrée, mais le devis n’a pas pu être marqué comme converti",
     "deleted_one": "Devis supprimé",
     "deleted_many": "{{count}} devis supprimés",
-    "deleted_other": "{{count}} devis supprimés"
+    "deleted_other": "{{count}} devis supprimés",
+    "restored_one": "Devis restauré",
+    "restored_many": "{{count}} devis restaurés",
+    "restored_other": "{{count}} devis restaurés"
   }
 }

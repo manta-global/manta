@@ -2,14 +2,20 @@
   "noContact": "Bạn chưa có bất kỳ thông tin khách hàng nào",
   "noInvoice": "Bạn chưa tạo hóa đơn nào",
   "invoice": {
-    "saved": "Đã lưu hóa đơn thành công",
-    "updated": "Đã cập nhật hóa đơn thành công",
-    "deleted": "Hóa đơn đã được xóa thành công",
+    "saved": "Đã lưu hóa đơn",
+    "updated": "Đã cập nhật hóa đơn",
+    "deleted": "Đã xóa hóa đơn",
     "draftSaved": "Đã lưu bản nháp"
   },
   "estimate": {
     "saved": "Đã lưu báo giá",
-    "draftSaved": "Đã lưu báo giá dưới dạng bản nháp"
+    "draftSaved": "Đã lưu báo giá dưới dạng bản nháp",
+    "updated": "Đã cập nhật báo giá"
+  },
+  "creditNote": {
+    "updated": "Đã cập nhật giấy báo có",
+    "deleted_other": "Đã xóa {{count}} giấy báo có",
+    "restored_other": "Đã khôi phục {{count}} giấy báo có"
   },
   "contact": {
     "saved": "Đã lưu khách hàng",

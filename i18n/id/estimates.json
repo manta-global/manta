@@ -61,6 +61,7 @@
     "alreadyConverted": "Penawaran ini sudah dikonversi menjadi faktur",
     "notFound": "Penawaran ini sudah tidak ada",
     "linkFailed": "Faktur sudah disimpan, tetapi penawaran tidak dapat ditandai sebagai dikonversi",
-    "deleted_other": "{{count}} penawaran dihapus"
+    "deleted_other": "{{count}} penawaran dihapus",
+    "restored_other": "{{count}} penawaran dipulihkan"
   }
 }

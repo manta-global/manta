@@ -31,9 +31,6 @@ import {
   getStoredStatus,
 } from '../../helpers/invoice';
 import StatusBadge from './StatusBadge';
-import { UNDO_TIMEOUT_MS } from '../../constants/invoices';
-import { toast } from '@/components/ui/toast';
-import { restoreInvoices } from '../../actions/invoices';
 import * as UIActions from '../../actions/ui';
 
 export default function CreditNoteDetailSheet({
@@ -146,20 +143,8 @@ export default function CreditNoteDetailSheet({
               variant="destructive"
               className="me-auto"
               onClick={() => {
-                const removed = creditNote;
                 onOpenChange(false);
                 dispatch(deleteInvoice(creditNote._id));
-                const toastId = toast.add({
-                  title: t('invoices:toast:deleted', { count: 1 }),
-                  timeout: UNDO_TIMEOUT_MS,
-                  actionProps: {
-                    children: t('invoices:toast:undo'),
-                    onClick: () => {
-                      toast.close(toastId);
-                      dispatch(restoreInvoices([removed]));
-                    },
-                  },
-                });
               }}
             >
               {t('invoices:creditNotes:actions:delete')}

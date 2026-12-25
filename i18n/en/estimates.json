@@ -65,6 +65,8 @@
     "notFound": "This estimate no longer exists",
     "linkFailed": "The invoice is saved, but the estimate could not be marked as converted",
     "deleted_one": "Estimate deleted",
-    "deleted_other": "{{count}} estimates deleted"
+    "deleted_other": "{{count}} estimates deleted",
+    "restored_one": "Estimate restored",
+    "restored_other": "{{count}} estimates restored"
   }
 }

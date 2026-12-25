@@ -2,14 +2,24 @@
   "noContact": "Nessun contatto disponibile",
   "noInvoice": "Non hai ancora creato alcuna fattura",
   "invoice": {
-    "saved": "Fattura salvata correttamente",
-    "updated": "Fattura aggiornata correttamente",
-    "deleted": "Fattura eliminata con successo",
+    "saved": "Fattura salvata",
+    "updated": "Fattura aggiornata",
+    "deleted": "Fattura eliminata",
     "draftSaved": "Bozza salvata"
   },
   "estimate": {
     "saved": "Preventivo salvato",
-    "draftSaved": "Preventivo salvato come bozza"
+    "draftSaved": "Preventivo salvato come bozza",
+    "updated": "Preventivo aggiornato"
+  },
+  "creditNote": {
+    "updated": "Nota di credito aggiornata",
+    "deleted_one": "Nota di credito eliminata",
+    "deleted_many": "{{count}} note di credito eliminate",
+    "deleted_other": "{{count}} note di credito eliminate",
+    "restored_one": "Nota di credito ripristinata",
+    "restored_many": "{{count}} note di credito ripristinate",
+    "restored_other": "{{count}} note di credito ripristinate"
   },
   "contact": {
     "saved": "Cliente salvato",

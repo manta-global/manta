@@ -2,14 +2,20 @@
   "noContact": "Anda belum memiliki kontak apa pun",
   "noInvoice": "Anda belum membuat faktur apa pun",
   "invoice": {
-    "saved": "Faktur berhasil disimpan",
-    "updated": "Faktur berhasil diperbarui",
-    "deleted": "Faktur berhasil dihapus",
+    "saved": "Faktur disimpan",
+    "updated": "Faktur diperbarui",
+    "deleted": "Faktur dihapus",
     "draftSaved": "Draf disimpan"
   },
   "estimate": {
     "saved": "Penawaran disimpan",
-    "draftSaved": "Penawaran disimpan sebagai draf"
+    "draftSaved": "Penawaran disimpan sebagai draf",
+    "updated": "Penawaran diperbarui"
+  },
+  "creditNote": {
+    "updated": "Nota kredit diperbarui",
+    "deleted_other": "{{count}} nota kredit dihapus",
+    "restored_other": "{{count}} nota kredit dipulihkan"
   },
   "contact": {
     "saved": "Klien disimpan",

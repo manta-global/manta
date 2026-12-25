@@ -11,33 +11,14 @@ import {
   editInvoice,
   issueCreditNote,
   voidCreditNote,
-  restoreInvoices,
 } from '../../actions/invoices';
 import { getStoredStatus } from '../../helpers/invoice';
-import { UNDO_TIMEOUT_MS } from '../../constants/invoices';
-import { toast } from '@/components/ui/toast';
 import { getInvoiceNumber } from '../../helpers/invoice';
 import * as UIActions from '../../actions/ui';
 
 export default function CreditNoteRowActions({ creditNote, dispatch, t }) {
   const stored = getStoredStatus(creditNote);
   const number = getInvoiceNumber(creditNote);
-
-  const remove = () => {
-    const removed = creditNote;
-    dispatch(deleteInvoice(creditNote._id));
-    const toastId = toast.add({
-      title: t('invoices:toast:deleted', { count: 1 }),
-      timeout: UNDO_TIMEOUT_MS,
-      actionProps: {
-        children: t('invoices:toast:undo'),
-        onClick: () => {
-          toast.close(toastId);
-          dispatch(restoreInvoices([removed]));
-        },
-      },
-    });
-  };
 
   const confirmVoid = async () => {
     const ok = await dialog.confirm({
@@ -66,7 +47,10 @@ export default function CreditNoteRowActions({ creditNote, dispatch, t }) {
           {t('invoices:creditNotes:actions:issue')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive" onClick={remove}>
+        <DropdownMenuItem
+          variant="destructive"
+          onClick={() => dispatch(deleteInvoice(creditNote._id))}
+        >
           <Trash2 />
           {t('invoices:creditNotes:actions:delete')}
         </DropdownMenuItem>

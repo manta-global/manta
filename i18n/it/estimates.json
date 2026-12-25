@@ -69,6 +69,9 @@
     "linkFailed": "La fattura è stata salvata, ma non è stato possibile segnare il preventivo come convertito",
     "deleted_one": "Preventivo eliminato",
     "deleted_many": "{{count}} preventivi eliminati",
-    "deleted_other": "{{count}} preventivi eliminati"
+    "deleted_other": "{{count}} preventivi eliminati",
+    "restored_one": "Preventivo ripristinato",
+    "restored_many": "{{count}} preventivi ripristinati",
+    "restored_other": "{{count}} preventivi ripristinati"
   }
 }

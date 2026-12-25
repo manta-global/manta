@@ -2,14 +2,22 @@
   "noContact": "Es wurde noch kein Kontakt angelegt",
   "noInvoice": "Sie haben noch keine Rechnung erstellt",
   "invoice": {
-    "saved": "Rechnung erfolgreich gespeichert",
-    "updated": "Rechnung wurde erfolgreich aktualisiert",
-    "deleted": "Rechnung wurde erfolgreich gelöscht",
+    "saved": "Rechnung gespeichert",
+    "updated": "Rechnung aktualisiert",
+    "deleted": "Rechnung gelöscht",
     "draftSaved": "Entwurf gespeichert"
   },
   "estimate": {
     "saved": "Angebot gespeichert",
-    "draftSaved": "Angebot als Entwurf gespeichert"
+    "draftSaved": "Angebot als Entwurf gespeichert",
+    "updated": "Angebot aktualisiert"
+  },
+  "creditNote": {
+    "updated": "Gutschrift aktualisiert",
+    "deleted_one": "Gutschrift gelöscht",
+    "deleted_other": "{{count}} Gutschriften gelöscht",
+    "restored_one": "Gutschrift wiederhergestellt",
+    "restored_other": "{{count}} Gutschriften wiederhergestellt"
   },
   "contact": {
     "saved": "Kunde gespeichert",

@@ -2,14 +2,22 @@
   "noContact": "You don't have any contact yet",
   "noInvoice": "You haven't created any invoice yet",
   "invoice": {
-    "saved": "Invoice saved successfully",
-    "updated": "Invoice updated successfully",
-    "deleted": "Invoice deleted successfully",
+    "saved": "Invoice saved",
+    "updated": "Invoice updated",
+    "deleted": "Invoice deleted",
     "draftSaved": "Draft saved"
   },
   "estimate": {
     "saved": "Estimate saved",
-    "draftSaved": "Estimate saved as draft"
+    "draftSaved": "Estimate saved as draft",
+    "updated": "Estimate updated"
+  },
+  "creditNote": {
+    "updated": "Credit note updated",
+    "deleted_one": "Credit note deleted",
+    "deleted_other": "{{count}} credit notes deleted",
+    "restored_one": "Credit note restored",
+    "restored_other": "{{count}} credit notes restored"
   },
   "contact": {
     "saved": "Client saved",

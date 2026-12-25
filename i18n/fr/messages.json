@@ -2,14 +2,24 @@
   "noContact": "Vous n’avez pas encore de client",
   "noInvoice": "Vous n’avez pas encore créé de facture",
   "invoice": {
-    "saved": "Facture enregistrée avec succès",
-    "updated": "Facture mise à jour avec succès",
-    "deleted": "Facture supprimée avec succès",
+    "saved": "Facture enregistrée",
+    "updated": "Facture mise à jour",
+    "deleted": "Facture supprimée",
     "draftSaved": "Brouillon enregistré"
   },
   "estimate": {
     "saved": "Devis enregistré",
-    "draftSaved": "Devis enregistré comme brouillon"
+    "draftSaved": "Devis enregistré comme brouillon",
+    "updated": "Devis mis à jour"
+  },
+  "creditNote": {
+    "updated": "Avoir mis à jour",
+    "deleted_one": "Avoir supprimé",
+    "deleted_many": "{{count}} avoirs supprimés",
+    "deleted_other": "{{count}} avoirs supprimés",
+    "restored_one": "Avoir restauré",
+    "restored_many": "{{count}} avoirs restaurés",
+    "restored_other": "{{count}} avoirs restaurés"
   },
   "contact": {
     "saved": "Client enregistré",

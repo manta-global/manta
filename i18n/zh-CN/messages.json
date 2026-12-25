@@ -2,14 +2,20 @@
   "noContact": "你还没有任何联系人",
   "noInvoice": "你还没有创建过任何发票",
   "invoice": {
-    "saved": "已成功保存发票",
-    "updated": "已成功更新发票",
-    "deleted": "已成功删除发票",
+    "saved": "发票已保存",
+    "updated": "发票已更新",
+    "deleted": "发票已删除",
     "draftSaved": "草稿已保存"
   },
   "estimate": {
     "saved": "报价单已保存",
-    "draftSaved": "报价单已保存为草稿"
+    "draftSaved": "报价单已保存为草稿",
+    "updated": "报价单已更新"
+  },
+  "creditNote": {
+    "updated": "贷项通知单已更新",
+    "deleted_other": "已删除 {{count}} 张贷项通知单",
+    "restored_other": "已恢复 {{count}} 张贷项通知单"
   },
   "contact": {
     "saved": "客户已保存",

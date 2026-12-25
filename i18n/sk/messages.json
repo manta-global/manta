@@ -2,14 +2,26 @@
   "noContact": "Zatiaľ nemáte žiadnych klientov",
   "noInvoice": "Zatiaľ ste nevytvorili žiadne faktúry",
   "invoice": {
-    "saved": "Faktúra bola úspešne uložená",
-    "updated": "Faktúra bola úspešne aktualizovaná",
-    "deleted": "Faktúra bola úspešne odstránená",
+    "saved": "Faktúra uložená",
+    "updated": "Faktúra aktualizovaná",
+    "deleted": "Faktúra odstránená",
     "draftSaved": "Koncept uložený"
   },
   "estimate": {
     "saved": "Cenová ponuka uložená",
-    "draftSaved": "Cenová ponuka uložená ako koncept"
+    "draftSaved": "Cenová ponuka uložená ako koncept",
+    "updated": "Cenová ponuka aktualizovaná"
+  },
+  "creditNote": {
+    "updated": "Dobropis aktualizovaný",
+    "deleted_one": "Dobropis odstránený",
+    "deleted_few": "{{count}} dobropisy odstránené",
+    "deleted_many": "{{count}} dobropisu odstráneného",
+    "deleted_other": "{{count}} dobropisov odstránených",
+    "restored_one": "Dobropis obnovený",
+    "restored_few": "{{count}} dobropisy obnovené",
+    "restored_many": "{{count}} dobropisu obnoveného",
+    "restored_other": "{{count}} dobropisov obnovených"
   },
   "contact": {
     "saved": "Klient uložený",

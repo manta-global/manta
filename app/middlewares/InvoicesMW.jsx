@@ -21,7 +21,12 @@ import {
   markInvoiceDeletedForUndo,
   clearInvoiceDeletedForUndo,
 } from '../helpers/estimate';
-import { isEstimate, isInvoice, isCreditNote } from '../helpers/docType';
+import {
+  getDocType,
+  isEstimate,
+  isInvoice,
+  isCreditNote,
+} from '../helpers/docType';
 import {
   getInvoiceNumber,
   getStoredStatus,
@@ -387,6 +392,27 @@ async function markEstimateConvertedInDb(estimateId, invoiceId) {
   return estimate;
 }
 
+const UPDATED_MESSAGE = {
+  invoice: 'messages:invoice:updated',
+  estimate: 'messages:estimate:updated',
+  creditNote: 'messages:creditNote:updated',
+};
+const DELETED_MESSAGE = {
+  invoice: 'invoices:toast:deleted',
+  estimate: 'estimates:toast:deleted',
+  creditNote: 'messages:creditNote:deleted',
+};
+const RESTORED_MESSAGE = {
+  invoice: 'invoices:toast:restored',
+  estimate: 'estimates:toast:restored',
+  creditNote: 'messages:creditNote:restored',
+};
+
+// The lists delete one document type at a time, so the first one names all.
+function countMessage(messages, docs) {
+  return i18n.t(messages[getDocType(docs[0])], { count: docs.length });
+}
+
 function notifyEstimateConverted(estimate) {
   toast.add({
     title: i18n.t('estimates:toast:converted', {
@@ -676,14 +702,8 @@ const InvoicesMW =
                   markInvoiceDeletedForUndo(doc);
                 }
               }
-              const allEstimates = removed.every(isEstimate);
               const toastId = toast.add({
-                title: i18n.t(
-                  allEstimates
-                    ? 'estimates:toast:deleted'
-                    : 'invoices:toast:deleted',
-                  { count: removed.length }
-                ),
+                title: countMessage(DELETED_MESSAGE, removed),
                 timeout: UNDO_TIMEOUT_MS,
                 actionProps: {
                   children: i18n.t('invoices:toast:undo'),
@@ -739,9 +759,7 @@ const InvoicesMW =
               payload: docs,
             });
             toast.add({
-              title: i18n.t('invoices:toast:restored', {
-                count: action.payload.length,
-              }),
+              title: countMessage(RESTORED_MESSAGE, action.payload),
             });
           })
           .catch(async err => {
@@ -879,7 +897,9 @@ const InvoicesMW =
                     type: ACTION_TYPES.UI_NOTIFICATION_NEW,
                     payload: {
                       type: 'success',
-                      message: i18n.t('messages:invoice:updated'),
+                      message: i18n.t(
+                        UPDATED_MESSAGE[getDocType(action.payload)]
+                      ),
                     },
                   });
                   return persistedInvoice(docs, action.payload);
@@ -919,7 +939,7 @@ const InvoicesMW =
                 type: ACTION_TYPES.UI_NOTIFICATION_NEW,
                 payload: {
                   type: 'success',
-                  message: i18n.t('messages:invoice:updated'),
+                  message: i18n.t(UPDATED_MESSAGE[getDocType(action.payload)]),
                 },
               });
               return persistedInvoice(docs, merged);

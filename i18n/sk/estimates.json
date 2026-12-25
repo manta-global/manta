@@ -73,6 +73,10 @@
     "deleted_one": "Cenová ponuka odstránená",
     "deleted_few": "{{count}} cenové ponuky odstránené",
     "deleted_many": "{{count}} cenovej ponuky odstránenej",
-    "deleted_other": "{{count}} cenových ponúk odstránených"
+    "deleted_other": "{{count}} cenových ponúk odstránených",
+    "restored_one": "Cenová ponuka obnovená",
+    "restored_few": "{{count}} cenové ponuky obnovené",
+    "restored_many": "{{count}} cenovej ponuky obnovenej",
+    "restored_other": "{{count}} cenových ponúk obnovených"
   }
 }

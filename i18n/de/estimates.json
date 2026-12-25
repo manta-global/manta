@@ -65,6 +65,8 @@
     "notFound": "Dieses Angebot existiert nicht mehr",
     "linkFailed": "Die Rechnung wurde gespeichert, aber das Angebot konnte nicht als umgewandelt markiert werden",
     "deleted_one": "Angebot gelöscht",
-    "deleted_other": "{{count}} Angebote gelöscht"
+    "deleted_other": "{{count}} Angebote gelöscht",
+    "restored_one": "Angebot wiederhergestellt",
+    "restored_other": "{{count}} Angebote wiederhergestellt"
   }
 }
